@@ -3,16 +3,21 @@ import { NavLink } from "react-router-dom";
 
 export function HomeNavbar() {
   const authMember = null;
+
   return (
     <div className="home-navbar">
-      <Container sx={{ mt: "55px", height: "700px" }}>
-        <Stack className="navbar" direction="row">
+      <Container className="navbar-container">
+        <Stack className="menu">
           <Box>
             <NavLink to="/">
-              <img src="/icons/logo.svg" alt="Starbelly logo" />
+              <img
+                className="brand-logo"
+                src="/icons/logo.svg"
+                alt="Starbelly-logo"
+              />
             </NavLink>
           </Box>
-          <Stack className="navbar-links" direction="row">
+          <Stack className="nav-links">
             <Box className="hover-line">
               <NavLink to="/" activeClassName="underline">
                 Home
@@ -45,15 +50,17 @@ export function HomeNavbar() {
             {/* BASKET */}
             {!authMember ? (
               <Box>
-                <Button
-                  variant="contained"
-                  style={{ background: "#f5c332", color: "#231e41" }}
-                >
+                <Button variant="contained" className="login-btn">
                   Login
                 </Button>
               </Box>
             ) : (
-              <img />
+              <img
+                className="user-img"
+                src={"/icons/default-user.svg"}
+                alt="user-image"
+                aria-haspopup={"true"}
+              />
             )}
           </Stack>
         </Stack>
