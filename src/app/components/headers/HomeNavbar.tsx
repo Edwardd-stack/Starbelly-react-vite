@@ -1,8 +1,9 @@
 import { Box, Button, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import FloatingDishes from "./FloatingDishes";
+import Basket from "./Basket";
 
-export function HomeNavbar() {
+export default function HomeNavbar() {
   const authMember = null;
 
   return (
@@ -48,7 +49,10 @@ export function HomeNavbar() {
                 Help
               </NavLink>
             </Box>
+
             {/* BASKET */}
+            <Basket />
+
             {!authMember ? (
               <Box>
                 <Button variant="contained" className="login-btn">
@@ -73,8 +77,8 @@ export function HomeNavbar() {
               We do not cook, we create your emotions!
             </Box>
             <Box className="header-desc-txt">
-              Consectetur numquam poro nemo veniam eligendi rem adipisci quo
-              modi.
+              Let no one ever ask for forgiveness for choosing the right thing
+              to achieve.
             </Box>
             <Box className="header-signup">
               {!authMember ? (

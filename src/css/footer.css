@@ -1,0 +1,125 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Rubik", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.footer {
+  background: #f9fafc;
+  height: 0 !important;
+}
+
+.footer .footer-container .footer-frame {
+  position: relative;
+  padding: 50px 0;
+  margin-top: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer .footer-container .footer-detail {
+  width: 530px;
+  display: flex;
+}
+
+.footer .footer-container .footer-main-txt {
+  width: 525px;
+  line-height: 100%;
+  font-size: 72px;
+  letter-spacing: -3px;
+  font-weight: 600;
+  color: #231e41;
+}
+
+.footer .footer-container .footer-desc-txt {
+  width: 350px;
+  height: 50px;
+  margin: 30px 0;
+  line-height: 24px;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  color: #6f6f87;
+}
+
+.footer .footer-container .footer-apps img {
+  transform: scale(1.001);
+  transition: 0.3s ease-in-out;
+}
+
+.footer .footer-container .footer-apps img:hover {
+  transform: scale(1.05);
+}
+
+.footer .footer-container .footer-googleplay img {
+  width: 180px;
+  height: 55px;
+  margin-right: 15px;
+}
+
+.footer .footer-container .footer-appstore img {
+  width: 170px;
+  height: 55px;
+}
+
+.footer .footer-container .footer-copyright {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+}
+
+.footer .footer-container .footer-logo {
+  width: 23%;
+}
+
+.footer .footer-container .footer-brand-logo {
+  width: 150px;
+}
+
+.footer .footer-container .footer-social-icons {
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer .footer-container .footer-social-icons a {
+  font-size: 16px;
+  color: #231e41;
+  transition: 0.3s ease-in-out;
+}
+.footer .footer-container .footer-social-icons a:hover {
+  color: #f5c332;
+}
+
+.footer .footer-container .footer-copyright-txt {
+  color: #6f6f87;
+  font-size: 14px;
+  text-align: right;
+}
+
+.footer .footer-container .footer-img img {
+  width: 650px;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.footer .footer-container .phones {
+  position: absolute;
+  top: 0px;
+  right: -40px;
+  animation: bob1 4s ease-in-out infinite;
+}
