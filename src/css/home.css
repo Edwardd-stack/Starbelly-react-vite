@@ -1,4 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Rubik", sans-serif;
+}
+
 .homepage {
   width: 100%;
   height: auto;
+}
+
+/** ===== STATISTICS ===== **/
+
+.homepage .static-frame {
+  width: 100%;
+  padding: 40px 0;
+  background: #f4f6f8;
+}
+
+.homepage .static-frame .info {
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.homepage .static-frame .static-box {
+  width: 200px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: #231e41;
+}
+
+.homepage .static-frame .static-box .static-num {
+  font-size: 54px;
+  font-weight: 600;
+  font-style: normal;
+  margin-bottom: 5px;
+}
+
+.homepage .static-frame .static-box .static-txt {
+  font-size: 20px;
+  font-weight: 500;
+  font-style: normal;
 }
