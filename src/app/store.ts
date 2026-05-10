@@ -2,7 +2,9 @@ import { configureStore } from "@reduxjs/toolkit";
 import type { Action, ThunkAction } from "@reduxjs/toolkit";
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    _: (s = null) => s,
+  },
 });
 
 export type AppDispatch = typeof store.dispatch;
