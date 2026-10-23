@@ -1,6 +1,6 @@
 import { Box, Container, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
-import styled from "styled-components";
+import styled from "@emotion/styled";
 import {
   FaLinkedinIn,
   FaInstagram,
