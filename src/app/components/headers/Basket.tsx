@@ -3,14 +3,10 @@ import { Box, Button, Stack } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import Badge from "@mui/material/Badge";
 import Menu from "@mui/material/Menu";
-import { useHistory } from "react-router-dom";
 import { MdCancel } from "react-icons/md";
 import { MdShoppingCart } from "react-icons/md";
 
 export default function Basket() {
-  const authMember = null;
-  const history = useHistory();
-
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
