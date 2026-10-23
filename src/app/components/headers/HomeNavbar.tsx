@@ -21,33 +21,23 @@ export default function HomeNavbar() {
           </Box>
           <Stack className="nav-links">
             <Box className="hover-line">
-              <NavLink to="/" activeClassName="underline">
-                Home
-              </NavLink>
+              <NavLink to="/">Home</NavLink>
             </Box>
             <Box className="hover-line">
-              <NavLink to="/products" activeClassName="underline">
-                Products
-              </NavLink>
+              <NavLink to="/products">Products</NavLink>
             </Box>
             {authMember ? (
               <Box className="hover-line">
-                <NavLink to="/orders" activeClassName="underline">
-                  Orders
-                </NavLink>
+                <NavLink to="/orders">Orders</NavLink>
               </Box>
             ) : null}
             {authMember ? (
               <Box className="hover-line">
-                <NavLink to="/user-page" activeClassName="underline">
-                  My Page
-                </NavLink>
+                <NavLink to="/user-page">My Page</NavLink>
               </Box>
             ) : null}
             <Box className="hover-line">
-              <NavLink to="/help" activeClassName="underline">
-                Help
-              </NavLink>
+              <NavLink to="/help">Help</NavLink>
             </Box>
 
             {/* BASKET */}

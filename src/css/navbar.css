@@ -51,7 +51,7 @@ a {
   z-index: 100;
 }
 
-.home-navbar .underline {
+.home-navbar .active {
   display: block;
   content: "";
   border-bottom: solid 2px #f5c332;
@@ -422,7 +422,7 @@ a {
   z-index: 100;
 }
 
-.other-navbar .underline {
+.other-navbar .active {
   display: block;
   content: "";
   border-bottom: solid 2px #f5c332;
