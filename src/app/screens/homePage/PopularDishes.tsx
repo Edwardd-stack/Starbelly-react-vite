@@ -1,185 +1,193 @@
-import { Container, Stack } from "@mui/material";
-import Box from "@mui/joy/Box";
-import AspectRatio from "@mui/joy/AspectRatio";
-import Avatar from "@mui/joy/Avatar";
-import Card from "@mui/joy/Card";
-import CardCover from "@mui/joy/CardCover";
-import IconButton from "@mui/joy/IconButton";
-import Typography from "@mui/joy/Typography";
-import Link from "@mui/joy/Link";
-import Favorite from "@mui/icons-material/Favorite";
-import Visibility from "@mui/icons-material/Visibility";
-import { CssVarsProvider } from "@mui/joy/styles";
-import { MdAddShoppingCart } from "react-icons/md";
-import { IoHeartOutline } from "react-icons/io5";
+import { Container } from "@mui/material";
+import { Link } from "react-router-dom";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation } from "swiper/modules";
+import { IoArrowBack, IoArrowForward, IoHeartOutline } from "react-icons/io5";
+import {
+  MdOutlineRemoveRedEye,
+  MdAddShoppingCart,
+  MdRestaurantMenu,
+} from "react-icons/md";
+import { LuUtensils } from "react-icons/lu";
+import Divider from "../../components/divider";
+import "swiper/css";
 
-const list = [
-  { productName: "Smoky Burger", imagePath: "/img/smoky-burger.webp" },
-  { productName: "Veggie Bowl", imagePath: "/img/veggie-bowl.webp" },
-  { productName: "Salmon Sushi", imagePath: "/img/salmon-sushi.webp" },
-  { productName: "Creamy Pasta", imagePath: "/img/creamy-pasta.webp" },
+// Vaqtincha ma'lumot. 06-bosqichda backenddan keladi
+interface PopularDish {
+  _id: string;
+  productName: string;
+  productPrice: number;
+  productViews: number;
+  productLikes: number;
+  productImage: string;
+}
+
+const POPULAR_DISHES: PopularDish[] = [
+  {
+    _id: "1",
+    productName: "Smoky Burger",
+    productPrice: 14,
+    productViews: 10400,
+    productLikes: 117,
+    productImage: "/img/smoky-burger.webp",
+  },
+  {
+    _id: "2",
+    productName: "Veggie Bowl",
+    productPrice: 11,
+    productViews: 8200,
+    productLikes: 96,
+    productImage: "/img/veggie-bowl.webp",
+  },
+  {
+    _id: "3",
+    productName: "Salmon Sushi",
+    productPrice: 18,
+    productViews: 7600,
+    productLikes: 143,
+    productImage: "/img/salmon-sushi.webp",
+  },
+  {
+    _id: "4",
+    productName: "Creamy Pasta",
+    productPrice: 13,
+    productViews: 6900,
+    productLikes: 88,
+    productImage: "/img/creamy-pasta.webp",
+  },
+  {
+    _id: "5",
+    productName: "Double Cheese Burger",
+    productPrice: 16,
+    productViews: 5300,
+    productLikes: 71,
+    productImage: "/img/smoky-burger.webp",
+  },
+  {
+    _id: "6",
+    productName: "Green Bowl",
+    productPrice: 10,
+    productViews: 4800,
+    productLikes: 64,
+    productImage: "/img/veggie-bowl.webp",
+  },
+  {
+    _id: "7",
+    productName: "Dragon Roll",
+    productPrice: 19,
+    productViews: 4100,
+    productLikes: 59,
+    productImage: "/img/salmon-sushi.webp",
+  },
+  {
+    _id: "8",
+    productName: "Pasta Bolognese",
+    productPrice: 12,
+    productViews: 3700,
+    productLikes: 42,
+    productImage: "/img/creamy-pasta.webp",
+  },
 ];
+
+// 10400 -> "10K", 117 -> "117"
+const formatCount = (value: number): string =>
+  new Intl.NumberFormat("en", { notation: "compact" }).format(value);
 
 export default function PopularDishes() {
   return (
-    <div className="popular-dishes-frame">
+    <section className="popular-dishes-frame">
       <Container>
-        <Stack className="popular-section">
-          <Box className="popular-title">Most popular dishes</Box>
-          <Stack className="cards-frame">
-            {list.map((ele, index) => {
-              return (
-                <CssVarsProvider key={index}>
-                  <Card
-                    className="cards"
-                    variant="plain"
-                    sx={{
-                      width: 300,
-                      bgcolor: "initial",
-                      p: 0,
-                      "&:hover img": {
-                        transform: "scale(1.06)",
-                      },
-                    }}
-                  >
-                    <Box
-                      className="cards-img"
-                      sx={{ position: "relative", overflow: "hidden" }}
-                    >
-                      <AspectRatio ratio="4/4">
-                        <figure>
-                          <img
-                            src={ele.imagePath}
-                            alt="Popular dishes img"
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "cover",
-                              transition: "transform 0.4s ease",
-                            }}
-                          />
-                        </figure>
-                      </AspectRatio>
-                      <CardCover
-                        className="gradient-cover"
-                        sx={{
-                          "&:hover, &:focus-within": {
-                            opacity: 1,
-                          },
-                          opacity: 0,
-                          transition: "0.1s ease-in",
-                          background:
-                            "linear-gradient(180deg, transparent 62%, rgba(0,0,0,0.00345888) 63.94%, rgba(0,0,0,0.014204) 65.89%, rgba(0,0,0,0.0326639) 67.83%, rgba(0,0,0,0.0589645) 69.78%, rgba(0,0,0,0.0927099) 71.72%, rgba(0,0,0,0.132754) 73.67%, rgba(0,0,0,0.177076) 75.61%, rgba(0,0,0,0.222924) 77.56%, rgba(0,0,0,0.267246) 79.5%, rgba(0,0,0,0.30729) 81.44%, rgba(0,0,0,0.341035) 83.39%, rgba(0,0,0,0.367336) 85.33%, rgba(0,0,0,0.385796) 87.28%, rgba(0,0,0,0.396541) 89.22%, rgba(0,0,0,0.4) 91.17%)",
-                        }}
-                      >
-                        <div>
-                          <Box
-                            sx={{
-                              p: 2,
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 1.5,
-                              flexGrow: 1,
-                              alignSelf: "flex-end",
-                            }}
-                          >
-                            <Typography
-                              level="h2"
-                              noWrap
-                              sx={{ fontSize: "lg" }}
-                            >
-                              <Link
-                                href="#dribbble-shot"
-                                overlay
-                                underline="none"
-                                sx={{
-                                  color: "#fff",
-                                  textOverflow: "ellipsis",
-                                  overflow: "hidden",
-                                  display: "block",
-                                }}
-                              >
-                                {ele.productName}
-                              </Link>
-                            </Typography>
-                            <IconButton
-                              size="sm"
-                              variant="solid"
-                              sx={{
-                                ml: "auto",
-                                bgcolor: "rgba(40, 142, 238, 0.4)",
-                              }}
-                              color="neutral"
-                            >
-                              <MdAddShoppingCart />
-                            </IconButton>
-                            <IconButton
-                              size="sm"
-                              variant="solid"
-                              color="neutral"
-                              sx={{ bgcolor: "rgba(40, 142, 238, 0.4)" }}
-                            >
-                              <IoHeartOutline />
-                            </IconButton>
-                          </Box>
-                        </div>
-                      </CardCover>
-                    </Box>
-                    <Box
-                      className="card-desc"
-                      sx={{ display: "flex", gap: 1, alignItems: "center" }}
-                    >
-                      <Avatar
-                        src={ele.imagePath}
-                        size="sm"
-                        sx={{ "--Avatar-size": "2rem" }}
-                      />
-                      <Typography
-                        sx={{
-                          fontSize: "md",
-                          fontWeight: "md",
-                          color: "#231e41",
-                        }}
-                      >
-                        {ele.productName}
-                      </Typography>
-                      <Link
-                        href="#dribbble-shot"
-                        level="body-xs"
-                        underline="none"
-                        startDecorator={<Favorite />}
-                        sx={{
-                          fontSize: "md",
-                          fontWeight: "md",
-                          ml: "auto",
-                          color: "#231e41",
-                          "&:hover": { color: "danger.plainColor" },
-                        }}
-                      >
-                        117
-                      </Link>
-                      <Link
-                        href="#dribbble-shot"
-                        level="body-xs"
-                        underline="none"
-                        startDecorator={<Visibility />}
-                        sx={{
-                          fontSize: "md",
-                          fontWeight: "md",
-                          color: "#231e41",
-                          "&:hover": { color: "primary.plainColor" },
-                        }}
-                      >
-                        10.4k
-                      </Link>
-                    </Box>
-                  </Card>
-                </CssVarsProvider>
-              );
-            })}
-          </Stack>
-        </Stack>
+        {/* Bo'lim kirishi: bezakli ajratuvchi */}
+        <div className="popular-intro">
+          <div className="popular-divider">
+            <Divider width="70" height="2" bg="#f5c332" />
+            <span className="divider-icon">
+              <LuUtensils />
+            </span>
+            <Divider width="70" height="2" bg="#f5c332" />
+          </div>
+          <p className="popular-kicker">Our bestsellers</p>
+        </div>
+
+        <div className="popular-head">
+          <h2 className="popular-title">Most popular dishes</h2>
+
+          <div className="popular-actions">
+            <button className="slider-btn popular-prev" aria-label="Previous">
+              <IoArrowBack />
+            </button>
+            <button className="slider-btn popular-next" aria-label="Next">
+              <IoArrowForward />
+            </button>
+            <Link to="/menu" className="full-menu-btn">
+              <MdRestaurantMenu />
+              <span>Full menu</span>
+            </Link>
+          </div>
+        </div>
+
+        <Swiper
+          modules={[Navigation]}
+          navigation={{ prevEl: ".popular-prev", nextEl: ".popular-next" }}
+          loop={true}
+          speed={800}
+          spaceBetween={30}
+          breakpoints={{
+            0: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1200: { slidesPerView: 4 },
+          }}
+        >
+          {POPULAR_DISHES.map((dish) => (
+            <SwiperSlide key={dish._id}>
+              <div className="dish-card">
+                <div className="dish-img">
+                  <img src={dish.productImage} alt={dish.productName} />
+
+                  {/* Narx yorlig'i: chap yuqori burchakda doim ko'rinadi */}
+                  <div className="dish-price-tag">
+                    <sup>$</sup>
+                    {dish.productPrice}
+                  </div>
+
+                  {/* Hover'da: chapda like, o'ngda ko'rishlar soni */}
+                  <div className="dish-overlay">
+                    <button className="dish-like-float" aria-label="Like">
+                      <IoHeartOutline />
+                    </button>
+                    <span className="dish-views">
+                      <MdOutlineRemoveRedEye />
+                      {formatCount(dish.productViews)}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="dish-title">
+                  <img className="dish-avatar" src={dish.productImage} alt="" />
+                  <h3 className="dish-name">{dish.productName}</h3>
+                </div>
+
+                <div className="dish-meta">
+                  <button className="dish-like" aria-label="Like">
+                    <IoHeartOutline />
+                    <span>{formatCount(dish.productLikes)}</span>
+                  </button>
+                  <span className="dish-dot" />
+                  <span className="dish-meta-views">
+                    <MdOutlineRemoveRedEye />
+                    {formatCount(dish.productViews)}
+                  </span>
+                </div>
+
+                <button className="dish-cart" aria-label="Add to basket">
+                  <MdAddShoppingCart />
+                  <span>Add to basket</span>
+                </button>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </Container>
-    </div>
+    </section>
   );
 }
