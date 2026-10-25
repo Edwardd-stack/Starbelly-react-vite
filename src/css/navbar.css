@@ -22,6 +22,7 @@ a {
   background: #fff;
   position: relative;
   overflow: hidden;
+  flex-direction: column;
 }
 
 /* Diagonal kulrang fon */
@@ -46,77 +47,11 @@ a {
 
 .home-navbar .navbar-container {
   position: relative;
-  margin-top: 40px;
   z-index: 1;
 }
 
-.home-navbar .navbar-container .menu {
-  height: 50px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.home-navbar .navbar-container .brand-logo {
-  width: 150px;
-}
-
-.home-navbar .navbar-container .nav-links {
-  min-width: 700px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.home-navbar .hover-line a {
-  color: #231e41;
-  z-index: 100;
-}
-
-.home-navbar .active {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #f5c332;
-}
-
-.home-navbar .hover-line:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #f5c332;
-  transform: scale(0);
-  transition: transform 300ms ease-in-out;
-}
-
-.home-navbar .hover-line:hover:after {
-  transform: scaleX(1);
-}
-
-.home-navbar div.hover-line:after {
-  transform-origin: 0% 50%;
-}
-
-.home-navbar .navbar-container .login-btn {
-  width: 100px;
-  height: 35px;
-  background: #f5c332;
-  color: #231e41;
-  text-align: center;
-  font-family: "Rubik", sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.home-navbar .navbar-container .user-img {
-  width: 50px;
-  height: 50px;
-  border-radius: 24px;
-}
-
 .home-navbar .navbar-container .header-frame {
-  padding: 60px 0 120px 0;
+  padding: 40px 0 100px 0;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -127,6 +62,7 @@ a {
   width: 530px;
   display: flex;
   align-self: flex-start;
+  margin-top: 4%;
 }
 
 .home-navbar .navbar-container .header-premain-txt {
@@ -193,75 +129,6 @@ a {
   font-weight: 400;
   line-height: normal;
   text-transform: none;
-}
-
-/* ===== OTHER NAVBAR ===== */
-
-.other-navbar {
-  width: 100%;
-  padding: 40px 0;
-  display: flex;
-  background: #fff;
-}
-
-.other-navbar .navbar-container .menu {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.other-navbar .navbar-container .nav-links {
-  min-width: 700px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.other-navbar .hover-line a {
-  color: #231e41;
-  z-index: 100;
-}
-
-.other-navbar .active {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #f5c332;
-}
-
-.other-navbar .hover-line:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #f5c332;
-  transform: scale(0);
-  transition: transform 300ms ease-in-out;
-}
-
-.other-navbar .hover-line:hover:after {
-  transform: scaleX(1);
-}
-
-.other-navbar div.hover-line:after {
-  transform-origin: 0% 50%;
-}
-
-.other-navbar .navbar-container .login-btn {
-  width: 100px;
-  height: 35px;
-  background: #f5c332;
-  color: #231e41;
-  text-align: center;
-  font-family: "Rubik", sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.other-navbar .navbar-container .user-img {
-  width: 50px;
-  height: 50px;
-  border-radius: 24px;
 }
 
 /* ===== BASKET ===== */

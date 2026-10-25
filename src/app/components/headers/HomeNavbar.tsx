@@ -1,7 +1,6 @@
 import { Box, Button, Container, Stack } from "@mui/material";
-import { Link, NavLink } from "react-router-dom";
 import FloatingDishes from "./FloatingDishes";
-import Basket from "./Basket";
+import TopBar from "./TopBar";
 
 export default function HomeNavbar() {
   const authMember = null;
@@ -9,58 +8,8 @@ export default function HomeNavbar() {
   return (
     <div className="home-navbar">
       <div className="hero-bg" />
+      <TopBar />
       <Container className="navbar-container">
-        <Stack className="menu">
-          <Box>
-            <Link to="/">
-              <img
-                className="brand-logo"
-                src="/icons/logo.svg"
-                alt="Starbelly-logo"
-              />
-            </Link>
-          </Box>
-          <Stack className="nav-links">
-            <Box className="hover-line">
-              <NavLink to="/">Home</NavLink>
-            </Box>
-            <Box className="hover-line">
-              <NavLink to="/products">Products</NavLink>
-            </Box>
-            {authMember ? (
-              <Box className="hover-line">
-                <NavLink to="/orders">Orders</NavLink>
-              </Box>
-            ) : null}
-            {authMember ? (
-              <Box className="hover-line">
-                <NavLink to="/user-page">My Page</NavLink>
-              </Box>
-            ) : null}
-            <Box className="hover-line">
-              <NavLink to="/help">Help</NavLink>
-            </Box>
-
-            {/* BASKET */}
-            <Basket />
-
-            {!authMember ? (
-              <Box>
-                <Button variant="contained" className="login-btn">
-                  Login
-                </Button>
-              </Box>
-            ) : (
-              <img
-                className="user-img"
-                src={"/icons/default-user.svg"}
-                alt="user-image"
-                aria-haspopup={"true"}
-              />
-            )}
-          </Stack>
-        </Stack>
-
         <Stack className="header-frame">
           <Stack className="header-detail">
             <Box className="header-premain-txt">Hi, new friend!</Box>
