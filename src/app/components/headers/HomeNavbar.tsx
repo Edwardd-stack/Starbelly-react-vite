@@ -1,5 +1,5 @@
 import { Box, Button, Container, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import FloatingDishes from "./FloatingDishes";
 import Basket from "./Basket";
 
@@ -8,16 +8,17 @@ export default function HomeNavbar() {
 
   return (
     <div className="home-navbar">
+      <div className="hero-bg" />
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>
-            <NavLink to="/">
+            <Link to="/">
               <img
                 className="brand-logo"
                 src="/icons/logo.svg"
                 alt="Starbelly-logo"
               />
-            </NavLink>
+            </Link>
           </Box>
           <Stack className="nav-links">
             <Box className="hover-line">

@@ -1,0 +1,208 @@
+/* ===== HERO ILLUSTRATION ===== */
+
+.fd-wrap {
+  width: clamp(380px, 42vw, 620px);
+  flex-shrink: 0;
+}
+
+/* Hamma narsa shu quti ichida foizda joylashadi */
+.fd-illustration {
+  position: relative;
+  width: 100%;
+  padding-bottom: 110%;
+}
+
+/* --- Likopchalar --- */
+.fd-food {
+  position: absolute;
+  width: 57%;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.18));
+}
+.fd-food-1 {
+  top: 18%;
+  left: -3%;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+.fd-food-2 {
+  top: -1%;
+  right: -5%;
+  animation: breathe 2.7s ease-in-out infinite;
+}
+.fd-food-3 {
+  bottom: -1%;
+  right: 0;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* --- Pufakchalar --- */
+.fd-dialog {
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  white-space: nowrap;
+  background: #fff;
+  padding: 5px 30px 10px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #231e41;
+  box-shadow: 0 2px 46px rgba(0, 0, 0, 0.2);
+  animation: messageIn 0.4s ease-in-out forwards;
+}
+.fd-dialog span {
+  display: inline-block;
+  margin-right: 15px;
+  font-size: 26px;
+  transform: translateY(5px);
+}
+.fd-dialog::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  right: 30px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.fd-dialog-1 {
+  top: 10%;
+  right: 20%;
+  margin-right: -30px;
+  animation-delay: 1.5s;
+}
+.fd-dialog-2 {
+  bottom: 35%;
+  left: 25%;
+  animation-delay: 0.8s;
+}
+
+/* --- Halqalar va doiralar --- */
+.fd-circle {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.09);
+}
+.fd-ring {
+  border: solid 22px #fff;
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.09),
+    0 3px 6px rgba(0, 0, 0, 0.09);
+}
+.fd-dot {
+  background: #f5c332;
+}
+
+.fd-circle-1 {
+  width: 100px;
+  height: 100px;
+  right: 0;
+  top: 35%;
+  animation: bob 3s 1s ease-in-out infinite;
+}
+.fd-circle-2 {
+  width: 25px;
+  height: 25px;
+  top: 20%;
+  left: 20%;
+  animation: breathe 2s 3s ease-in-out infinite;
+}
+.fd-circle-3 {
+  width: 55px;
+  height: 55px;
+  bottom: 15%;
+  right: 52%;
+  animation: breathe 3s ease-in-out infinite;
+}
+.fd-circle-4 {
+  width: 15px;
+  height: 15px;
+  bottom: 35%;
+  right: 0;
+  animation: breathe 3s 4s ease-in-out infinite;
+}
+.fd-circle-5 {
+  width: 40px;
+  height: 40px;
+  left: 15%;
+  bottom: 30%;
+  border-width: 10px;
+  animation: bob 3s 1.5s ease-in-out infinite;
+}
+
+/* --- Fondagi chiziqli ikonlar --- */
+.fd-icon {
+  position: absolute;
+  font-size: 46px;
+  color: #231e41;
+  opacity: 0.15;
+}
+.fd-icon-1 {
+  top: 5%;
+  left: 25%;
+  animation: wiggle 3s 2s ease-in-out infinite;
+}
+.fd-icon-2 {
+  right: 0;
+  bottom: 0;
+  animation: wiggle 3s 1s ease-in-out infinite;
+}
+.fd-icon-3 {
+  left: 22%;
+  bottom: 18%;
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+/* --- Animatsiyalar --- */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.05);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-5px);
+  }
+  75% {
+    transform: translateY(5px);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+  25% {
+    transform: translateY(-5px) scale(1.1) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.1) rotate(5deg);
+  }
+}
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .fd-circle-1 {
+    width: 60px;
+    height: 60px;
+    border-width: 12px;
+  }
+}

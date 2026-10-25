@@ -1,74 +1,42 @@
-import { type JSX, useState } from "react";
+import { PiPizzaLight, PiCakeLight, PiHamburgerLight } from "react-icons/pi";
+import "../../../css/floatingDishes.css";
 
-const DISH_IMAGES = [
-  "/img/header-img-1.webp",
-  "/img/header-img-2.webp",
-  "/img/header-img-3.webp",
+const DISHES = [
+  { src: "/img/header-img-1.webp", alt: "Salad with croutons" },
+  { src: "/img/header-img-2.webp", alt: "Chicken salad" },
+  { src: "/img/header-img-3.webp", alt: "Pasta salad" },
 ];
 
-export default function FloatingDishes(): JSX.Element {
-  const [, setHovered] = useState<number | null>(null);
-
+export default function FloatingDishes() {
   return (
-    <>
-      <section className="fd-hero">
-        {/* Ghost background icons */}
-        {(["🍕", "🧁", "🍔", "🥗"] as const).map((icon, i) => (
-          <span
-            key={i}
-            className="fd-ghost"
-            style={{
-              top: ["75%", "25%", "10%", "85%"][i],
-              left: ["15%", "95%", "25%", "88%"][i],
-            }}
-          >
-            {icon}
-          </span>
+    <div className="fd-wrap">
+      <div className="fd-illustration">
+        {DISHES.map((dish, i) => (
+          <img
+            key={dish.src}
+            src={dish.src}
+            alt={dish.alt}
+            className={`fd-food fd-food-${i + 1}`}
+          />
         ))}
 
-        <div className="fd-right">
-          {/* Accent decorations */}
-          <div className="fd-dot fd-dot-1" />
-          <div className="fd-dot fd-dot-2" />
-          <div className="fd-dot fd-dot-3" />
-          <div className="fd-ring fd-ring-1" />
-
-          {/* Bubbles */}
-          <div className="fd-bubble fd-bubble-1">
-            <span className="em">😋</span> Om-nom-nom...
-          </div>
-          <div className="fd-bubble fd-bubble-2">
-            <span className="em">🥰</span> Sooooo delicious!
-          </div>
-
-          {/* Plate 1 — center-left, largest */}
-          <div
-            className="fd-plate fd-plate-1"
-            onMouseEnter={() => setHovered(0)}
-            onMouseLeave={() => setHovered(null)}
-          >
-            <img src={DISH_IMAGES[0]} alt="Dish 1" />
-          </div>
-
-          {/* Plate 2 — top-right */}
-          <div
-            className="fd-plate fd-plate-2"
-            onMouseEnter={() => setHovered(1)}
-            onMouseLeave={() => setHovered(null)}
-          >
-            <img src={DISH_IMAGES[1]} alt="Dish 2" />
-          </div>
-
-          {/* Plate 3 — bottom-right */}
-          <div
-            className="fd-plate fd-plate-3"
-            onMouseEnter={() => setHovered(2)}
-            onMouseLeave={() => setHovered(null)}
-          >
-            <img src={DISH_IMAGES[2]} alt="Dish 3" />
-          </div>
+        <div className="fd-dialog fd-dialog-1">
+          <span>😋</span> Om-nom-nom...
         </div>
-      </section>
-    </>
+        <div className="fd-dialog fd-dialog-2">
+          <span>🥰</span> Sooooo delicious!
+        </div>
+
+        <div className="fd-circle fd-ring fd-circle-1" />
+        <div className="fd-circle fd-dot fd-circle-2" />
+        <div className="fd-circle fd-dot fd-circle-3" />
+        <div className="fd-circle fd-dot fd-circle-4" />
+        <div className="fd-circle fd-ring fd-circle-5" />
+
+        <PiPizzaLight className="fd-icon fd-icon-1" />
+        <PiCakeLight className="fd-icon fd-icon-2" />
+        <PiHamburgerLight className="fd-icon fd-icon-3" />
+      </div>
+    </div>
   );
 }

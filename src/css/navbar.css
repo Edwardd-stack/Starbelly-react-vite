@@ -20,10 +20,34 @@ a {
   height: 100%;
   display: flex;
   background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Diagonal kulrang fon */
+.home-navbar .hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-navbar .hero-bg::after {
+  content: "";
+  position: absolute;
+  top: 500px;
+  left: -100%;
+  width: 300%;
+  height: 30vw;
+  background: #f9fafc;
+  transform: rotate(-30deg);
 }
 
 .home-navbar .navbar-container {
+  position: relative;
   margin-top: 40px;
+  z-index: 1;
 }
 
 .home-navbar .navbar-container .menu {
@@ -92,7 +116,7 @@ a {
 }
 
 .home-navbar .navbar-container .header-frame {
-  padding: 130px 0 70px 0;
+  padding: 60px 0 120px 0;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -169,228 +193,6 @@ a {
   font-weight: 400;
   line-height: normal;
   text-transform: none;
-}
-
-/* HomeNavbar dishes */
-
-.fd-hero {
-  position: relative;
-  height: 600px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* background ghost food icons */
-
-.fd-ghost {
-  position: absolute;
-  opacity: 0.2;
-  font-size: 44px;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-}
-
-/* == Plates == */
-
-.fd-right {
-  position: relative;
-  z-index: 10;
-  width: 560px;
-  height: 580px;
-  flex-shrink: 0;
-}
-
-/* circular plate base */
-
-.fd-plate {
-  position: absolute;
-  border-radius: 50%;
-  overflow: hidden;
-  cursor: pointer;
-}
-.fd-plate img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-}
-
-/* Plate positions matching */
-
-.fd-plate-1 {
-  width: 300px;
-  height: 300px;
-  top: 130px;
-  left: 0px;
-  animation: bob1 5s ease-in-out infinite;
-}
-.fd-plate-2 {
-  width: 280px;
-  height: 280px;
-  top: 0px;
-  right: 40px;
-  animation: bob2 4s ease-in-out infinite;
-}
-.fd-plate-3 {
-  width: 290px;
-  height: 290px;
-  bottom: 10px;
-  right: 20px;
-  animation: bob3 5s ease-in-out infinite;
-}
-
-/* Floating animation: yuqoriga-pastga */
-@keyframes bob1 {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-18px);
-  }
-}
-@keyframes bob2 {
-  0%,
-  100% {
-    transform: translateY(-10px);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-}
-@keyframes bob3 {
-  0%,
-  100% {
-    transform: translateY(6px);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
-/* pause animation on hover */
-.fd-plate:hover {
-  animation-play-state: paused !important;
-}
-
-/* Accent dots */
-
-.fd-dot {
-  position: absolute;
-  border-radius: 50%;
-  background: #f5c518;
-  pointer-events: none;
-  z-index: 5;
-}
-.fd-dot-1 {
-  width: 20px;
-  height: 20px;
-  top: 240px;
-  left: 280px;
-  opacity: 0.6;
-}
-.fd-dot-2 {
-  width: 16px;
-  height: 16px;
-  bottom: 120px;
-  left: 530px;
-  opacity: 0.5;
-}
-.fd-dot-3 {
-  width: 32px;
-  height: 32px;
-  bottom: 40px;
-  right: 310px;
-  opacity: 0.5;
-}
-
-/* Grey ring */
-
-.fd-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 3px solid rgba(0, 0, 0, 0.12);
-  pointer-events: none;
-  z-index: 5;
-}
-.fd-ring-1 {
-  width: 44px;
-  height: 44px;
-  top: 290px;
-  left: 298px;
-}
-
-/* Speech bubbles */
-
-.fd-bubble {
-  position: absolute;
-  z-index: 20;
-  background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.11);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 20px;
-  font-size: 15px;
-  font-weight: 500;
-  font-family: "Rubik", sans-serif;
-  color: #1b1d3a;
-  white-space: nowrap;
-  pointer-events: none;
-  animation: bubbleBob 3.5s ease-in-out infinite;
-}
-.fd-bubble .em {
-  font-size: 22px;
-}
-
-.fd-bubble-1 {
-  top: 30px;
-  right: 56px;
-  animation-delay: 0s;
-}
-.fd-bubble-2 {
-  bottom: 160px;
-  left: 190px;
-  animation-delay: 1.8s;
-}
-
-@keyframes bubbleBob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-/* Responsive */
-
-@media (max-width: 1024px) {
-  .fd-hero {
-    padding: 50px 40px;
-    gap: 30px;
-  }
-  .fd-right {
-    width: 460px;
-    height: 480px;
-  }
-  .fd-plate-1 {
-    width: 240px;
-    height: 240px;
-  }
-  .fd-plate-2 {
-    width: 206px;
-    height: 206px;
-  }
-  .fd-plate-3 {
-    width: 222px;
-    height: 222px;
-  }
 }
 
 /* ===== OTHER NAVBAR ===== */
