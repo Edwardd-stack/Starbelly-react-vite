@@ -28,7 +28,7 @@ export default function TopBar() {
                 <NavLink to="/">Home</NavLink>
               </Box>
               <Box className="hover-line">
-                <NavLink to="/products">Products</NavLink>
+                <NavLink to="/menu">Menu</NavLink>
               </Box>
               {authMember ? (
                 <Box className="hover-line">

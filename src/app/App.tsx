@@ -1,6 +1,6 @@
 import { Route, Routes, useLocation } from "react-router-dom";
 import HomePage from "./screens/homePage";
-import ProductsPage from "./screens/productsPage";
+import MenuPage from "./screens/menuPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
@@ -20,7 +20,7 @@ function App() {
       {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/products/*" element={<ProductsPage />} />
+        <Route path="/menu/*" element={<MenuPage />} />
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/user-page" element={<UserPage />} />
         <Route path="/help" element={<HelpPage />} />
