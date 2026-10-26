@@ -4,6 +4,7 @@ import NewDishes from "./NewDishes";
 import Promotions from "./Promotions";
 import ActiveUsers from "./ActiveUsers";
 import WhyUs from "./WhyUs";
+import MobileApp from "./MobileApp";
 import "../../../css/home.css";
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Promotions />
       <ActiveUsers />
       <WhyUs />
+      <MobileApp />
     </div>
   );
 }

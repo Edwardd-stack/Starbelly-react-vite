@@ -1,6 +1,5 @@
-import { Box, Container, Stack } from "@mui/material";
-import { NavLink } from "react-router-dom";
-import styled from "@emotion/styled";
+import { Container } from "@mui/material";
+import { Link } from "react-router-dom";
 import {
   FaLinkedinIn,
   FaInstagram,
@@ -8,78 +7,60 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 
-const Footers = styled.div`
-  width: 100%;
-  height: 590px;
-  display: flex;
-  background: #f4f6f8;
-  background-size: cover;
-`;
+const FOOTER_PAGES = [
+  { label: "Home", path: "/" },
+  { label: "Menu", path: "/menu" },
+  { label: "Orders", path: "/orders" },
+  { label: "Help", path: "/help" },
+];
 
 export default function Footer() {
   return (
-    <Footers className="footer">
-      <Container className="footer-container">
-        <Stack className="footer-frame">
-          <Stack className="footer-detail">
-            <Box className="footer-main-txt">Download our mobile app.</Box>
-            <Box className="footer-desc-txt">
-              Let no one ever ask for forgiveness for choosing the right thing
-              to achieve.
-            </Box>
-            <Box className="footer-apps">
-              <a className="footer-googleplay" href="https://www.google.com/">
-                <img src="./img/googleplay-btn.svg" alt="google-play" />
-              </a>
-              <a className="footer-appstore" href="https://www.apple.com/">
-                <img src="./img/appstore-btn.svg" alt="app-store" />
-              </a>
-            </Box>
-          </Stack>
-          <Stack className="footer-img">
-            <Box className="phones">
-              <img src="./img/phones.png" alt="phones" />
-            </Box>
-          </Stack>
-        </Stack>
+    <footer className="footer">
+      <div className="footer-info">
+        <Container>
+          <div className="footer-cols">
+            <div className="footer-col footer-brand">
+              <Link to="/" className="footer-logo">
+                <img src="/icons/logo.svg" alt="Starbelly logo" />
+              </Link>
+              <p>Fresh food, fast delivery and a cozy place to eat in the heart of the city.</p>
+              <div className="footer-social">
+                <a href="#" aria-label="LinkedIn"><FaLinkedinIn /></a>
+                <a href="#" aria-label="Instagram"><FaInstagram /></a>
+                <a href="#" aria-label="Facebook"><FaFacebookF /></a>
+                <a href="#" aria-label="YouTube"><FaYoutube /></a>
+              </div>
+            </div>
 
-        <Stack
-          style={{
-            border: "1px solid #C5C8C9",
-            width: "100%",
-            opacity: "0.2",
-          }}
-          sx={{ mt: "30px" }}
-        ></Stack>
-        <Stack className="footer-copyright">
-          <Box className="footer-logo">
-            <NavLink to="/">
-              <img
-                className="footer-brand-logo"
-                src="/icons/logo.svg"
-                alt="Starbelly-logo"
-              />
-            </NavLink>
-          </Box>
-          <Box className="footer-social-icons">
-            <a href="">
-              <FaLinkedinIn />
-            </a>
-            <a href="">
-              <FaInstagram />
-            </a>
-            <a href="">
-              <FaFacebookF />
-            </a>
-            <a href="">
-              <FaYoutube />
-            </a>
-          </Box>
-          <Box className="footer-copyright-txt">
-            © Copyright Starbelly. All rights reserved.
-          </Box>
-        </Stack>
-      </Container>
-    </Footers>
+            <div className="footer-col">
+              <h5>Pages</h5>
+              {FOOTER_PAGES.map((page) => (
+                <Link key={page.path} to={page.path}>
+                  {page.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="footer-col">
+              <h5>Contact</h5>
+              <span>Seoul, Gangnam-gu</span>
+              <a href="tel:+821012345678">+82 10 1234 5678</a>
+              <a href="mailto:hello@starbelly.com">hello@starbelly.com</a>
+            </div>
+
+            <div className="footer-col">
+              <h5>Opening hours</h5>
+              <span>Mon–Fri: 10:00–22:00</span>
+              <span>Sat–Sun: 11:00–23:00</span>
+            </div>
+          </div>
+
+          <p className="footer-copyright">
+            © {new Date().getFullYear()} Starbelly. All rights reserved.
+          </p>
+        </Container>
+      </div>
+    </footer>
   );
 }
