@@ -3,7 +3,7 @@ import PopularDishes from "./PopularDishes";
 import NewDishes from "./NewDishes";
 import Promotions from "./Promotions";
 import ActiveUsers from "./ActiveUsers";
-import Events from "./Events";
+import WhyUs from "./WhyUs";
 import "../../../css/home.css";
 
 export default function HomePage() {
@@ -14,7 +14,7 @@ export default function HomePage() {
       <NewDishes />
       <Promotions />
       <ActiveUsers />
-      <Events />
+      <WhyUs />
     </div>
   );
 }

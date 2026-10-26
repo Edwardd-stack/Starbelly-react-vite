@@ -702,3 +702,122 @@
     font-size: 46px;
   }
 }
+
+/** ===== WHY US ===== **/
+
+.why-us-frame {
+  width: 100%;
+  padding: 100px 0;
+  background: #fff;
+}
+
+.why-us-frame .why-intro {
+  margin-bottom: 50px;
+  text-align: center;
+}
+.why-us-frame .why-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+.why-us-frame .why-divider-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff8e1;
+  font-size: 22px;
+}
+.why-us-frame .why-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #6f6f87;
+}
+.why-us-frame .why-title {
+  margin-top: 8px;
+  font-size: 45px;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.why-us-frame .why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.why-us-frame .why-card {
+  position: relative;
+  padding: 34px 28px;
+  border: 1.5px solid #eef0f4;
+  border-radius: 20px;
+  background: #fff;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.why-us-frame .why-card:hover {
+  transform: translateY(-6px);
+  border-color: #f5c332;
+  box-shadow: 0 18px 40px rgba(35, 30, 65, 0.08);
+}
+
+/* Katta raqam: o'ng yuqori burchakda, hover'da sariq */
+.why-us-frame .why-number {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: #eef0f4;
+  transition: color 0.35s ease;
+}
+.why-us-frame .why-card:hover .why-number {
+  color: #f5c332;
+}
+
+.why-us-frame .why-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #fff8e1;
+  font-size: 30px;
+  transition: background 0.35s ease;
+}
+.why-us-frame .why-card:hover .why-icon {
+  background: #f5c332;
+}
+
+.why-us-frame .why-card h4 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.why-us-frame .why-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6f87;
+}
+
+@media (max-width: 1100px) {
+  .why-us-frame .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .why-us-frame .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .why-us-frame .why-title {
+    font-size: 34px;
+  }
+}
