@@ -572,3 +572,133 @@
     font-size: 34px;
   }
 }
+
+/** ===== PROMOTIONS ===== **/
+
+.promotions-frame {
+  width: 100%;
+  padding: 90px 0;
+  background: #fff;
+}
+
+.promotions-frame .promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* Banner: butun banner bosiladigan havola */
+.promotions-frame .promo-banner {
+  position: relative;
+  min-height: 300px;
+  padding: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.promotions-frame .promo-yellow {
+  background: #f5c332;
+}
+.promotions-frame .promo-dark {
+  background: #231e41;
+}
+/* to'q bannerda hamma matn oq */
+.promotions-frame .promo-dark,
+.promotions-frame .promo-dark * {
+  color: #fff;
+}
+
+.promotions-frame .promo-tag {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.promotions-frame .promo-dark .promo-tag {
+  background: rgba(245, 195, 50, 0.2);
+  color: #f5c332;
+}
+
+.promotions-frame .promo-title {
+  margin: 14px 0 6px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.promotions-frame .promo-subtitle {
+  max-width: 260px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.promotions-frame .promo-note {
+  margin: 6px 0 20px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.promotions-frame .promo-btn {
+  height: 44px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+.promotions-frame .promo-yellow .promo-btn {
+  background: #231e41;
+  color: #fff;
+}
+.promotions-frame .promo-dark .promo-btn {
+  background: #f5c332;
+  color: #231e41;
+}
+.promotions-frame .promo-banner:hover .promo-btn {
+  transform: translateY(-2px);
+}
+
+/* Doira rasm: hover'da aylanadi */
+.promotions-frame .promo-img {
+  width: 230px;
+  height: 230px;
+  flex-shrink: 0;
+  margin-right: -10px;
+  border: 8px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.6s ease;
+}
+.promotions-frame .promo-banner:hover .promo-img {
+  transform: rotate(-12deg) scale(1.05);
+}
+
+@media (max-width: 1100px) {
+  .promotions-frame .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .promotions-frame .promo-banner {
+    padding: 30px 24px;
+  }
+  .promotions-frame .promo-img {
+    width: 140px;
+    height: 140px;
+  }
+  .promotions-frame .promo-title {
+    font-size: 46px;
+  }
+}
