@@ -1,14 +1,11 @@
-/* ===== TOP BAR (sticky menyu) ===== */
+/* ===== TOP BAR (menyu) ===== */
 
+/* Oddiy oqimda: sahifa bilan birga yuqoriga ketadi */
 .top-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
+  position: relative;
+  z-index: 10;
   background: #fff;
   border-bottom: 1px solid #f2f3f5;
-  transition: box-shadow 0.3s ease-in-out;
 }
 
 .top-bar .menu {
@@ -17,19 +14,6 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  transition: height 0.3s ease-in-out;
-}
-
-/* aylantirilgandan keyin */
-.top-bar.scrolled {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-.top-bar.scrolled .menu {
-  height: 80px;
-}
-
-.top-bar-spacer {
-  height: 120px;
 }
 
 .top-bar .brand-logo {
