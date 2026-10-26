@@ -951,3 +951,158 @@
     min-height: 300px;
   }
 }
+
+/** ========== ACTIVE USERS ========== **/
+
+.active-users-frame {
+  width: 100%;
+  padding: 70px 0;
+  background: #f9fafc;
+}
+
+.active-users-frame .users-intro {
+  margin-bottom: 50px;
+  text-align: center;
+}
+.active-users-frame .users-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+.active-users-frame .users-divider-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff8e1;
+  font-size: 22px;
+}
+.active-users-frame .users-kicker {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #6f6f87;
+}
+.active-users-frame .users-title {
+  margin-top: 8px;
+  font-size: 45px;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.active-users-frame .users-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.active-users-frame .user-card {
+  position: relative;
+  padding: 40px 20px 28px;
+  border: 1.5px solid transparent;
+  border-radius: 24px;
+  background: #fff;
+  text-align: center;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.active-users-frame .user-card:hover {
+  transform: translateY(-6px);
+  border-color: #f5c332;
+  box-shadow: 0 18px 40px rgba(35, 30, 65, 0.08);
+}
+
+.active-users-frame .user-rank {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-weight: 700;
+  color: #d6d8e0;
+}
+.active-users-frame .user-crown {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+}
+.active-users-frame .user-crown * {
+  color: #f5c332;
+}
+
+/* Avatar atrofidagi uzuq-uzuq halqa: hover'da aylanadi */
+.active-users-frame .user-ring {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 5px;
+  border: 2px dashed #f5c332;
+  border-radius: 50%;
+  transition: transform 0.6s ease;
+}
+.active-users-frame .user-card:hover .user-ring {
+  transform: rotate(20deg);
+}
+.active-users-frame .user-avatar {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  object-fit: cover;
+  font-size: 34px;
+  font-weight: 600;
+  color: #fff;
+  transition: transform 0.6s ease;
+}
+/* halqa aylanganda avatar to'g'ri tursin */
+.active-users-frame .user-card:hover .user-avatar {
+  transform: rotate(-20deg);
+}
+
+.active-users-frame .user-card h4 {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.active-users-frame .user-desc {
+  font-size: 14px;
+  color: #6f6f87;
+}
+
+.active-users-frame .user-points {
+  margin-top: 16px;
+  padding: 7px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  background: #fff8e1;
+  font-size: 13px;
+  font-weight: 500;
+}
+.active-users-frame .user-points svg,
+.active-users-frame .user-points svg * {
+  color: #f5c332;
+}
+
+@media (max-width: 1100px) {
+  .active-users-frame .users-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .active-users-frame .users-grid {
+    grid-template-columns: 1fr;
+  }
+  .active-users-frame .users-title {
+    font-size: 34px;
+  }
+}
