@@ -1,104 +1,148 @@
-import React from "react";
-import { Box, Button, Stack } from "@mui/material";
-import IconButton from "@mui/material/IconButton";
-import Badge from "@mui/material/Badge";
-import Menu from "@mui/material/Menu";
-import { MdCancel } from "react-icons/md";
-import { MdShoppingCart } from "react-icons/md";
+import { useState, type MouseEvent } from "react";
+import { Badge, Box, IconButton, Menu } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { MdAdd, MdClose, MdRemove, MdShoppingBasket } from "react-icons/md";
+import { useGlobals } from "../../hooks/useGlobals";
+import OrderService from "../../services/OrderService";
+import type { BasketHandlers } from "../../hooks/useBasket";
+import { formatWon, imageUrl, Messages, ORDER_RULES } from "../../../lib/config";
+import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import "../../../css/basket.css";
 
-export default function Basket() {
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
+interface BasketProps extends BasketHandlers {
+  setLoginOpen: (open: boolean) => void;
+}
+
+export default function Basket(props: BasketProps) {
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen } = props;
+  const { authMember, setOrderBuilder } = useGlobals();
+  const navigate = useNavigate();
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const itemsPrice = cartItems.reduce((sum, item) => sum + item.quantity * item.price, 0);
+  const delivery =
+    itemsPrice > 0 && itemsPrice < ORDER_RULES.FREE_DELIVERY_FROM ? ORDER_RULES.DELIVERY_FEE : 0;
+  const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const left = ORDER_RULES.FREE_DELIVERY_FROM - itemsPrice;
 
   /** HANDLERS **/
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    setAnchorEl(e.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
+  const proceedOrder = async () => {
+    try {
+      setAnchorEl(null);
+      if (!authMember) return setLoginOpen(true);
+      if (!cartItems.length) throw new Error(Messages.error4);
+
+      setLoading(true);
+      await new OrderService().createOrder(cartItems);
+      onDeleteAll();
+      setOrderBuilder(new Date());
+      sweetTopSmallSuccessAlert("Order created — continue to payment");
+      navigate("/orders");
+    } catch (err) {
+      sweetErrorHandling(err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <Box>
       <IconButton
-        aria-label="cart"
-        id="basic-button"
-        aria-controls={open ? "basic-menu" : undefined}
-        aria-haspopup="true"
-        aria-expanded={open ? "true" : undefined}
-        onClick={handleClick}
+        aria-label="Basket"
+        onClick={(e: MouseEvent<HTMLButtonElement>) => setAnchorEl(e.currentTarget)}
+        className="basket-trigger"
       >
-        <Badge badgeContent={3} color="secondary">
-          <img src={"/icons/cart.svg"} />
+        <Badge badgeContent={count} color="secondary">
+          <img src="/icons/cart.svg" alt="" />
         </Badge>
       </IconButton>
+
       <Menu
         anchorEl={anchorEl}
-        id="account-menu"
-        open={open}
-        onClose={handleClose}
-        // onClick={handleClose}
-        slotProps={{
-          paper: {
-            elevation: 0,
-            sx: {
-              overflow: "visible",
-              filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
-              mt: 1.5,
-              "& .MuiAvatar-root": {
-                width: 32,
-                height: 32,
-                ml: -0.5,
-                mr: 1,
-              },
-              "&:before": {
-                content: '""',
-                display: "block",
-                position: "absolute",
-                top: 0,
-                right: 14,
-                width: 10,
-                height: 10,
-                bgcolor: "background.paper",
-                transform: "translateY(-50%) rotate(45deg)",
-                zIndex: 0,
-              },
-            },
-          },
-        }}
+        open={Boolean(anchorEl)}
+        onClose={() => setAnchorEl(null)}
         transformOrigin={{ horizontal: "right", vertical: "top" }}
         anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        slotProps={{ paper: { className: "basket-paper" } }}
       >
-        <Stack className={"basket-frame"}>
-          <Box className={"all-check-box"}>
-            <div>Cart is empty!</div>
-          </Box>
+        <div className="basket-frame">
+          <div className="basket-head">
+            <h4>Your basket</h4>
+            {cartItems.length > 0 && (
+              <button className="basket-clear" onClick={onDeleteAll}>
+                Clear all
+              </button>
+            )}
+          </div>
 
-          <Box className={"orders-main-wrapper"}>
-            <Box className={"orders-wrapper"}>
-              <Box className={"basket-info-box"}>
-                <div className={"cancel-btn"}>
-                  <MdCancel color={"primary"} />
-                </div>
-                <img src={"/img/chevrefrit.jpg"} className={"product-img"} />
-                <span className={"product-name"}>Chevrefrit au miel</span>
-                <p className={"product-price"}>$12 x 1</p>
-                <Box sx={{ minWidth: 120 }}>
-                  <div className="col-2">
-                    <button className="remove">-</button>{" "}
-                    <button className="add">+</button>
+          {!cartItems.length ? (
+            <div className="basket-empty">
+              <MdShoppingBasket />
+              <p>Basket is empty</p>
+              <button
+                onClick={() => {
+                  setAnchorEl(null);
+                  navigate("/menu");
+                }}
+              >
+                Browse menu
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="basket-list">
+                {cartItems.map((item) => (
+                  <div className="basket-item" key={item._id}>
+                    <img src={imageUrl(item.image)} alt={item.name} />
+                    <div className="basket-item-info">
+                      <span className="basket-item-name">{item.name}</span>
+                      <span className="basket-item-price">{formatWon(item.price)}</span>
+                    </div>
+                    <div className="basket-qty">
+                      <button onClick={() => onRemove(item)} aria-label="Decrease">
+                        <MdRemove />
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button onClick={() => onAdd({ ...item, quantity: 1 })} aria-label="Increase">
+                        <MdAdd />
+                      </button>
+                    </div>
+                    <button className="basket-remove" onClick={() => onDelete(item)} aria-label="Remove">
+                      <MdClose />
+                    </button>
                   </div>
-                </Box>
-              </Box>
-            </Box>
-          </Box>
-          <Box className={"basket-order"}>
-            <span className={"price"}>Total: $100 (98 +2)</span>
-            <Button startIcon={<MdShoppingCart />} variant={"contained"}>
-              Order
-            </Button>
-          </Box>
-        </Stack>
+                ))}
+              </div>
+
+              {left > 0 && (
+                <div className="basket-delivery-hint">
+                  Add {formatWon(left)} more for free delivery
+                  <span style={{ width: `${Math.min((itemsPrice / ORDER_RULES.FREE_DELIVERY_FROM) * 100, 100)}%` }} />
+                </div>
+              )}
+
+              <div className="basket-summary">
+                <div>
+                  <span>Items</span>
+                  <b>{formatWon(itemsPrice)}</b>
+                </div>
+                <div>
+                  <span>Delivery</span>
+                  <b>{delivery ? formatWon(delivery) : "Free"}</b>
+                </div>
+                <div className="basket-total">
+                  <span>Total</span>
+                  <b>{formatWon(itemsPrice + delivery)}</b>
+                </div>
+              </div>
+
+              <button className="basket-order-btn" onClick={proceedOrder} disabled={loading}>
+                {authMember ? "Place order" : "Login to order"}
+              </button>
+            </>
+          )}
+        </div>
       </Menu>
     </Box>
   );

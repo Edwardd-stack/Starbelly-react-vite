@@ -9,7 +9,7 @@ import type { NavbarProps } from "../../../lib/types/common";
 import "../../../css/topBar.css";
 
 export default function TopBar(props: NavbarProps) {
-  const { setSignupOpen, setLoginOpen, handleLogoutRequest } = props;
+  const { setSignupOpen, setLoginOpen, handleLogoutRequest, basket } = props;
   const { authMember } = useGlobals();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -50,7 +50,7 @@ export default function TopBar(props: NavbarProps) {
               <NavLink to="/help">Help</NavLink>
             </Box>
 
-            <Basket />
+            <Basket {...basket} setLoginOpen={setLoginOpen} />
 
             {!authMember ? (
               <Stack direction="row" spacing={1}>

@@ -10,6 +10,7 @@ import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer/Footer";
 import AuthenticationModal from "./components/auth";
 import { useGlobals } from "./hooks/useGlobals";
+import useBasket from "./hooks/useBasket";
 import MemberService from "./services/MemberService";
 import { sweetConfirm, sweetErrorHandling, sweetTopSmallSuccessAlert } from "../lib/sweetAlert";
 import "../css/app.css";
@@ -22,6 +23,7 @@ function App() {
   const { setAuthMember } = useGlobals();
   const [signupOpen, setSignupOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const basket = useBasket();
 
   /** HANDLERS **/
   const handleLogoutRequest = async () => {
@@ -36,7 +38,7 @@ function App() {
     }
   };
 
-  const navbarProps = { setSignupOpen, setLoginOpen, handleLogoutRequest };
+  const navbarProps = { setSignupOpen, setLoginOpen, handleLogoutRequest, basket };
 
   return (
     <>
