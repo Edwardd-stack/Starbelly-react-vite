@@ -5,6 +5,7 @@ import MenuPage from "./screens/menuPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
+import PaymentPage from "./screens/paymentPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer/Footer";
@@ -49,6 +50,7 @@ function App() {
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/user-page" element={<UserPage />} />
         <Route path="/help" element={<HelpPage />} />
+        <Route path="/payment/:result" element={<PaymentPage />} />
       </Routes>
       <Footer />
 
