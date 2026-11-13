@@ -4,6 +4,7 @@ import { LuChevronDown, LuFileText, LuMail, LuMapPin, LuMessageCircleQuestion, L
 import { faq } from "../../../lib/data/faq";
 import { terms } from "../../../lib/data/terms";
 import { RESTAURANT } from "../../../lib/data/restaurant";
+import KakaoMap from "../../components/kakaoMap";
 import "../../../css/help.css";
 
 const TABS = [
@@ -84,15 +85,8 @@ export default function HelpPage() {
                 <b>11:00 – 23:00</b>
               </div>
             </div>
-            <div className="contact-map" id="contact-map">
-              <a
-                className="map-fallback"
-                href={`https://map.kakao.com/link/map/${RESTAURANT.name},${RESTAURANT.lat},${RESTAURANT.lng}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <LuMapPin /> Open in Kakao Map
-              </a>
+            <div className="contact-map">
+              <KakaoMap lat={RESTAURANT.lat} lng={RESTAURANT.lng} name={RESTAURANT.name} />
             </div>
           </div>
         )}
