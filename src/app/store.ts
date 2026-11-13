@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 import type { Action, ThunkAction } from "@reduxjs/toolkit";
+import HomePageReducer from "./screens/homePage/slice";
 
 export const store = configureStore({
   reducer: {
-    _: (s = null) => s,
+    homePage: HomePageReducer,
   },
 });
 

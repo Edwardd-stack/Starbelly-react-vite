@@ -1106,3 +1106,9 @@
     font-size: 34px;
   }
 }
+
+/* Kartalar tafsilot sahifasiga olib boradi */
+.popular-dishes-frame .dish-img,
+.new-dishes-frame .new-card {
+  cursor: pointer;
+}

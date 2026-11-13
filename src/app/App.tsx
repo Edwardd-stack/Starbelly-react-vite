@@ -44,7 +44,7 @@ function App() {
     <>
       {location.pathname === "/" ? <HomeNavbar {...navbarProps} /> : <OtherNavbar {...navbarProps} />}
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomePage onAdd={basket.onAdd} />} />
         <Route path="/menu/*" element={<MenuPage />} />
         <Route path="/orders" element={<OrdersPage />} />
         <Route path="/user-page" element={<UserPage />} />

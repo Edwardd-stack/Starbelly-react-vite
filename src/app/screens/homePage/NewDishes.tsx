@@ -2,26 +2,18 @@ import { Container } from "@mui/material";
 import { IoArrowForward } from "react-icons/io5";
 import { LuUtensils } from "react-icons/lu";
 import { PiSparkleFill } from "react-icons/pi";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import Divider from "../../components/divider";
-
-// Vaqtincha ma'lumot. 06-bosqichda backenddan keladi:
-// productService.getProducts({ order: "createdAt", limit: 4 })
-interface NewDish {
-  _id: string;
-  productName: string;
-  productDesc: string;
-  productPrice: number;
-  productImage: string;
-}
-
-const NEW_DISHES: NewDish[] = [
-  { _id: "n1", productName: "Truffle Burger", productDesc: "Brioche bun, wagyu beef, truffle mayo, aged cheddar", productPrice: 17, productImage: "/img/smoky-burger.webp" },
-  { _id: "n2", productName: "Poke Bowl", productDesc: "Brown rice, chicken, corn, avocado, chili", productPrice: 12, productImage: "/img/veggie-bowl.webp" },
-  { _id: "n3", productName: "Sushi Set Deluxe", productDesc: "Salmon, tuna, maki rolls, wakame, ginger", productPrice: 22, productImage: "/img/salmon-sushi.webp" },
-  { _id: "n4", productName: "Ragu Tagliatelle", productDesc: "Fresh pasta, slow-cooked beef ragu, basil", productPrice: 15, productImage: "/img/creamy-pasta.webp" },
-];
+import { retrieveNewDishes } from "./selector";
+import { formatWon, imageUrl } from "../../../lib/config";
 
 export default function NewDishes() {
+  const newDishes = useSelector(retrieveNewDishes);
+  const navigate = useNavigate();
+
+  if (!newDishes.length) return null;
+
   return (
     <section className="new-dishes-frame">
       <Container>
@@ -40,15 +32,15 @@ export default function NewDishes() {
           </div>
 
           <div className="new-grid">
-            {NEW_DISHES.map((dish) => (
-              <div className="new-card" key={dish._id}>
+            {newDishes.map((dish) => (
+              <div className="new-card" key={dish._id} onClick={() => navigate(`/menu/${dish._id}`)}>
                 <span className="new-badge">
                   <PiSparkleFill />
                   NEW
                 </span>
 
                 <div className="new-img">
-                  <img src={dish.productImage} alt={dish.productName} />
+                  <img src={imageUrl(dish.productImages[0])} alt={dish.productName} />
                 </div>
 
                 <h3 className="new-name">{dish.productName}</h3>
@@ -56,8 +48,7 @@ export default function NewDishes() {
 
                 <div className="new-foot">
                   <span className="new-price">
-                    <sup>$</sup>
-                    {dish.productPrice}
+                    {formatWon(dish.productPrice)}
                   </span>
                   <button className="new-go" aria-label="View dish">
                     <IoArrowForward />

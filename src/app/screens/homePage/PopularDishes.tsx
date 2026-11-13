@@ -9,91 +9,25 @@ import {
   MdRestaurantMenu,
 } from "react-icons/md";
 import { LuUtensils } from "react-icons/lu";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import Divider from "../../components/divider";
+import { retrievePopularDishes } from "./selector";
+import { formatCount, formatWon, imageUrl } from "../../../lib/config";
+import type { CartItem } from "../../../lib/types/search";
+import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 import "swiper/css";
 
-// Vaqtincha ma'lumot. 06-bosqichda backenddan keladi
-interface PopularDish {
-  _id: string;
-  productName: string;
-  productPrice: number;
-  productViews: number;
-  productLikes: number;
-  productImage: string;
+interface PopularDishesProps {
+  onAdd: (item: CartItem) => void;
 }
 
-const POPULAR_DISHES: PopularDish[] = [
-  {
-    _id: "1",
-    productName: "Smoky Burger",
-    productPrice: 14,
-    productViews: 10400,
-    productLikes: 117,
-    productImage: "/img/smoky-burger.webp",
-  },
-  {
-    _id: "2",
-    productName: "Veggie Bowl",
-    productPrice: 11,
-    productViews: 8200,
-    productLikes: 96,
-    productImage: "/img/veggie-bowl.webp",
-  },
-  {
-    _id: "3",
-    productName: "Salmon Sushi",
-    productPrice: 18,
-    productViews: 7600,
-    productLikes: 143,
-    productImage: "/img/salmon-sushi.webp",
-  },
-  {
-    _id: "4",
-    productName: "Creamy Pasta",
-    productPrice: 13,
-    productViews: 6900,
-    productLikes: 88,
-    productImage: "/img/creamy-pasta.webp",
-  },
-  {
-    _id: "5",
-    productName: "Double Cheese Burger",
-    productPrice: 16,
-    productViews: 5300,
-    productLikes: 71,
-    productImage: "/img/smoky-burger.webp",
-  },
-  {
-    _id: "6",
-    productName: "Green Bowl",
-    productPrice: 10,
-    productViews: 4800,
-    productLikes: 64,
-    productImage: "/img/veggie-bowl.webp",
-  },
-  {
-    _id: "7",
-    productName: "Dragon Roll",
-    productPrice: 19,
-    productViews: 4100,
-    productLikes: 59,
-    productImage: "/img/salmon-sushi.webp",
-  },
-  {
-    _id: "8",
-    productName: "Pasta Bolognese",
-    productPrice: 12,
-    productViews: 3700,
-    productLikes: 42,
-    productImage: "/img/creamy-pasta.webp",
-  },
-];
+export default function PopularDishes({ onAdd }: PopularDishesProps) {
+  const popularDishes = useSelector(retrievePopularDishes);
+  const navigate = useNavigate();
 
-// 10400 -> "10K", 117 -> "117"
-const formatCount = (value: number): string =>
-  new Intl.NumberFormat("en", { notation: "compact" }).format(value);
+  if (!popularDishes.length) return null;
 
-export default function PopularDishes() {
   return (
     <section className="popular-dishes-frame">
       <Container>
@@ -129,7 +63,7 @@ export default function PopularDishes() {
         <Swiper
           modules={[Navigation]}
           navigation={{ prevEl: ".popular-prev", nextEl: ".popular-next" }}
-          loop={true}
+          loop={popularDishes.length > 4}
           speed={800}
           spaceBetween={30}
           breakpoints={{
@@ -138,23 +72,22 @@ export default function PopularDishes() {
             1200: { slidesPerView: 4 },
           }}
         >
-          {POPULAR_DISHES.map((dish) => (
+          {popularDishes.map((dish) => (
             <SwiperSlide key={dish._id}>
               <div className="dish-card">
-                <div className="dish-img">
-                  <img src={dish.productImage} alt={dish.productName} />
+                <div className="dish-img" onClick={() => navigate(`/menu/${dish._id}`)}>
+                  <img src={imageUrl(dish.productImages[0])} alt={dish.productName} />
 
                   {/* Narx yorlig'i: chap yuqori burchakda doim ko'rinadi */}
                   <div className="dish-price-tag">
-                    <sup>$</sup>
-                    {dish.productPrice}
+                    {formatWon(dish.productPrice)}
                   </div>
 
                   {/* Hover'da: chapda like, o'ngda ko'rishlar soni */}
                   <div className="dish-overlay">
-                    <button className="dish-like-float" aria-label="Like">
+                    <span className="dish-like-float" aria-label="Likes">
                       <IoHeartOutline />
-                    </button>
+                    </span>
                     <span className="dish-views">
                       <MdOutlineRemoveRedEye />
                       {formatCount(dish.productViews)}
@@ -163,15 +96,15 @@ export default function PopularDishes() {
                 </div>
 
                 <div className="dish-title">
-                  <img className="dish-avatar" src={dish.productImage} alt="" />
+                  <img className="dish-avatar" src={imageUrl(dish.productImages[0])} alt="" />
                   <h3 className="dish-name">{dish.productName}</h3>
                 </div>
 
                 <div className="dish-meta">
-                  <button className="dish-like" aria-label="Like">
+                  <span className="dish-like" aria-label="Likes">
                     <IoHeartOutline />
                     <span>{formatCount(dish.productLikes)}</span>
-                  </button>
+                  </span>
                   <span className="dish-dot" />
                   <span className="dish-meta-views">
                     <MdOutlineRemoveRedEye />
@@ -179,7 +112,20 @@ export default function PopularDishes() {
                   </span>
                 </div>
 
-                <button className="dish-cart" aria-label="Add to basket">
+                <button
+                  className="dish-cart"
+                  aria-label="Add to basket"
+                  onClick={() => {
+                    onAdd({
+                      _id: dish._id,
+                      name: dish.productName,
+                      price: dish.productPrice,
+                      image: dish.productImages[0],
+                      quantity: 1,
+                    });
+                    sweetTopSmallSuccessAlert(`${dish.productName} added`, 1200);
+                  }}
+                >
                   <MdAddShoppingCart />
                   <span>Add to basket</span>
                 </button>
