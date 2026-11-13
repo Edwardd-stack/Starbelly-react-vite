@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { LuCircleCheck, LuCircleX, LuLoader } from "react-icons/lu";
@@ -13,6 +14,7 @@ export default function PaymentPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { setOrderBuilder } = useGlobals();
+  const { t } = useTranslation();
   const [state, setState] = useState<"loading" | "done" | "error">(
     result === "success" ? "loading" : "error",
   );
@@ -49,23 +51,23 @@ export default function PaymentPage() {
         {state === "loading" && (
           <>
             <LuLoader className="spin" />
-            <h3>Confirming your payment...</h3>
+            <h3>{t("orders.confirming")}</h3>
           </>
         )}
         {state === "done" && (
           <>
             <LuCircleCheck className="ok" />
-            <h3>Payment complete — {formatWon(amount)}</h3>
-            <p>Your order went straight to our kitchen.</p>
-            <Link to="/orders">Go to my orders</Link>
+            <h3>{t("orders.paid", { amount: formatWon(amount) })}</h3>
+            <p>{t("orders.paidText")}</p>
+            <Link to="/orders">{t("orders.goOrders")}</Link>
           </>
         )}
         {state === "error" && (
           <>
             <LuCircleX className="fail" />
-            <h3>Payment failed</h3>
+            <h3>{t("orders.failed")}</h3>
             <p>{message}</p>
-            <Link to="/orders">Back to my orders</Link>
+            <Link to="/orders">{t("orders.backOrders")}</Link>
           </>
         )}
       </Container>

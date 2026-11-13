@@ -1,4 +1,5 @@
 import { Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { LuUtensils } from "react-icons/lu";
 import { PiCrownSimpleFill, PiStarFill } from "react-icons/pi";
 import { useSelector } from "react-redux";
@@ -11,6 +12,7 @@ const AVATAR_COLORS = ["#f5c332", "#ff8a65", "#7e9cf5", "#6cc4a1"];
 
 export default function ActiveUsers() {
   const topUsers = useSelector(retrieveTopUsers);
+  const { t } = useTranslation();
 
   if (!topUsers.length) return null;
 
@@ -25,8 +27,8 @@ export default function ActiveUsers() {
             </span>
             <Divider width="70" height="2" bg="#f5c332" />
           </div>
-          <p className="users-kicker">Our community</p>
-          <h2 className="users-title">Most active foodies</h2>
+          <p className="users-kicker">{t("home.usersKicker")}</p>
+          <h2 className="users-title">{t("home.usersTitle")}</h2>
         </div>
 
         <div className="users-grid">
@@ -59,10 +61,10 @@ export default function ActiveUsers() {
               </div>
 
               <h4>{user.memberNick}</h4>
-              <p className="user-desc">{user.memberDesc || "Starbelly foodie"}</p>
+              <p className="user-desc">{user.memberDesc || t("home.foodie")}</p>
               <div className="user-points">
                 <PiStarFill />
-                {user.memberPoints} points
+                {user.memberPoints} {t("nav.points")}
               </div>
             </div>
           ))}

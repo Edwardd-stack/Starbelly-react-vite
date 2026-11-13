@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { LuCamera, LuSave } from "react-icons/lu";
 import MemberService from "../../services/MemberService";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -10,6 +11,7 @@ const IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
 
 export default function Settings() {
   const { authMember, setAuthMember } = useGlobals();
+  const { t } = useTranslation();
   const [input, setInput] = useState<MemberUpdateInput>({
     memberNick: authMember?.memberNick,
     memberPhone: authMember?.memberPhone,
@@ -40,7 +42,7 @@ export default function Settings() {
       setSaving(true);
       const member = await new MemberService().updateMember(input);
       setAuthMember(member);
-      sweetTopSmallSuccessAlert("Profile updated");
+      sweetTopSmallSuccessAlert(t("user.saved"));
     } catch (err) {
       sweetErrorHandling(err);
     } finally {
@@ -56,37 +58,37 @@ export default function Settings() {
           <LuCamera />
           <input type="file" accept={IMAGE_TYPES.join(",")} onChange={changeImage} hidden />
         </label>
-        <p>JPG, PNG or WEBP</p>
+        <p>{t("user.formats")}</p>
       </div>
 
       <div className="settings-fields">
         <label>
-          <span>Nickname</span>
+          <span>{t("user.nick")}</span>
           <input value={input.memberNick ?? ""} onChange={change("memberNick")} />
         </label>
         <label>
-          <span>Phone</span>
+          <span>{t("user.phone")}</span>
           <input value={input.memberPhone ?? ""} onChange={change("memberPhone")} />
         </label>
         <label className="wide">
-          <span>Address</span>
+          <span>{t("user.address")}</span>
           <input
             value={input.memberAddress ?? ""}
             onChange={change("memberAddress")}
-            placeholder="Delivery address"
+            placeholder={t("user.addressPh")}
           />
         </label>
         <label className="wide">
-          <span>About me</span>
+          <span>{t("user.about")}</span>
           <textarea
             value={input.memberDesc ?? ""}
             onChange={change("memberDesc")}
-            placeholder="Favourite dishes, allergies..."
+            placeholder={t("user.aboutPh")}
             maxLength={120}
           />
         </label>
         <button type="submit" className="settings-save" disabled={saving}>
-          <LuSave /> {saving ? "Saving..." : "Save changes"}
+          <LuSave /> {saving ? t("user.saving") : t("user.save")}
         </button>
       </div>
     </form>

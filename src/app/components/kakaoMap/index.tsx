@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { LuMapPin } from "react-icons/lu";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -38,6 +39,7 @@ interface KakaoMapProps {
 /** Restoran joylashuvi. Kalit bo'lmasa yoki yuklanmasa — Kakao Map havolasi ko'rsatiladi */
 export default function KakaoMap({ lat, lng, name }: KakaoMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
   const [failed, setFailed] = useState(!APP_KEY);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ export default function KakaoMap({ lat, lng, name }: KakaoMapProps) {
         target="_blank"
         rel="noreferrer"
       >
-        <LuMapPin /> Open in Kakao Map
+        <LuMapPin /> {t("help.openMap")}
       </a>
     );
 

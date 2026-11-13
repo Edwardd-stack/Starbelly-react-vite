@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -20,13 +21,6 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setChosenProduct: (data: ProductDetail | null) => dispatch(setChosenProduct(data)),
 });
 
-const SIZE_LABEL: Record<string, string> = {
-  SMALL: "Small",
-  NORMAL: "Normal",
-  LARGE: "Large",
-  SET: "Set",
-};
-
 interface ChosenProductProps {
   onAdd: (item: CartItem) => void;
 }
@@ -34,6 +28,7 @@ interface ChosenProductProps {
 export default function ChosenProduct({ onAdd }: ChosenProductProps) {
   const { productId } = useParams<{ productId: string }>();
   const { authMember } = useGlobals();
+  const { t } = useTranslation();
   const { setChosenProduct } = actionDispatch(useDispatch());
   const product = useSelector(retrieveChosenProduct);
   const [activeImage, setActiveImage] = useState(0);
@@ -87,15 +82,15 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
       image: product.productImages[0],
       quantity,
     });
-    sweetTopSmallSuccessAlert(`${quantity} × ${product.productName} added`, 1400);
+    sweetTopSmallSuccessAlert(t("home.added", { name: `${quantity} × ${product.productName}` }), 1400);
   };
 
   if (notFound)
     return (
       <section className="chosen-page">
         <Container className="chosen-missing">
-          <h3>This dish is not on the menu right now.</h3>
-          <Link to="/menu">Back to menu</Link>
+          <h3>{t("chosen.missing")}</h3>
+          <Link to="/menu">{t("chosen.back")}</Link>
         </Container>
       </section>
     );
@@ -110,7 +105,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
     <section className="chosen-page">
       <Container>
         <Link to="/menu" className="chosen-back">
-          <LuArrowLeft /> Back to menu
+          <LuArrowLeft /> {t("chosen.back")}
         </Link>
 
         <div className="chosen-grid">
@@ -135,7 +130,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
           </div>
 
           <div className="chosen-info">
-            <span className="chosen-collection">{product.productCollection.replace("_", " ")}</span>
+            <span className="chosen-collection">{t(`collection.${product.productCollection}`)}</span>
             <h2>{product.productName}</h2>
 
             <div className="chosen-stats">
@@ -147,7 +142,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
                 <LuHeart /> {formatCount(product.productLikes)}
               </button>
               <span>
-                <LuEye /> {formatCount(product.productViews)} views
+                <LuEye /> {formatCount(product.productViews)} {t("chosen.views")}
               </span>
             </div>
 
@@ -156,12 +151,12 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
 
             <ul className="chosen-facts">
               <li>
-                <span>{isDrink ? "Volume" : "Size"}</span>
-                <b>{isDrink ? `${product.productVolume} L` : SIZE_LABEL[product.productSize]}</b>
+                <span>{isDrink ? t("chosen.volume") : t("chosen.size")}</span>
+                <b>{isDrink ? `${product.productVolume} L` : product.productSize}</b>
               </li>
               <li>
-                <span>Available</span>
-                <b>{soldOut ? "Sold out" : `${product.productLeftCount} left`}</b>
+                <span>{t("chosen.available")}</span>
+                <b>{soldOut ? t("menu.soldOut") : t("chosen.left", { count: product.productLeftCount })}</b>
               </li>
             </ul>
 
@@ -176,7 +171,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
                 </button>
               </div>
               <button className="chosen-add" onClick={handleAdd} disabled={soldOut}>
-                <LuShoppingBag /> Add to basket · {formatWon(product.productPrice * quantity)}
+                <LuShoppingBag /> {t("chosen.add")} · {formatWon(product.productPrice * quantity)}
               </button>
             </div>
           </div>
@@ -184,7 +179,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
 
         {related.length > 0 && (
           <div className="chosen-related">
-            <h3>You may also like</h3>
+            <h3>{t("chosen.related")}</h3>
             <div className="menu-grid">
               {related.map((item) => (
                 <ProductCard key={item._id} product={item} onAdd={onAdd} />

@@ -139,3 +139,27 @@
   font-size: 14px;
   color: #231e41;
 }
+
+.top-bar .lang-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #eef0f4;
+  border-radius: 999px;
+}
+
+.top-bar .lang-switch button {
+  min-width: 34px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6f6f87;
+  cursor: pointer;
+}
+
+.top-bar .lang-switch button.active {
+  background: #231e41;
+  color: #fff;
+}

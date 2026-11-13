@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuEye, LuHeart, LuPlus } from "react-icons/lu";
 import { formatCount, formatWon, imageUrl } from "../../../lib/config";
 import type { Product } from "../../../lib/types/product";
@@ -11,25 +12,17 @@ interface ProductCardProps {
   onAdd: (item: CartItem) => void;
 }
 
-const COLLECTION_LABEL: Record<string, string> = {
-  STARTER: "Starter",
-  MAIN_DISH: "Main dish",
-  SALAD: "Salad",
-  DESSERT: "Dessert",
-  DRINK: "Drink",
-  OTHER: "Other",
-};
-
 export default function ProductCard({ product, onAdd }: ProductCardProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const soldOut = product.productLeftCount <= 0;
 
   return (
     <article className="menu-card" onClick={() => navigate(`/menu/${product._id}`)}>
       <div className="menu-card-img">
         <img src={imageUrl(product.productImages[0])} alt={product.productName} loading="lazy" />
-        <span className="menu-card-tag">{COLLECTION_LABEL[product.productCollection]}</span>
-        {soldOut && <span className="menu-card-soldout">Sold out</span>}
+        <span className="menu-card-tag">{t(`collection.${product.productCollection}`)}</span>
+        {soldOut && <span className="menu-card-soldout">{t("menu.soldOut")}</span>}
       </div>
 
       <div className="menu-card-body">
@@ -60,7 +53,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
                 image: product.productImages[0],
                 quantity: 1,
               });
-              sweetTopSmallSuccessAlert(`${product.productName} added`, 1200);
+              sweetTopSmallSuccessAlert(t("home.added", { name: product.productName }), 1200);
             }}
           >
             <LuPlus />

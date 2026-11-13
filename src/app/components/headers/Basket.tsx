@@ -1,4 +1,5 @@
 import { useState, type MouseEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge, Box, IconButton, Menu } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { MdAdd, MdClose, MdRemove, MdShoppingBasket } from "react-icons/md";
@@ -17,6 +18,7 @@ export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -37,7 +39,7 @@ export default function Basket(props: BasketProps) {
       await new OrderService().createOrder(cartItems);
       onDeleteAll();
       setOrderBuilder(new Date());
-      sweetTopSmallSuccessAlert("Order created — continue to payment");
+      sweetTopSmallSuccessAlert(t("basket.created"));
       navigate("/orders");
     } catch (err) {
       sweetErrorHandling(err);
@@ -68,10 +70,10 @@ export default function Basket(props: BasketProps) {
       >
         <div className="basket-frame">
           <div className="basket-head">
-            <h4>Your basket</h4>
+            <h4>{t("basket.title")}</h4>
             {cartItems.length > 0 && (
               <button className="basket-clear" onClick={onDeleteAll}>
-                Clear all
+                {t("basket.clear")}
               </button>
             )}
           </div>
@@ -79,14 +81,14 @@ export default function Basket(props: BasketProps) {
           {!cartItems.length ? (
             <div className="basket-empty">
               <MdShoppingBasket />
-              <p>Basket is empty</p>
+              <p>{t("basket.empty")}</p>
               <button
                 onClick={() => {
                   setAnchorEl(null);
                   navigate("/menu");
                 }}
               >
-                Browse menu
+                {t("basket.browse")}
               </button>
             </div>
           ) : (
@@ -117,28 +119,28 @@ export default function Basket(props: BasketProps) {
 
               {left > 0 && (
                 <div className="basket-delivery-hint">
-                  Add {formatWon(left)} more for free delivery
+                  {t("basket.freeHint", { amount: formatWon(left) })}
                   <span style={{ width: `${Math.min((itemsPrice / ORDER_RULES.FREE_DELIVERY_FROM) * 100, 100)}%` }} />
                 </div>
               )}
 
               <div className="basket-summary">
                 <div>
-                  <span>Items</span>
+                  <span>{t("basket.items")}</span>
                   <b>{formatWon(itemsPrice)}</b>
                 </div>
                 <div>
-                  <span>Delivery</span>
-                  <b>{delivery ? formatWon(delivery) : "Free"}</b>
+                  <span>{t("basket.delivery")}</span>
+                  <b>{delivery ? formatWon(delivery) : t("basket.free")}</b>
                 </div>
                 <div className="basket-total">
-                  <span>Total</span>
+                  <span>{t("basket.total")}</span>
                   <b>{formatWon(itemsPrice + delivery)}</b>
                 </div>
               </div>
 
               <button className="basket-order-btn" onClick={proceedOrder} disabled={loading}>
-                {authMember ? "Place order" : "Login to order"}
+                {authMember ? t("basket.order") : t("basket.loginToOrder")}
               </button>
             </>
           )}

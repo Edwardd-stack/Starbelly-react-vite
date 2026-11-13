@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import { Link, Navigate } from "react-router-dom";
 import { LuCalendarDays, LuGift, LuReceipt, LuStar } from "react-icons/lu";
@@ -9,13 +10,9 @@ import { imageUrl } from "../../../lib/config";
 import type { PointHistory } from "../../../lib/types/member";
 import "../../../css/userPage.css";
 
-const REASON_LABEL: Record<string, string> = {
-  ORDER_FINISH: "Order completed",
-  ADMIN_ADJUST: "Adjusted by Starbelly",
-};
-
 export default function UserPage() {
   const { authMember } = useGlobals();
+  const { t, i18n } = useTranslation();
   const [history, setHistory] = useState<PointHistory[]>([]);
 
   useEffect(() => {
@@ -34,40 +31,40 @@ export default function UserPage() {
             alt={authMember.memberNick}
           />
           <h3>{authMember.memberNick}</h3>
-          <p>{authMember.memberDesc || "Starbelly foodie"}</p>
+          <p>{authMember.memberDesc || t("home.foodie")}</p>
           <div className="user-points-big">
             <LuStar />
             <b>{authMember.memberPoints ?? 0}</b>
-            <span>points</span>
+            <span>{t("nav.points")}</span>
           </div>
           <div className="user-links">
             <Link to="/orders">
-              <LuReceipt /> My orders
+              <LuReceipt /> {t("user.myOrders")}
             </Link>
             <Link to="/reservation">
-              <LuCalendarDays /> Reservations
+              <LuCalendarDays /> {t("user.reservations")}
             </Link>
           </div>
         </aside>
 
         <div className="user-main">
-          <h3 className="user-section-title">Profile settings</h3>
+          <h3 className="user-section-title">{t("user.settings")}</h3>
           <Settings />
 
           <h3 className="user-section-title">
-            <LuGift /> Points history
+            <LuGift /> {t("user.history")}
           </h3>
           <div className="points-history">
             {history.length === 0 ? (
               <p className="points-empty">
-                Points appear here after your first completed order (₩1,000 = 1 point).
+                {t("user.historyEmpty")}
               </p>
             ) : (
               history.map((h) => (
                 <div className="points-row" key={h._id}>
                   <div>
-                    <b>{REASON_LABEL[h.pointReason] ?? h.pointReason}</b>
-                    <span>{new Date(h.createdAt).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</span>
+                    <b>{t(`user.${h.pointReason}`, { defaultValue: h.pointReason })}</b>
+                    <span>{new Date(h.createdAt).toLocaleString(i18n.resolvedLanguage, { dateStyle: "medium", timeStyle: "short" })}</span>
                   </div>
                   <span className={h.pointAmount >= 0 ? "points-plus" : "points-minus"}>
                     {h.pointAmount >= 0 ? "+" : ""}

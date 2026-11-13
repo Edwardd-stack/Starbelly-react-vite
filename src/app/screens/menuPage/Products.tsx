@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Container, Pagination } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import type { Dispatch } from "@reduxjs/toolkit";
@@ -31,21 +32,22 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setProducts: (data: ProductList) => dispatch(setProducts(data)),
 });
 
+// label — tarjima kaliti
 const COLLECTIONS: { value?: ProductCollection; label: string; icon: IconType }[] = [
-  { label: "All", icon: LuLayoutGrid },
-  { value: ProductCollection.STARTER, label: "Starters", icon: LuSoup },
-  { value: ProductCollection.MAIN_DISH, label: "Main dishes", icon: LuSandwich },
-  { value: ProductCollection.SALAD, label: "Salads", icon: LuSalad },
-  { value: ProductCollection.DESSERT, label: "Desserts", icon: LuCakeSlice },
-  { value: ProductCollection.DRINK, label: "Drinks", icon: LuCupSoda },
-  { value: ProductCollection.OTHER, label: "Other", icon: LuUtensils },
+  { label: "collections.ALL", icon: LuLayoutGrid },
+  { value: ProductCollection.STARTER, label: "collections.STARTER", icon: LuSoup },
+  { value: ProductCollection.MAIN_DISH, label: "collections.MAIN_DISH", icon: LuSandwich },
+  { value: ProductCollection.SALAD, label: "collections.SALAD", icon: LuSalad },
+  { value: ProductCollection.DESSERT, label: "collections.DESSERT", icon: LuCakeSlice },
+  { value: ProductCollection.DRINK, label: "collections.DRINK", icon: LuCupSoda },
+  { value: ProductCollection.OTHER, label: "collections.OTHER", icon: LuUtensils },
 ];
 
 const ORDERS: { value: ProductOrder; label: string; icon: IconType }[] = [
-  { value: ProductOrder.NEW, label: "New", icon: LuSparkles },
-  { value: ProductOrder.LIKES, label: "Popular", icon: LuFlame },
-  { value: ProductOrder.VIEWS, label: "Most viewed", icon: LuEye },
-  { value: ProductOrder.PRICE, label: "Price", icon: LuArrowUpNarrowWide },
+  { value: ProductOrder.NEW, label: "menu.new", icon: LuSparkles },
+  { value: ProductOrder.LIKES, label: "menu.popular", icon: LuFlame },
+  { value: ProductOrder.VIEWS, label: "menu.views", icon: LuEye },
+  { value: ProductOrder.PRICE, label: "menu.price", icon: LuArrowUpNarrowWide },
 ];
 
 const PAGE_SIZE = 8;
@@ -56,6 +58,7 @@ interface ProductsProps {
 
 export default function Products({ onAdd }: ProductsProps) {
   const { setProducts } = actionDispatch(useDispatch());
+  const { t } = useTranslation();
   const products = useSelector(retrieveProducts);
   const total = useSelector(retrieveTotal);
   const [loading, setLoading] = useState(true);
@@ -107,7 +110,7 @@ export default function Products({ onAdd }: ProductsProps) {
                 className={inquiry.productCollection === value ? "chip active" : "chip"}
                 onClick={() => changeCollection(value)}
               >
-                <Icon /> {label}
+                <Icon /> {t(label)}
               </button>
             ))}
           </div>
@@ -118,7 +121,7 @@ export default function Products({ onAdd }: ProductsProps) {
               <input
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
-                placeholder="Search dishes..."
+                placeholder={t("menu.search")}
                 aria-label="Search dishes"
               />
               {inquiry.search && (
@@ -135,7 +138,7 @@ export default function Products({ onAdd }: ProductsProps) {
                   className={inquiry.order === value ? "active" : ""}
                   onClick={() => changeOrder(value)}
                 >
-                  <Icon /> {label}
+                  <Icon /> {t(label)}
                 </button>
               ))}
             </div>
@@ -143,11 +146,11 @@ export default function Products({ onAdd }: ProductsProps) {
         </div>
 
         <p className="menu-result">
-          {loading ? "Loading..." : `${total} dishes`}
+          {loading ? t("menu.loading") : t("menu.count", { count: total })}
           {inquiry.search && !loading && (
             <>
               {" "}
-              for <b>&ldquo;{inquiry.search}&rdquo;</b>
+              {t("menu.for")} <b>&ldquo;{inquiry.search}&rdquo;</b>
             </>
           )}
         </p>
@@ -155,8 +158,8 @@ export default function Products({ onAdd }: ProductsProps) {
         {!loading && products.length === 0 ? (
           <div className="menu-empty">
             <LuUtensils />
-            <h3>No dishes found</h3>
-            <p>Try another category or search word.</p>
+            <h3>{t("menu.emptyTitle")}</h3>
+            <p>{t("menu.emptyText")}</p>
           </div>
         ) : (
           <div className={loading ? "menu-grid is-loading" : "menu-grid"}>

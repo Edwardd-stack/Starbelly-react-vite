@@ -1,4 +1,5 @@
 import { Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -24,6 +25,7 @@ interface PopularDishesProps {
 
 export default function PopularDishes({ onAdd }: PopularDishesProps) {
   const popularDishes = useSelector(retrievePopularDishes);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   if (!popularDishes.length) return null;
@@ -40,11 +42,11 @@ export default function PopularDishes({ onAdd }: PopularDishesProps) {
             </span>
             <Divider width="70" height="2" bg="#f5c332" />
           </div>
-          <p className="popular-kicker">Our bestsellers</p>
+          <p className="popular-kicker">{t("home.popularKicker")}</p>
         </div>
 
         <div className="popular-head">
-          <h2 className="popular-title">Most popular dishes</h2>
+          <h2 className="popular-title">{t("home.popularTitle")}</h2>
 
           <div className="popular-actions">
             <button className="slider-btn popular-prev" aria-label="Previous">
@@ -55,7 +57,7 @@ export default function PopularDishes({ onAdd }: PopularDishesProps) {
             </button>
             <Link to="/menu" className="full-menu-btn">
               <MdRestaurantMenu />
-              <span>Full menu</span>
+              <span>{t("home.fullMenu")}</span>
             </Link>
           </div>
         </div>
@@ -123,11 +125,11 @@ export default function PopularDishes({ onAdd }: PopularDishesProps) {
                       image: dish.productImages[0],
                       quantity: 1,
                     });
-                    sweetTopSmallSuccessAlert(`${dish.productName} added`, 1200);
+                    sweetTopSmallSuccessAlert(t("home.added", { name: dish.productName }), 1200);
                   }}
                 >
                   <MdAddShoppingCart />
-                  <span>Add to basket</span>
+                  <span>{t("home.addToBasket")}</span>
                 </button>
               </div>
             </SwiperSlide>

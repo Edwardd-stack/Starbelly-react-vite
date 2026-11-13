@@ -6,6 +6,7 @@ import App from "./app/App";
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import theme from "./app/MaterialTheme";
 import "./css/index.css";
+import "./lib/i18n";
 import { BrowserRouter as Router } from "react-router-dom";
 import ContextProvider from "./app/context/ContextProvider";
 

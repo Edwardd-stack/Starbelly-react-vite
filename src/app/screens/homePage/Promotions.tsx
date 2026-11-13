@@ -1,4 +1,5 @@
 import { Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 // Vaqtincha ma'lumot. Kelajakda backend'dagi "promotions" jadvalidan keladi
@@ -17,26 +18,27 @@ const PROMOTIONS: Promotion[] = [
   {
     _id: "p1",
     theme: "yellow",
-    tag: "Limited offer",
+    tag: "promo.tag1",
     title: "-50%",
-    subtitle: "Discount for all burgers!",
-    note: "*Every Monday & Tuesday",
+    subtitle: "promo.sub1",
+    note: "promo.note1",
     image: "/img/smoky-burger.webp",
     link: "/menu",
   },
   {
     _id: "p2",
     theme: "dark",
-    tag: "Only this week",
-    title: "For free!",
-    subtitle: "Order any bowl and get a drink as a gift*",
-    note: "*For orders over $20",
+    tag: "promo.tag2",
+    title: "promo.title2",
+    subtitle: "promo.sub2",
+    note: "promo.note2",
     image: "/img/veggie-bowl.webp",
     link: "/menu",
   },
 ];
 
 export default function Promotions() {
+  const { t } = useTranslation();
   return (
     <section className="promotions-frame">
       <Container>
@@ -48,13 +50,13 @@ export default function Promotions() {
               className={`promo-banner promo-${promo.theme}`}
             >
               <div className="promo-text">
-                <span className="promo-tag">{promo.tag}</span>
-                <h3 className="promo-title">{promo.title}</h3>
-                <p className="promo-subtitle">{promo.subtitle}</p>
-                <p className="promo-note">{promo.note}</p>
-                <span className="promo-btn">Get it now</span>
+                <span className="promo-tag">{t(promo.tag)}</span>
+                <h3 className="promo-title">{promo.title.startsWith("promo.") ? t(promo.title) : promo.title}</h3>
+                <p className="promo-subtitle">{t(promo.subtitle)}</p>
+                <p className="promo-note">{t(promo.note)}</p>
+                <span className="promo-btn">{t("home.getIt")}</span>
               </div>
-              <img className="promo-img" src={promo.image} alt={promo.subtitle} />
+              <img className="promo-img" src={promo.image} alt={t(promo.subtitle)} />
             </Link>
           ))}
         </div>

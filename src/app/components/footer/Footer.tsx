@@ -1,4 +1,5 @@
 import { Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   FaLinkedinIn,
@@ -8,13 +9,15 @@ import {
 } from "react-icons/fa";
 
 const FOOTER_PAGES = [
-  { label: "Home", path: "/" },
-  { label: "Menu", path: "/menu" },
-  { label: "Orders", path: "/orders" },
-  { label: "Help", path: "/help" },
+  { label: "nav.home", path: "/" },
+  { label: "nav.menu", path: "/menu" },
+  { label: "nav.reservation", path: "/reservation" },
+  { label: "nav.orders", path: "/orders" },
+  { label: "nav.help", path: "/help" },
 ];
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="footer">
       <div className="footer-info">
@@ -24,7 +27,7 @@ export default function Footer() {
               <Link to="/" className="footer-logo">
                 <img src="/icons/logo.svg" alt="Starbelly logo" />
               </Link>
-              <p>Fresh food, fast delivery and a cozy place to eat in the heart of the city.</p>
+              <p>{t("footer.desc")}</p>
               <div className="footer-social">
                 <a href="#" aria-label="LinkedIn"><FaLinkedinIn /></a>
                 <a href="#" aria-label="Instagram"><FaInstagram /></a>
@@ -34,30 +37,30 @@ export default function Footer() {
             </div>
 
             <div className="footer-col">
-              <h5>Pages</h5>
+              <h5>{t("footer.pages")}</h5>
               {FOOTER_PAGES.map((page) => (
                 <Link key={page.path} to={page.path}>
-                  {page.label}
+                  {t(page.label)}
                 </Link>
               ))}
             </div>
 
             <div className="footer-col">
-              <h5>Contact</h5>
-              <span>Seoul, Gangnam-gu</span>
+              <h5>{t("footer.contact")}</h5>
+              <span>396 Gangnam-daero, Seoul</span>
               <a href="tel:+821012345678">+82 10 1234 5678</a>
               <a href="mailto:hello@starbelly.com">hello@starbelly.com</a>
             </div>
 
             <div className="footer-col">
-              <h5>Opening hours</h5>
+              <h5>{t("footer.hours")}</h5>
               <span>Mon–Fri: 10:00–22:00</span>
               <span>Sat–Sun: 11:00–23:00</span>
             </div>
           </div>
 
           <p className="footer-copyright">
-            © {new Date().getFullYear()} Starbelly. All rights reserved.
+            © {new Date().getFullYear()} Starbelly. {t("footer.rights")}
           </p>
         </Container>
       </div>

@@ -1,4 +1,5 @@
 import { Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import { IoArrowForward } from "react-icons/io5";
 import { LuUtensils } from "react-icons/lu";
 import { PiSparkleFill } from "react-icons/pi";
@@ -10,6 +11,7 @@ import { formatWon, imageUrl } from "../../../lib/config";
 
 export default function NewDishes() {
   const newDishes = useSelector(retrieveNewDishes);
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   if (!newDishes.length) return null;
@@ -27,8 +29,8 @@ export default function NewDishes() {
               </span>
               <Divider width="70" height="2" bg="#f5c332" />
             </div>
-            <p className="new-kicker">Fresh from the kitchen</p>
-            <h2 className="new-title">New on the menu</h2>
+            <p className="new-kicker">{t("home.newKicker")}</p>
+            <h2 className="new-title">{t("home.newTitle")}</h2>
           </div>
 
           <div className="new-grid">

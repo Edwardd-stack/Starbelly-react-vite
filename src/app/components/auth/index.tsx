@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Dialog, IconButton } from "@mui/material";
 import { MdClose } from "react-icons/md";
 import { LuUtensils } from "react-icons/lu";
@@ -21,6 +22,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const { signupOpen, loginOpen, handleSignupClose, handleLoginClose, switchToSignup, switchToLogin } =
     props;
   const { setAuthMember } = useGlobals();
+  const { t } = useTranslation();
   const [memberNick, setMemberNick] = useState("");
   const [memberPhone, setMemberPhone] = useState("");
   const [memberPassword, setMemberPassword] = useState("");
@@ -50,7 +52,9 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
 
       setAuthMember(member);
       handleClose();
-      sweetTopSmallSuccessAlert(isSignup ? "Welcome to Starbelly!" : `Hi, ${member.memberNick}!`);
+      sweetTopSmallSuccessAlert(
+        isSignup ? t("auth.welcome") : t("auth.hello", { nick: member.memberNick }),
+      );
     } catch (err) {
       sweetErrorHandling(err);
     } finally {
@@ -65,7 +69,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           <img src="/img/header-img-1.webp" alt="" />
           <div className="auth-visual-txt">
             <LuUtensils />
-            <p>{isSignup ? "Collect points with every order" : "Good to see you again"}</p>
+            <p>{isSignup ? t("auth.visualSignup") : t("auth.visualLogin")}</p>
           </div>
         </div>
 
@@ -73,11 +77,11 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           <IconButton className="auth-close" onClick={handleClose} aria-label="Close">
             <MdClose />
           </IconButton>
-          <span className="auth-kicker">{isSignup ? "Join us" : "Welcome back"}</span>
-          <h2>{isSignup ? "Create account" : "Login"}</h2>
+          <span className="auth-kicker">{isSignup ? t("auth.joinUs") : t("auth.welcomeBack")}</span>
+          <h2>{isSignup ? t("auth.create") : t("auth.login")}</h2>
 
           <label>
-            <span>Nickname</span>
+            <span>{t("auth.nick")}</span>
             <input
               value={memberNick}
               onChange={(e) => setMemberNick(e.target.value)}
@@ -86,7 +90,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           </label>
           {isSignup && (
             <label>
-              <span>Phone</span>
+              <span>{t("auth.phone")}</span>
               <input
                 value={memberPhone}
                 onChange={(e) => setMemberPhone(e.target.value)}
@@ -96,7 +100,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
             </label>
           )}
           <label>
-            <span>Password</span>
+            <span>{t("auth.password")}</span>
             <input
               type="password"
               value={memberPassword}
@@ -106,13 +110,13 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           </label>
 
           <button type="submit" className="auth-submit" disabled={loading}>
-            {loading ? "..." : isSignup ? "Sign up" : "Login"}
+            {loading ? "..." : isSignup ? t("auth.signup") : t("auth.login")}
           </button>
 
           <p className="auth-switch">
-            {isSignup ? "Already a member?" : "New here?"}{" "}
+            {isSignup ? t("auth.already") : t("auth.newHere")}{" "}
             <button type="button" onClick={isSignup ? switchToLogin : switchToSignup}>
-              {isSignup ? "Login" : "Create account"}
+              {isSignup ? t("auth.login") : t("auth.create")}
             </button>
           </p>
         </form>

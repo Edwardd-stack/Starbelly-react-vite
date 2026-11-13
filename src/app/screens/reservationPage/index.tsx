@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import {
   LuCalendarDays,
@@ -22,12 +23,12 @@ const kstDate = (offsetDays: number) =>
 
 const DAYS = Array.from({ length: 14 }, (_, i) => kstDate(i));
 
-const dayLabel = (date: string) => {
+const dayLabel = (date: string, lang: string) => {
   const d = new Date(`${date}T00:00:00`);
   return {
-    week: d.toLocaleDateString("en", { weekday: "short" }),
+    week: d.toLocaleDateString(lang, { weekday: "short" }),
     day: d.getDate(),
-    month: d.toLocaleDateString("en", { month: "short" }),
+    month: d.toLocaleDateString(lang, { month: "short" }),
   };
 };
 
@@ -37,6 +38,7 @@ interface ReservationPageProps {
 
 export default function ReservationPage({ setLoginOpen }: ReservationPageProps) {
   const { authMember } = useGlobals();
+  const { t, i18n } = useTranslation();
   const [date, setDate] = useState(DAYS[0]);
   const [guests, setGuests] = useState(2);
   const [slots, setSlots] = useState<SlotAvailability[]>([]);
@@ -89,7 +91,7 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
         guestCount: guests,
         reservationMemo: memo || undefined,
       });
-      sweetTopSmallSuccessAlert(`Table ${table.tableNumber} booked for ${timeSlot}!`, 2500);
+      sweetTopSmallSuccessAlert(t("res.booked", { number: table.tableNumber, time: timeSlot }), 2500);
       setMemo("");
       setRefresh((n) => n + 1);
     } catch (err) {
@@ -100,7 +102,7 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
   };
 
   const handleCancel = async (reservation: Reservation) => {
-    if (!(await sweetConfirm("Cancel this reservation?"))) return;
+    if (!(await sweetConfirm(t("res.cancelAsk")))) return;
     try {
       await new ReservationService().cancelReservation(reservation._id);
       setRefresh((n) => n + 1);
@@ -115,11 +117,11 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
         <div className="reservation-main">
           <div className="res-step">
             <h4>
-              <LuCalendarDays /> Choose a day
+              <LuCalendarDays /> {t("res.day")}
             </h4>
             <div className="res-days">
               {DAYS.map((d) => {
-                const label = dayLabel(d);
+                const label = dayLabel(d, i18n.resolvedLanguage ?? "en");
                 return (
                   <button
                     key={d}
@@ -137,7 +139,7 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
 
           <div className="res-step res-row">
             <h4>
-              <LuUsers /> Guests
+              <LuUsers /> {t("res.guests")}
             </h4>
             <div className="res-guests">
               <button onClick={() => setGuests(Math.max(1, guests - 1))} aria-label="Fewer guests">
@@ -152,10 +154,10 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
 
           <div className="res-step">
             <h4>
-              <LuClock /> Time
+              <LuClock /> {t("res.time")}
             </h4>
             {slots.length === 0 && !loading ? (
-              <p className="res-hint">No more times today — please pick another day.</p>
+              <p className="res-hint">{t("res.noTimes")}</p>
             ) : (
               <div className={loading ? "res-slots is-loading" : "res-slots"}>
                 {slots.map((s) => (
@@ -169,7 +171,7 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
                     }}
                   >
                     {s.timeSlot}
-                    <small>{s.tables.length ? `${s.tables.length} free` : "full"}</small>
+                    <small>{s.tables.length ? t("res.free", { count: s.tables.length }) : t("res.full")}</small>
                   </button>
                 ))}
               </div>
@@ -177,9 +179,9 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
           </div>
 
           <div className="res-step">
-            <h4>Pick your table</h4>
+            <h4>{t("res.table")}</h4>
             {!timeSlot ? (
-              <p className="res-hint">Select a time to see free tables.</p>
+              <p className="res-hint">{t("res.pickTime")}</p>
             ) : (
               <FloorPlan
                 allTables={allTables}
@@ -193,39 +195,39 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
 
         <aside className="reservation-side">
           <div className="res-summary">
-            <h4>Your booking</h4>
+            <h4>{t("res.booking")}</h4>
             <ul>
               <li>
-                <span>Date</span>
+                <span>{t("res.date")}</span>
                 <b>{date}</b>
               </li>
               <li>
-                <span>Time</span>
+                <span>{t("res.time")}</span>
                 <b>{timeSlot ?? "—"}</b>
               </li>
               <li>
-                <span>Guests</span>
+                <span>{t("res.guests")}</span>
                 <b>{guests}</b>
               </li>
               <li>
-                <span>Table</span>
-                <b>{table ? `№${table.tableNumber} · ${table.tableSeats} seats` : "—"}</b>
+                <span>{t("res.table")}</span>
+                <b>{table ? `№${table.tableNumber} · ${table.tableSeats} ${t("res.seats")}` : "—"}</b>
               </li>
             </ul>
             <textarea
-              placeholder="Special requests (optional)"
+              placeholder={t("res.memo")}
               value={memo}
               maxLength={200}
               onChange={(e) => setMemo(e.target.value)}
             />
             <button className="res-book" disabled={!timeSlot || !table} onClick={handleBook}>
-              <LuCheck /> {authMember ? "Book table" : "Login to book"}
+              <LuCheck /> {authMember ? t("res.book") : t("res.loginToBook")}
             </button>
           </div>
 
           {myReservations.length > 0 && (
             <div className="res-mine">
-              <h4>My reservations</h4>
+              <h4>{t("res.mine")}</h4>
               {myReservations.map((r) => (
                 <div className="res-mine-item" key={r._id}>
                   <div>
@@ -233,7 +235,7 @@ export default function ReservationPage({ setLoginOpen }: ReservationPageProps) 
                       {r.reservationDate} · {r.timeSlot}
                     </b>
                     <span>
-                      Table №{r.tableData?.tableNumber} · {r.guestCount} guests
+                      №{r.tableData?.tableNumber} · {t("res.guestsN", { count: r.guestCount })}
                     </span>
                   </div>
                   <span className={`res-status status-${r.reservationStatus}`}>

@@ -1,4 +1,5 @@
 import { LuChefHat, LuCircleCheck, LuCreditCard, LuX } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 import { formatWon, imageUrl } from "../../../lib/config";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import type { Order } from "../../../lib/types/order";
@@ -12,6 +13,7 @@ interface OrderCardProps {
 const POINT_PER_KRW = 1000;
 
 export default function OrderCard({ order, onPay, onCancel }: OrderCardProps) {
+  const { t } = useTranslation();
   const date = new Date(order.createdAt).toLocaleString("ko-KR", {
     month: "short",
     day: "numeric",
@@ -28,12 +30,12 @@ export default function OrderCard({ order, onPay, onCancel }: OrderCardProps) {
         </div>
         {order.orderStatus === OrderStatus.PROCESS && (
           <span className="order-live">
-            <LuChefHat /> Cooking now
+            <LuChefHat /> {t("orders.cookingNow")}
           </span>
         )}
         {order.orderStatus === OrderStatus.FINISH && (
           <span className="order-done">
-            <LuCircleCheck /> +{Math.floor(order.orderTotal / POINT_PER_KRW)} points
+            <LuCircleCheck /> {t("orders.plusPoints", { count: Math.floor(order.orderTotal / POINT_PER_KRW) })}
           </span>
         )}
       </header>
@@ -57,17 +59,17 @@ export default function OrderCard({ order, onPay, onCancel }: OrderCardProps) {
       <footer className="order-card-foot">
         <div className="order-sum">
           <span>
-            Delivery {order.orderDelivery ? formatWon(order.orderDelivery) : "free"}
+            {t("orders.delivery")} {order.orderDelivery ? formatWon(order.orderDelivery) : t("orders.free")}
           </span>
           <b>{formatWon(order.orderTotal)}</b>
         </div>
         {order.orderStatus === OrderStatus.PAUSE && (
           <div className="order-actions">
             <button className="order-cancel" onClick={() => onCancel?.(order)}>
-              <LuX /> Cancel
+              <LuX /> {t("orders.cancel")}
             </button>
             <button className="order-pay" onClick={() => onPay?.(order)}>
-              <LuCreditCard /> Pay now
+              <LuCreditCard /> {t("orders.pay")}
             </button>
           </div>
         )}

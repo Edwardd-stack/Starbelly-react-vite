@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import { LuChevronDown, LuFileText, LuMail, LuMapPin, LuMessageCircleQuestion, LuPhone } from "react-icons/lu";
 import { faq } from "../../../lib/data/faq";
@@ -8,14 +9,16 @@ import KakaoMap from "../../components/kakaoMap";
 import "../../../css/help.css";
 
 const TABS = [
-  { value: "faq", label: "FAQ", icon: LuMessageCircleQuestion },
-  { value: "terms", label: "Terms", icon: LuFileText },
-  { value: "contact", label: "Contact", icon: LuMapPin },
+  { value: "faq", label: "help.faq", icon: LuMessageCircleQuestion },
+  { value: "terms", label: "help.terms", icon: LuFileText },
+  { value: "contact", label: "help.contact", icon: LuMapPin },
 ] as const;
 type Tab = (typeof TABS)[number]["value"];
 
 export default function HelpPage() {
   const [tab, setTab] = useState<Tab>("faq");
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage === "ko" ? "ko" : "en";
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -30,14 +33,14 @@ export default function HelpPage() {
               className={tab === value ? "active" : ""}
               onClick={() => setTab(value)}
             >
-              <Icon /> {label}
+              <Icon /> {t(label)}
             </button>
           ))}
         </div>
 
         {tab === "faq" && (
           <div className="faq-list">
-            {faq.map((item, index) => {
+            {faq[lang].map((item, index) => {
               const open = openIndex === index;
               return (
                 <div className={open ? "faq-item open" : "faq-item"} key={item.question}>
@@ -56,7 +59,7 @@ export default function HelpPage() {
 
         {tab === "terms" && (
           <ol className="terms-list">
-            {terms.map((term, index) => (
+            {terms[lang].map((term, index) => (
               <li key={term}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <p>{term}</p>
@@ -68,7 +71,7 @@ export default function HelpPage() {
         {tab === "contact" && (
           <div className="contact-grid">
             <div className="contact-card">
-              <h4>Visit us</h4>
+              <h4>{t("help.visit")}</h4>
               <p>
                 <LuMapPin /> {RESTAURANT.address}
               </p>
@@ -79,9 +82,9 @@ export default function HelpPage() {
                 <LuMail /> <a href={`mailto:${RESTAURANT.email}`}>{RESTAURANT.email}</a>
               </p>
               <div className="contact-hours">
-                <span>Mon–Fri</span>
+                <span>{t("help.weekdays")}</span>
                 <b>10:00 – 22:00</b>
-                <span>Sat–Sun</span>
+                <span>{t("help.weekend")}</span>
                 <b>11:00 – 23:00</b>
               </div>
             </div>

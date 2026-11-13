@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Dialog, IconButton } from "@mui/material";
 import { LuX } from "react-icons/lu";
 import { loadTossPayments, type TossPaymentsWidgets } from "@tosspayments/tosspayments-sdk";
@@ -18,6 +19,7 @@ const clientKey = import.meta.env.VITE_TOSS_CLIENT_KEY;
 /** Toss Payments to'lov oynasi (test rejim). Tasdiqlash — /payment/success'da serverda. */
 export default function PaymentDialog({ order, member, onClose }: PaymentDialogProps) {
   const widgetsRef = useRef<TossPaymentsWidgets | null>(null);
+  const { t } = useTranslation();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -72,7 +74,7 @@ export default function PaymentDialog({ order, member, onClose }: PaymentDialogP
         <div className="pay-head">
           <div>
             <span className="pay-kicker">Toss Payments · test mode</span>
-            <h3>Pay {order ? formatWon(order.orderTotal) : ""}</h3>
+            <h3>{t("orders.payTitle", { amount: order ? formatWon(order.orderTotal) : "" })}</h3>
           </div>
           <IconButton onClick={onClose} aria-label="Close">
             <LuX />
@@ -81,9 +83,9 @@ export default function PaymentDialog({ order, member, onClose }: PaymentDialogP
         <div id="toss-methods" />
         <div id="toss-agreement" />
         <button className="pay-btn" onClick={handlePay} disabled={!ready}>
-          {ready ? "Pay with Toss" : "Loading payment..."}
+          {ready ? t("orders.payBtn") : t("orders.payLoading")}
         </button>
-        <p className="pay-note">Test card: no real money is charged.</p>
+        <p className="pay-note">{t("orders.payNote")}</p>
       </div>
     </Dialog>
   );

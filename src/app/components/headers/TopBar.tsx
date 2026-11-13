@@ -1,4 +1,5 @@
 import { useState, type MouseEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { Box, Button, Container, Menu, MenuItem, Stack } from "@mui/material";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { MdLogout, MdPersonOutline, MdReceiptLong } from "react-icons/md";
@@ -11,6 +12,7 @@ import "../../../css/topBar.css";
 export default function TopBar(props: NavbarProps) {
   const { setSignupOpen, setLoginOpen, handleLogoutRequest, basket } = props;
   const { authMember } = useGlobals();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 
@@ -32,22 +34,34 @@ export default function TopBar(props: NavbarProps) {
           <Stack className="nav-links">
             <Box className="hover-line">
               <NavLink to="/" end>
-                Home
+                {t("nav.home")}
               </NavLink>
             </Box>
             <Box className="hover-line">
-              <NavLink to="/menu">Menu</NavLink>
+              <NavLink to="/menu">{t("nav.menu")}</NavLink>
             </Box>
             <Box className="hover-line">
-              <NavLink to="/reservation">Reservation</NavLink>
+              <NavLink to="/reservation">{t("nav.reservation")}</NavLink>
             </Box>
             {authMember && (
               <Box className="hover-line">
-                <NavLink to="/orders">Orders</NavLink>
+                <NavLink to="/orders">{t("nav.orders")}</NavLink>
               </Box>
             )}
             <Box className="hover-line">
-              <NavLink to="/help">Help</NavLink>
+              <NavLink to="/help">{t("nav.help")}</NavLink>
+            </Box>
+
+            <Box className="lang-switch" role="group" aria-label="Language">
+              {(["en", "ko"] as const).map((lng) => (
+                <button
+                  key={lng}
+                  className={i18n.resolvedLanguage === lng ? "active" : ""}
+                  onClick={() => i18n.changeLanguage(lng)}
+                >
+                  {lng === "en" ? "EN" : "한"}
+                </button>
+              ))}
             </Box>
 
             <Basket {...basket} setLoginOpen={setLoginOpen} />
@@ -55,10 +69,10 @@ export default function TopBar(props: NavbarProps) {
             {!authMember ? (
               <Stack direction="row" spacing={1}>
                 <Button variant="text" className="signup-link" onClick={() => setSignupOpen(true)}>
-                  Sign up
+                  {t("nav.signup")}
                 </Button>
                 <Button variant="contained" className="login-btn" onClick={() => setLoginOpen(true)}>
-                  Login
+                  {t("nav.login")}
                 </Button>
               </Stack>
             ) : (
@@ -85,13 +99,15 @@ export default function TopBar(props: NavbarProps) {
                 >
                   <div className="user-menu-head">
                     <b>{authMember.memberNick}</b>
-                    <span>{authMember.memberPoints ?? 0} points</span>
+                    <span>
+                      {authMember.memberPoints ?? 0} {t("nav.points")}
+                    </span>
                   </div>
                   <MenuItem onClick={() => go("/user-page")}>
-                    <MdPersonOutline /> My Page
+                    <MdPersonOutline /> {t("nav.myPage")}
                   </MenuItem>
                   <MenuItem onClick={() => go("/orders")}>
-                    <MdReceiptLong /> Orders
+                    <MdReceiptLong /> {t("nav.orders")}
                   </MenuItem>
                   <MenuItem
                     onClick={() => {
@@ -99,7 +115,7 @@ export default function TopBar(props: NavbarProps) {
                       handleLogoutRequest();
                     }}
                   >
-                    <MdLogout /> Logout
+                    <MdLogout /> {t("nav.logout")}
                   </MenuItem>
                 </Menu>
               </>

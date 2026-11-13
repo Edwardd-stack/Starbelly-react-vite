@@ -1,4 +1,5 @@
 import type { Table } from "../../../lib/types/reservation";
+import { useTranslation } from "react-i18next";
 
 /** Zal sxemasi: stol raqami -> joylashuv (%) */
 const LAYOUT: Record<number, { x: number; y: number }> = {
@@ -20,10 +21,11 @@ interface FloorPlanProps {
 }
 
 export default function FloorPlan({ allTables, freeTableIds, selectedId, onSelect }: FloorPlanProps) {
+  const { t } = useTranslation();
   return (
     <div className="floor-plan" role="group" aria-label="Floor plan">
-      <span className="floor-label floor-window">Window</span>
-      <span className="floor-label floor-kitchen">Kitchen</span>
+      <span className="floor-label floor-window">{t("res.window")}</span>
+      <span className="floor-label floor-kitchen">{t("res.kitchen")}</span>
       <span className="floor-entrance">Entrance</span>
 
       {allTables.map((table) => {
@@ -47,7 +49,9 @@ export default function FloorPlan({ allTables, freeTableIds, selectedId, onSelec
             aria-pressed={selectedId === table._id}
           >
             <b>{table.tableNumber}</b>
-            <span>{table.tableSeats} seats</span>
+            <span>
+              {table.tableSeats} {t("res.seats")}
+            </span>
           </button>
         );
       })}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import { Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -26,13 +27,14 @@ const actionDispatch = (dispatch: Dispatch) => ({
 });
 
 const TABS = [
-  { value: OrderStatus.PAUSE, label: "To pay", icon: LuReceipt },
-  { value: OrderStatus.PROCESS, label: "Cooking", icon: LuChefHat },
-  { value: OrderStatus.FINISH, label: "Completed", icon: LuCircleCheck },
+  { value: OrderStatus.PAUSE, label: "orders.toPay", icon: LuReceipt },
+  { value: OrderStatus.PROCESS, label: "orders.cooking", icon: LuChefHat },
+  { value: OrderStatus.FINISH, label: "orders.completed", icon: LuCircleCheck },
 ] as const;
 
 export default function OrdersPage() {
   const { authMember, setAuthMember, orderBuilder, setOrderBuilder } = useGlobals();
+  const { t } = useTranslation();
   const { setPausedOrders, setProcessOrders, setFinishedOrders } = actionDispatch(useDispatch());
   const pausedOrders = useSelector(retrievePausedOrders);
   const processOrders = useSelector(retrieveProcessOrders);
@@ -56,7 +58,7 @@ export default function OrdersPage() {
     (payload) => {
       setOrderBuilder(new Date());
       if (payload.orderStatus === OrderStatus.FINISH) {
-        sweetTopSmallSuccessAlert("Your order is ready! Points added.", 3000);
+        sweetTopSmallSuccessAlert(t("orders.ready"), 3000);
         setTab(OrderStatus.FINISH);
         new MemberService().getMemberDetail().then(setAuthMember).catch(() => null);
       }
@@ -69,7 +71,7 @@ export default function OrdersPage() {
   /** HANDLERS **/
   const handleCancel = async (order: Order) => {
     try {
-      if (!(await sweetConfirm("Cancel this order?"))) return;
+      if (!(await sweetConfirm(t("orders.cancelAsk")))) return;
       await new OrderService().cancelOrder(order._id);
       setOrderBuilder(new Date());
     } catch (err) {
@@ -97,7 +99,7 @@ export default function OrdersPage() {
                 className={tab === value ? "active" : ""}
                 onClick={() => setTab(value)}
               >
-                <Icon /> {label}
+                <Icon /> {t(label)}
                 <span className="tab-count">{lists[value].length}</span>
               </button>
             ))}
@@ -106,7 +108,7 @@ export default function OrdersPage() {
           {current.length === 0 ? (
             <div className="orders-empty">
               <LuUtensils />
-              <p>No orders here yet.</p>
+              <p>{t("orders.empty")}</p>
             </div>
           ) : (
             <div className="orders-list">
@@ -131,12 +133,12 @@ export default function OrdersPage() {
             <h4>{authMember.memberNick}</h4>
             <span>{authMember.memberPhone}</span>
             <div className="member-points">
-              <LuStar /> {authMember.memberPoints ?? 0} points
+              <LuStar /> {authMember.memberPoints ?? 0} {t("nav.points")}
             </div>
           </div>
           <div className="points-info">
-            <h5>How points work</h5>
-            <p>Every ₩1,000 you spend gives you 1 point once the kitchen finishes your order.</p>
+            <h5>{t("orders.howTitle")}</h5>
+            <p>{t("orders.howText")}</p>
           </div>
         </aside>
       </Container>

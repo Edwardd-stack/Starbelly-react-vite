@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import MenuPage from "./screens/menuPage";
@@ -23,6 +24,7 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const { setAuthMember } = useGlobals();
+  const { t } = useTranslation();
   const [signupOpen, setSignupOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const basket = useBasket();
@@ -30,10 +32,10 @@ function App() {
   /** HANDLERS **/
   const handleLogoutRequest = async () => {
     try {
-      if (!(await sweetConfirm("Do you want to logout?"))) return;
+      if (!(await sweetConfirm(t("auth.logoutAsk")))) return;
       await new MemberService().logout();
       setAuthMember(null);
-      sweetTopSmallSuccessAlert("See you soon!");
+      sweetTopSmallSuccessAlert(t("auth.bye"));
       navigate("/");
     } catch (err) {
       sweetErrorHandling(err);

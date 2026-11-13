@@ -1,4 +1,5 @@
 import { Container } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import type { IconType } from "react-icons";
 import { LuUtensils } from "react-icons/lu";
 import {
@@ -16,14 +17,16 @@ interface Feature {
   text: string;
 }
 
+// title/text — tarjima kalitlari (why.t1 / why.d1 ...)
 const FEATURES: Feature[] = [
-  { icon: PiTruckLight, title: "Fast delivery", text: "Hot meals at your door in 30 minutes or less." },
-  { icon: PiLeafLight, title: "Fresh ingredients", text: "Local farm produce delivered to our kitchen every morning." },
-  { icon: PiChefHatLight, title: "Professional chefs", text: "Experienced cooks who put care into every single plate." },
-  { icon: PiDeviceMobileLight, title: "Easy ordering", text: "Choose, add to basket and pay in just a few clicks." },
+  { icon: PiTruckLight, title: "why.t1", text: "why.d1" },
+  { icon: PiLeafLight, title: "why.t2", text: "why.d2" },
+  { icon: PiChefHatLight, title: "why.t3", text: "why.d3" },
+  { icon: PiDeviceMobileLight, title: "why.t4", text: "why.d4" },
 ];
 
 export default function WhyUs() {
+  const { t } = useTranslation();
   return (
     <section className="why-us-frame">
       <Container>
@@ -35,8 +38,8 @@ export default function WhyUs() {
             </span>
             <Divider width="70" height="2" bg="#f5c332" />
           </div>
-          <p className="why-kicker">Why Starbelly</p>
-          <h2 className="why-title">We care about every detail</h2>
+          <p className="why-kicker">{t("home.whyKicker")}</p>
+          <h2 className="why-title">{t("home.whyTitle")}</h2>
         </div>
 
         <div className="why-grid">
@@ -48,8 +51,8 @@ export default function WhyUs() {
               <div className="why-icon">
                 <Icon />
               </div>
-              <h4>{title}</h4>
-              <p>{text}</p>
+              <h4>{t(title)}</h4>
+              <p>{t(text)}</p>
             </div>
           ))}
         </div>
