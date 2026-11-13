@@ -4,11 +4,12 @@ import { NavLink } from "react-router-dom";
 import React from "react";
 import TopBar from "./TopBar";
 
-export default function OtherNavbar() {
-  // const authMember = null;
+import type { NavbarProps } from "../../../lib/types/common";
+
+export default function OtherNavbar(props: NavbarProps) {
   return (
     <React.Fragment>
-      <TopBar />
+      <TopBar {...props} />
 
       <div className="other-navbar-detail">
         <Container className="detail-container">

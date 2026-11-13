@@ -1,4 +1,5 @@
-import { Route, Routes, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import MenuPage from "./screens/menuPage";
 import OrdersPage from "./screens/ordersPage";
@@ -7,17 +8,39 @@ import HelpPage from "./screens/helpPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer/Footer";
+import AuthenticationModal from "./components/auth";
+import { useGlobals } from "./hooks/useGlobals";
+import MemberService from "./services/MemberService";
+import { sweetConfirm, sweetErrorHandling, sweetTopSmallSuccessAlert } from "../lib/sweetAlert";
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
 
 function App() {
   const location = useLocation();
-  console.log("location:", location);
+  const navigate = useNavigate();
+  const { setAuthMember } = useGlobals();
+  const [signupOpen, setSignupOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+
+  /** HANDLERS **/
+  const handleLogoutRequest = async () => {
+    try {
+      if (!(await sweetConfirm("Do you want to logout?"))) return;
+      await new MemberService().logout();
+      setAuthMember(null);
+      sweetTopSmallSuccessAlert("See you soon!");
+      navigate("/");
+    } catch (err) {
+      sweetErrorHandling(err);
+    }
+  };
+
+  const navbarProps = { setSignupOpen, setLoginOpen, handleLogoutRequest };
 
   return (
     <>
-      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
+      {location.pathname === "/" ? <HomeNavbar {...navbarProps} /> : <OtherNavbar {...navbarProps} />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/menu/*" element={<MenuPage />} />
@@ -26,6 +49,21 @@ function App() {
         <Route path="/help" element={<HelpPage />} />
       </Routes>
       <Footer />
+
+      <AuthenticationModal
+        signupOpen={signupOpen}
+        loginOpen={loginOpen}
+        handleSignupClose={() => setSignupOpen(false)}
+        handleLoginClose={() => setLoginOpen(false)}
+        switchToSignup={() => {
+          setLoginOpen(false);
+          setSignupOpen(true);
+        }}
+        switchToLogin={() => {
+          setSignupOpen(false);
+          setLoginOpen(true);
+        }}
+      />
     </>
   );
 }
