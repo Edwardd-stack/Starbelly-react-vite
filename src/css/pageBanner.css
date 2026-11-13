@@ -1,0 +1,103 @@
+/* ===== PAGE BANNER (ichki sahifalar) ===== */
+
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 70px 0 64px;
+  background: #231e41;
+  color: #fff;
+}
+
+.page-banner .banner-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-banner .banner-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 195, 50, 0.14);
+  color: #f5c332;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.page-banner .banner-kicker svg {
+  color: #f5c332;
+}
+
+.page-banner .banner-title {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: #fff;
+}
+
+.page-banner .banner-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.page-banner .banner-crumbs a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.page-banner .banner-crumbs a:hover {
+  color: #f5c332;
+}
+
+.page-banner .banner-crumbs span {
+  color: #f5c332;
+}
+
+.page-banner .banner-crumbs svg {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Bezak: sariq halqa va nuqtali doira */
+.page-banner .banner-deco {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-banner .banner-deco-1 {
+  right: -60px;
+  top: -80px;
+  width: 320px;
+  height: 320px;
+  border: 40px solid rgba(245, 195, 50, 0.9);
+}
+
+.page-banner .banner-deco-2 {
+  right: 260px;
+  bottom: -70px;
+  width: 160px;
+  height: 160px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+@media (max-width: 700px) {
+  .page-banner .banner-deco-1 {
+    width: 180px;
+    height: 180px;
+    border-width: 24px;
+  }
+
+  .page-banner .banner-deco-2 {
+    display: none;
+  }
+}

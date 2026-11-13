@@ -130,18 +130,3 @@ a {
   line-height: normal;
   text-transform: none;
 }
-
-/* ===== OTHER NAVBAR DETAIL ===== */
-
-.other-navbar-detail {
-  width: 100%;
-  padding: 90px 0;
-  display: flex;
-  background: #f9fafc;
-}
-
-.other-navbar-detail .detail-wrapper {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
