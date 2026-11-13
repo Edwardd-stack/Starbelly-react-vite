@@ -22,7 +22,7 @@ const PROMOTIONS: Promotion[] = [
     title: "-50%",
     subtitle: "promo.sub1",
     note: "promo.note1",
-    image: "/img/smoky-burger.webp",
+    image: "/img/promo-burger.webp",
     link: "/menu",
   },
   {
@@ -32,7 +32,7 @@ const PROMOTIONS: Promotion[] = [
     title: "promo.title2",
     subtitle: "promo.sub2",
     note: "promo.note2",
-    image: "/img/veggie-bowl.webp",
+    image: "/img/promo-bowl.webp",
     link: "/menu",
   },
 ];
