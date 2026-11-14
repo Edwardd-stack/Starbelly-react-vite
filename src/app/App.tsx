@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import HomePage from "./screens/homePage";
@@ -29,6 +29,11 @@ function App() {
   const [signupOpen, setSignupOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const basket = useBasket();
+
+  // Sahifa almashganda har doim tepadan (navbar'dan) boshlab ko'rsatish
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname]);
 
   /** HANDLERS **/
   const handleLogoutRequest = async () => {
