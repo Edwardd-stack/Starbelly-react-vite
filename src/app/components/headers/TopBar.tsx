@@ -1,8 +1,9 @@
 import { useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Box, Button, Container, Menu, MenuItem, Stack } from "@mui/material";
+import { Box, Button, ClickAwayListener, Container, Grow, MenuItem, MenuList, Paper, Popper, Stack } from "@mui/material";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { MdKeyboardArrowDown, MdLogout, MdPersonOutline, MdReceiptLong } from "react-icons/md";
+import { MdKeyboardArrowDown, MdLogout, MdPersonOutline, MdReceiptLong, MdChevronRight } from "react-icons/md";
+import { PiStarFourFill } from "react-icons/pi";
 import Basket from "./Basket";
 import { useGlobals } from "../../hooks/useGlobals";
 import { imageUrl } from "../../../lib/config";
@@ -15,6 +16,10 @@ export default function TopBar(props: NavbarProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  const avatar = authMember?.memberImage
+    ? imageUrl(authMember.memberImage)
+    : "/icons/default-user.svg";
 
   const go = (path: string) => {
     setAnchorEl(null);
@@ -81,15 +86,14 @@ export default function TopBar(props: NavbarProps) {
             ) : (
               <>
                 <button
-                  className="user-chip"
-                  onClick={(e: MouseEvent<HTMLButtonElement>) => setAnchorEl(e.currentTarget)}
+                  className={`user-chip ${anchorEl ? "open" : ""}`}
+                  onClick={(e: MouseEvent<HTMLButtonElement>) =>
+                    setAnchorEl(anchorEl ? null : e.currentTarget)
+                  }
                   aria-haspopup="true"
+                  aria-expanded={Boolean(anchorEl)}
                 >
-                  <img
-                    className="user-img"
-                    src={authMember.memberImage ? imageUrl(authMember.memberImage) : "/icons/default-user.svg"}
-                    alt={authMember.memberNick}
-                  />
+                  <img className="user-img" src={avatar} alt={authMember.memberNick} />
                   <span className="user-info">
                     <b className="user-nick">{authMember.memberNick}</b>
                     <span className="user-points">
@@ -98,35 +102,63 @@ export default function TopBar(props: NavbarProps) {
                   </span>
                   <MdKeyboardArrowDown className={`user-arrow ${anchorEl ? "open" : ""}`} />
                 </button>
-                <Menu
-                  anchorEl={anchorEl}
+
+                {/* Popper: orqa fon (backdrop) yo'q — chip ustida kursor pointer bo'lib qoladi */}
+                <Popper
                   open={Boolean(anchorEl)}
-                  onClose={() => setAnchorEl(null)}
-                  transformOrigin={{ horizontal: "right", vertical: "top" }}
-                  anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-                  slotProps={{ paper: { className: "user-menu" } }}
+                  anchorEl={anchorEl}
+                  placement="bottom-end"
+                  transition
+                  className="user-popper"
                 >
-                  <div className="user-menu-head">
-                    <b>{authMember.memberNick}</b>
-                    <span>
-                      {authMember.memberPoints ?? 0} {t("nav.points")}
-                    </span>
-                  </div>
-                  <MenuItem onClick={() => go("/user-page")}>
-                    <MdPersonOutline /> {t("nav.myPage")}
-                  </MenuItem>
-                  <MenuItem onClick={() => go("/orders")}>
-                    <MdReceiptLong /> {t("nav.orders")}
-                  </MenuItem>
-                  <MenuItem
-                    onClick={() => {
-                      setAnchorEl(null);
-                      handleLogoutRequest();
-                    }}
-                  >
-                    <MdLogout /> {t("nav.logout")}
-                  </MenuItem>
-                </Menu>
+                  {({ TransitionProps }) => (
+                    <Grow {...TransitionProps} style={{ transformOrigin: "right top" }}>
+                      <Paper className="user-menu">
+                        <ClickAwayListener
+                          onClickAway={(e) => {
+                            if (anchorEl?.contains(e.target as Node)) return;
+                            setAnchorEl(null);
+                          }}
+                        >
+                          <div>
+                            <div className="user-menu-head">
+                              <img src={avatar} alt="" />
+                              <div>
+                                <b>{authMember.memberNick}</b>
+                                <span className="user-menu-points">
+                                  <PiStarFourFill /> {(authMember.memberPoints ?? 0).toLocaleString()}{" "}
+                                  {t("nav.points")}
+                                </span>
+                              </div>
+                            </div>
+                            <MenuList autoFocusItem={false}>
+                              <MenuItem onClick={() => go("/user-page")}>
+                                <span className="user-menu-icon"><MdPersonOutline /></span>
+                                {t("nav.myPage")}
+                                <MdChevronRight className="user-menu-go" />
+                              </MenuItem>
+                              <MenuItem onClick={() => go("/orders")}>
+                                <span className="user-menu-icon"><MdReceiptLong /></span>
+                                {t("nav.orders")}
+                                <MdChevronRight className="user-menu-go" />
+                              </MenuItem>
+                              <MenuItem
+                                className="user-menu-logout"
+                                onClick={() => {
+                                  setAnchorEl(null);
+                                  handleLogoutRequest();
+                                }}
+                              >
+                                <span className="user-menu-icon"><MdLogout /></span>
+                                {t("nav.logout")}
+                              </MenuItem>
+                            </MenuList>
+                          </div>
+                        </ClickAwayListener>
+                      </Paper>
+                    </Grow>
+                  )}
+                </Popper>
               </>
             )}
           </Stack>
