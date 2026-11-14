@@ -1,5 +1,9 @@
 /* ===== BASKET ===== */
 
+.basket-popper {
+  z-index: 1300;
+}
+
 .basket-paper {
   margin-top: 10px;
   border-radius: 20px !important;

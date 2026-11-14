@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Badge, Box, IconButton, Menu } from "@mui/material";
+import { Badge, Box, ClickAwayListener, Grow, IconButton, Paper, Popper } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { MdAdd, MdClose, MdRemove, MdShoppingBasket } from "react-icons/md";
 import { LuShoppingBasket } from "react-icons/lu";
@@ -53,7 +53,7 @@ export default function Basket(props: BasketProps) {
     <Box>
       <IconButton
         aria-label="Basket"
-        onClick={(e: MouseEvent<HTMLButtonElement>) => setAnchorEl(e.currentTarget)}
+        onClick={(e: MouseEvent<HTMLButtonElement>) => setAnchorEl(anchorEl ? null : e.currentTarget)}
         className="basket-trigger"
       >
         <Badge badgeContent={count} color="secondary">
@@ -61,92 +61,105 @@ export default function Basket(props: BasketProps) {
         </Badge>
       </IconButton>
 
-      <Menu
-        anchorEl={anchorEl}
+      {/* Popper: orqa fon qatlami yo'q — savatcha tugmasi ustida kursor pointer bo'lib qoladi */}
+      <Popper
         open={Boolean(anchorEl)}
-        onClose={() => setAnchorEl(null)}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-        slotProps={{ paper: { className: "basket-paper" } }}
+        anchorEl={anchorEl}
+        placement="bottom-end"
+        transition
+        className="basket-popper"
       >
-        <div className="basket-frame">
-          <div className="basket-head">
-            <h4>{t("basket.title")}</h4>
-            {cartItems.length > 0 && (
-              <button className="basket-clear" onClick={onDeleteAll}>
-                {t("basket.clear")}
-              </button>
-            )}
-          </div>
-
-          {!cartItems.length ? (
-            <div className="basket-empty">
-              <MdShoppingBasket />
-              <p>{t("basket.empty")}</p>
-              <button
-                onClick={() => {
+        {({ TransitionProps }) => (
+          <Grow {...TransitionProps} style={{ transformOrigin: "right top" }}>
+            <Paper className="basket-paper">
+              <ClickAwayListener
+                onClickAway={(e) => {
+                  if (anchorEl?.contains(e.target as Node)) return;
                   setAnchorEl(null);
-                  navigate("/menu");
                 }}
               >
-                {t("basket.browse")}
-              </button>
-            </div>
-          ) : (
-            <>
-              <div className="basket-list">
-                {cartItems.map((item) => (
-                  <div className="basket-item" key={item._id}>
-                    <img src={imageUrl(item.image)} alt={item.name} />
-                    <div className="basket-item-info">
-                      <span className="basket-item-name">{item.name}</span>
-                      <span className="basket-item-price">{formatWon(item.price)}</span>
-                    </div>
-                    <div className="basket-qty">
-                      <button onClick={() => onRemove(item)} aria-label="Decrease">
-                        <MdRemove />
+                <div className="basket-frame">
+                  <div className="basket-head">
+                    <h4>{t("basket.title")}</h4>
+                    {cartItems.length > 0 && (
+                      <button className="basket-clear" onClick={onDeleteAll}>
+                        {t("basket.clear")}
                       </button>
-                      <span>{item.quantity}</span>
-                      <button onClick={() => onAdd({ ...item, quantity: 1 })} aria-label="Increase">
-                        <MdAdd />
-                      </button>
-                    </div>
-                    <button className="basket-remove" onClick={() => onDelete(item)} aria-label="Remove">
-                      <MdClose />
-                    </button>
+                    )}
                   </div>
-                ))}
-              </div>
 
-              {left > 0 && (
-                <div className="basket-delivery-hint">
-                  {t("basket.freeHint", { amount: formatWon(left) })}
-                  <span style={{ width: `${Math.min((itemsPrice / ORDER_RULES.FREE_DELIVERY_FROM) * 100, 100)}%` }} />
-                </div>
-              )}
+                  {!cartItems.length ? (
+                    <div className="basket-empty">
+                      <MdShoppingBasket />
+                      <p>{t("basket.empty")}</p>
+                      <button
+                        onClick={() => {
+                          setAnchorEl(null);
+                          navigate("/menu");
+                        }}
+                      >
+                        {t("basket.browse")}
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="basket-list">
+                        {cartItems.map((item) => (
+                          <div className="basket-item" key={item._id}>
+                            <img src={imageUrl(item.image)} alt={item.name} />
+                            <div className="basket-item-info">
+                              <span className="basket-item-name">{item.name}</span>
+                              <span className="basket-item-price">{formatWon(item.price)}</span>
+                            </div>
+                            <div className="basket-qty">
+                              <button onClick={() => onRemove(item)} aria-label="Decrease">
+                                <MdRemove />
+                              </button>
+                              <span>{item.quantity}</span>
+                              <button onClick={() => onAdd({ ...item, quantity: 1 })} aria-label="Increase">
+                                <MdAdd />
+                              </button>
+                            </div>
+                            <button className="basket-remove" onClick={() => onDelete(item)} aria-label="Remove">
+                              <MdClose />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
 
-              <div className="basket-summary">
-                <div>
-                  <span>{t("basket.items")}</span>
-                  <b>{formatWon(itemsPrice)}</b>
-                </div>
-                <div>
-                  <span>{t("basket.delivery")}</span>
-                  <b>{delivery ? formatWon(delivery) : t("basket.free")}</b>
-                </div>
-                <div className="basket-total">
-                  <span>{t("basket.total")}</span>
-                  <b>{formatWon(itemsPrice + delivery)}</b>
-                </div>
-              </div>
+                      {left > 0 && (
+                        <div className="basket-delivery-hint">
+                          {t("basket.freeHint", { amount: formatWon(left) })}
+                          <span style={{ width: `${Math.min((itemsPrice / ORDER_RULES.FREE_DELIVERY_FROM) * 100, 100)}%` }} />
+                        </div>
+                      )}
 
-              <button className="basket-order-btn" onClick={proceedOrder} disabled={loading}>
-                {authMember ? t("basket.order") : t("basket.loginToOrder")}
-              </button>
-            </>
-          )}
-        </div>
-      </Menu>
+                      <div className="basket-summary">
+                        <div>
+                          <span>{t("basket.items")}</span>
+                          <b>{formatWon(itemsPrice)}</b>
+                        </div>
+                        <div>
+                          <span>{t("basket.delivery")}</span>
+                          <b>{delivery ? formatWon(delivery) : t("basket.free")}</b>
+                        </div>
+                        <div className="basket-total">
+                          <span>{t("basket.total")}</span>
+                          <b>{formatWon(itemsPrice + delivery)}</b>
+                        </div>
+                      </div>
+
+                      <button className="basket-order-btn" onClick={proceedOrder} disabled={loading}>
+                        {authMember ? t("basket.order") : t("basket.loginToOrder")}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </ClickAwayListener>
+            </Paper>
+          </Grow>
+        )}
+      </Popper>
     </Box>
   );
 }
