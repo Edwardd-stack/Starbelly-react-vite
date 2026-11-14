@@ -7,12 +7,14 @@
 
 .reservation-layout {
   display: grid !important;
-  grid-template-columns: 1fr 340px;
+  /* minmax(0, 1fr): kunlar qatori ustunni kengaytirib, sahifani o'ngga toshirmasin */
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 32px;
   align-items: start;
 }
 
 .reservation-main {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
