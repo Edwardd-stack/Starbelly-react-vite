@@ -85,7 +85,7 @@
 }
 
 .contact-map-wrap .kakao-map,
-.contact-map-wrap .osm-map {
+.contact-map-wrap .map-fallback {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -214,7 +214,7 @@
   }
 
   .contact-map-wrap .kakao-map,
-  .contact-map-wrap .osm-map {
+  .contact-map-wrap .map-fallback {
     position: relative;
     height: clamp(320px, 60vw, 480px);
     border-radius: 24px;
@@ -245,4 +245,22 @@
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 6px 16px rgba(35, 30, 65, 0.25);
+}
+
+/* Xarita yuklanmasa: Kakao Map'ga havola */
+.contact-map-wrap .map-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-right: 12%;
+  background:
+    radial-gradient(#e6e8ef 1.5px, transparent 1.5px) 0 0 / 22px 22px,
+    #f9fafc;
+  font-weight: 600;
+  color: #231e41;
+}
+
+.contact-map-wrap .map-fallback svg {
+  color: #f5c332;
 }
