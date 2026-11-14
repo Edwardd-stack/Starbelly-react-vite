@@ -7,7 +7,7 @@
 
 .user-layout {
   display: grid !important;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 32px;
   align-items: start;
 }
@@ -268,7 +268,7 @@
 
 @media (max-width: 900px) {
   .user-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .user-profile {
@@ -276,12 +276,12 @@
   }
 
   .settings-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 600px) {
   .settings-fields {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

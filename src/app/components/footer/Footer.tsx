@@ -59,7 +59,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="footer-col">
+            <div className="footer-col footer-pages">
               <h5>{t("footer.pages")}</h5>
               {FOOTER_PAGES.map((page) => (
                 <Link key={page.path} to={page.path} className="footer-link">
@@ -68,7 +68,7 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="footer-col">
+            <div className="footer-col footer-contact">
               <h5>{t("footer.contact")}</h5>
               <Link to="/contact" className="footer-line">
                 <LuMapPin /> {RESTAURANT.address}

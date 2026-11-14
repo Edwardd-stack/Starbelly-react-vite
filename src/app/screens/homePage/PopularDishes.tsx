@@ -67,11 +67,12 @@ export default function PopularDishes({ onAdd }: PopularDishesProps) {
           navigation={{ prevEl: ".popular-prev", nextEl: ".popular-next" }}
           loop={popularDishes.length > 4}
           speed={800}
-          spaceBetween={30}
+          spaceBetween={16}
           breakpoints={{
-            0: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1200: { slidesPerView: 4 },
+            0: { slidesPerView: 1.25 },
+            560: { slidesPerView: 2, spaceBetween: 20 },
+            900: { slidesPerView: 3, spaceBetween: 24 },
+            1200: { slidesPerView: 4, spaceBetween: 30 },
           }}
         >
           {popularDishes.map((dish) => (

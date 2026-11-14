@@ -1,0 +1,915 @@
+/* =====================================================================
+   RESPONSIVE — planshet (≤1000px) va telefon (≤600px) uchun umumiy qoidalar.
+   Komponent CSS'laridan keyin yuklanadi (App.tsx), shuning uchun ularni
+   ustidan yozadi. Maqsad: gorizontal scroll yo'q, bo'limlar orasi qisqa.
+   ===================================================================== */
+
+/* clip: gorizontal toshishni kesadi, lekin hidden kabi body'ni alohida
+   scroll konteyneriga aylantirmaydi (window.scrollTo ishlashda davom etadi) */
+html,
+body {
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- PLANSHET ---------- */
+@media (max-width: 1000px) {
+  /* Ichki sahifalar: yuqori/past bo'shliq kamroq */
+  .menu-page,
+  .orders-page,
+  .reservation-page,
+  .user-page,
+  .help-page,
+  .contact-page,
+  .privacy-page,
+  .chosen-page,
+  .payment-page {
+    padding: 40px 0 100px !important;
+  }
+
+  .page-banner {
+    padding: 44px 0 40px;
+  }
+
+  /* Bosh sahifa hero: ustun bo'lib joylashadi */
+  .home-navbar .navbar-container .header-frame {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 24px 0 56px;
+  }
+
+  .home-navbar .navbar-container .header-detail {
+    width: 100%;
+    margin-top: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .home-navbar .navbar-container .header-main-txt,
+  .home-navbar .navbar-container .header-desc-txt {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+  }
+
+  .home-navbar .navbar-container .header-main-txt {
+    margin-bottom: 18px;
+    font-size: 54px;
+    letter-spacing: -2px;
+  }
+
+  .home-navbar .navbar-container .header-signup {
+    margin-top: 28px;
+  }
+
+  .home-navbar .navbar-container .header-img {
+    align-items: center;
+  }
+
+  .fd-wrap {
+    width: min(480px, 88vw);
+  }
+
+  .home-navbar .hero-bg::after {
+    top: 55%;
+    height: 60vw;
+  }
+
+  /* Bosh sahifa bo'limlari orasidagi masofa */
+  .popular-dishes-frame,
+  .new-dishes-frame,
+  .promotions-frame,
+  .why-us-frame,
+  .active-users-frame {
+    padding: 48px 0 !important;
+  }
+
+  .mobile-app-frame {
+    padding: 10px 0 100px !important;
+  }
+
+  .homepage .static-frame {
+    padding: 32px 0;
+  }
+
+  .homepage .static-frame .static-box {
+    width: auto;
+    height: auto;
+    gap: 4px;
+  }
+
+  .homepage .static-frame .static-box .static-num {
+    font-size: 40px;
+  }
+
+  .homepage .static-frame .static-box .static-txt {
+    font-size: 16px;
+  }
+
+  /* Footer */
+  .footer .footer-cta {
+    padding: 28px 30px;
+  }
+
+  .footer .footer-cols {
+    gap: 28px;
+    padding: 48px 0 32px;
+  }
+
+  /* Koreyscha hero */
+  html[lang="ko"] .home-navbar .navbar-container .header-main-txt {
+    font-size: 50px;
+  }
+
+  html[lang="ko"] .home-navbar .navbar-container .header-desc-txt {
+    width: 100%;
+  }
+}
+
+/* ---------- TELEFON ---------- */
+@media (max-width: 600px) {
+  .menu-page,
+  .orders-page,
+  .reservation-page,
+  .user-page,
+  .help-page,
+  .contact-page,
+  .privacy-page,
+  .chosen-page,
+  .payment-page {
+    padding: 28px 0 90px !important;
+  }
+
+  .page-banner {
+    padding: 30px 0 28px;
+  }
+
+  .page-banner .banner-inner {
+    gap: 10px;
+  }
+
+  .page-banner .banner-title {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .page-banner .banner-kicker {
+    padding: 5px 12px;
+    font-size: 10px;
+  }
+
+  .page-banner .banner-crumbs {
+    padding: 6px 14px 6px 10px;
+    font-size: 13px;
+  }
+
+  .page-banner .banner-deco-1 {
+    right: -70px;
+    top: -60px;
+    width: 140px;
+    height: 140px;
+    border-width: 18px;
+  }
+
+  /* Hero */
+  .home-navbar .navbar-container .header-frame {
+    padding: 16px 0 40px;
+  }
+
+  .home-navbar .navbar-container .header-premain-txt {
+    margin-bottom: 16px;
+  }
+
+  .home-navbar .navbar-container .header-main-txt {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .home-navbar .navbar-container .header-desc-txt {
+    font-size: 15px;
+  }
+
+  .home-navbar .navbar-container .header-signup {
+    margin-top: 22px;
+  }
+
+  .home-navbar .navbar-container .header-signup-btn,
+  .home-navbar .navbar-container .header-welcome-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .fd-dialog {
+    padding: 4px 16px 7px;
+    font-size: 13px;
+  }
+
+  .fd-dialog span {
+    margin-right: 8px;
+    font-size: 18px;
+  }
+
+  html[lang="ko"] .home-navbar .navbar-container .header-main-txt {
+    font-size: 36px;
+  }
+
+  html[lang="ko"] .home-navbar .navbar-container .header-desc-txt {
+    font-size: 15px;
+  }
+
+  /* Statistika: 2x2 panjara */
+  .homepage .static-frame {
+    padding: 24px 0;
+  }
+
+  .homepage .static-frame .info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .homepage .static-frame .static-box {
+    justify-content: center;
+  }
+
+  .homepage .static-frame .static-box .static-num {
+    font-size: 32px;
+  }
+
+  .homepage .static-frame .static-box .static-txt {
+    font-size: 14px;
+  }
+
+  /* Bosh sahifa bo'limlari */
+  .popular-dishes-frame,
+  .new-dishes-frame,
+  .promotions-frame,
+  .why-us-frame,
+  .active-users-frame {
+    padding: 36px 0 !important;
+  }
+
+  .mobile-app-frame {
+    padding: 0 0 90px !important;
+  }
+
+  /* Footer: ixcham */
+  .footer .footer-cta {
+    margin-top: -50px;
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .footer .footer-cta::after {
+    display: none;
+  }
+
+  .footer .footer-cta h3 {
+    font-size: 20px;
+  }
+
+  .footer .footer-cta-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer .footer-cta-btn {
+    justify-content: center;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .footer .footer-cols {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 36px 0 24px;
+  }
+
+  /* Kichik ekranda keraksiz: sahifalar ro'yxati (hamburger menyuda bor) */
+  .footer .footer-col.footer-pages {
+    display: none;
+  }
+
+  .footer .footer-hours {
+    width: 100%;
+  }
+
+  .footer .footer-bottom {
+    padding: 18px 0;
+    font-size: 13px;
+  }
+
+  .footer .footer-bottom p:last-child {
+    display: none;
+  }
+
+  /* Savatcha va user menyusi ekranga sig'sin */
+  .basket-frame {
+    width: calc(100vw - 32px);
+    max-width: 400px;
+    padding: 16px;
+  }
+
+  /* Auth oynasi */
+  .auth-dialog .MuiDialog-paper {
+    margin: 16px;
+  }
+}
+
+/* ---------- Bosh sahifa: sarlavhalar va mayda tuzatishlar ---------- */
+@media (max-width: 1000px) {
+  .popular-dishes-frame .popular-head {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .popular-dishes-frame .popular-title,
+  .new-dishes-frame .new-title,
+  .why-us-frame .why-title,
+  .active-users-frame .users-title {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .mobile-app-frame .app-title {
+    font-size: 40px;
+  }
+
+  .promotions-frame .promo-title {
+    font-size: 48px;
+  }
+
+  .chosen-info h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .homepage .static-frame .info > :not(.static-box) {
+    display: none;
+  }
+
+  .homepage .static-frame .static-box {
+    gap: 2px;
+    padding: 12px 0;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  .popular-dishes-frame .popular-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .popular-dishes-frame .popular-title,
+  .new-dishes-frame .new-title,
+  .why-us-frame .why-title,
+  .active-users-frame .users-title {
+    font-size: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .popular-dishes-frame .slider-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .mobile-app-frame .app-title {
+    font-size: 30px;
+  }
+
+  .promotions-frame .promo-title {
+    font-size: 38px;
+  }
+
+  .why-us-frame .why-number {
+    font-size: 32px;
+  }
+
+  .chosen-info h2 {
+    font-size: 28px;
+  }
+}
+
+/* ---------- Contact ---------- */
+@media (max-width: 900px) {
+  .contact-cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-cards {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .contact-tile {
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .contact-tile-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+  }
+
+  .contact-panel {
+    padding: 22px;
+  }
+
+  .contact-panel h3 {
+    font-size: 21px;
+  }
+
+  .contact-actions .contact-btn {
+    flex: none;
+  }
+}
+
+/* ---------- Bosh sahifa kartalari (telefon) ---------- */
+@media (max-width: 600px) {
+  .popular-dishes-frame .dish-img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .new-dishes-frame .new-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .new-dishes-frame .new-card {
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+
+  .new-dishes-frame .new-img {
+    width: 104px;
+    height: 104px;
+    margin: 22px auto 10px;
+  }
+
+  .new-dishes-frame .new-desc {
+    display: none;
+  }
+
+  .new-dishes-frame .new-name {
+    font-size: 15px;
+  }
+
+  .new-dishes-frame .new-price {
+    font-size: 17px !important;
+  }
+
+  .new-dishes-frame .new-go {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .active-users-frame .users-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .active-users-frame .user-card {
+    padding: 26px 10px 18px;
+    border-radius: 18px;
+  }
+
+  .active-users-frame .user-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+
+  .active-users-frame .user-card h4 {
+    font-size: 15px;
+  }
+
+  .active-users-frame .user-desc {
+    display: none;
+  }
+
+  .promotions-frame .promo-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .why-us-frame .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .why-us-frame .why-card {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+
+  .why-us-frame .why-number {
+    top: 14px;
+    right: 14px;
+    font-size: 24px;
+  }
+
+  .why-us-frame .why-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .why-us-frame .why-card h4,
+  .why-us-frame .why-card h3 {
+    font-size: 15px;
+  }
+
+  .why-us-frame .why-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .mobile-app-frame .app-panel {
+    padding: 30px 20px;
+    border-radius: 22px;
+  }
+
+  .mobile-app-frame .app-stats {
+    gap: 18px;
+  }
+
+  .mobile-app-frame .app-stats strong {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+
+  .mobile-app-frame .app-stats span {
+    font-size: 12px;
+  }
+
+  .mobile-app-frame .app-buttons img {
+    height: 40px;
+    width: auto;
+  }
+
+  .mobile-app-frame .app-visual {
+    min-height: 230px;
+  }
+
+  .mobile-app-frame .app-circle.big {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* ---------- Menu ---------- */
+@media (max-width: 600px) {
+  /* Kategoriyalar va saralash: bitta qator, yonga suriladi */
+  .menu-collections {
+    flex-wrap: nowrap !important;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu-collections::-webkit-scrollbar,
+  .menu-sort::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-collections .chip {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .menu-search {
+    min-width: 0 !important;
+    max-width: none !important;
+    width: 100%;
+  }
+
+  .menu-sort {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu-sort button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  /* Taomlar: 2 ustun, ixcham karta */
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .menu-card {
+    border-radius: 16px !important;
+  }
+
+  .menu-card-img {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .menu-card-tag {
+    top: 8px !important;
+    left: 8px !important;
+    padding: 3px 8px !important;
+    font-size: 10px !important;
+  }
+
+  .menu-card-body {
+    padding: 10px 10px 12px !important;
+  }
+
+  .menu-card-body h3 {
+    font-size: 14px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .menu-card-body p {
+    display: none;
+  }
+
+  .menu-card-foot b,
+  .menu-card-price {
+    font-size: 16px !important;
+  }
+
+  .menu-card-add {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  /* Taom tafsiloti */
+  .chosen-page {
+    padding-top: 24px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .chosen-actions .chosen-add {
+    flex: none;
+    width: 100%;
+  }
+
+  .chosen-actions .chosen-qty {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .chosen-related {
+    margin-top: 40px !important;
+  }
+
+  .chosen-related h3 {
+    font-size: 24px !important;
+    margin-bottom: 16px !important;
+  }
+}
+
+/* ---------- Orders ---------- */
+@media (max-width: 1000px) {
+  .orders-layout {
+    gap: 18px !important;
+  }
+
+  /* Profil kartasi: gorizontal, ixcham */
+  .orders-side .member-card {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 16px 18px !important;
+    text-align: left !important;
+  }
+
+  .orders-side .member-card img {
+    grid-row: 1 / 3;
+    width: 56px !important;
+    height: 56px !important;
+    margin: 0 !important;
+  }
+
+  .orders-side .member-card h4 {
+    margin: 0 !important;
+    font-size: 16px;
+  }
+
+  .orders-side .member-card > span {
+    grid-column: 2;
+    font-size: 12px;
+  }
+
+  .orders-side .member-card .member-points {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    font-size: 13px;
+  }
+
+  .orders-side .points-info {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .orders-tabs {
+    gap: 2px;
+    padding: 4px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+  }
+
+  .orders-tabs button {
+    gap: 5px;
+    height: 42px;
+    padding: 0 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .orders-tabs button > svg {
+    display: none;
+  }
+}
+
+/* ---------- Reservation ---------- */
+@media (max-width: 600px) {
+  .res-step {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .res-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .res-slots button {
+    padding: 8px 4px !important;
+    font-size: 15px;
+  }
+
+  .floor-plan {
+    height: 400px !important;
+  }
+
+  .floor-table {
+    transform: translate(-50%, -50%) scale(0.72) !important;
+  }
+
+  .floor-label {
+    padding: 3px 8px;
+    font-size: 9px;
+  }
+
+  .res-summary {
+    padding: 20px !important;
+  }
+}
+
+/* ---------- My Page ---------- */
+@media (max-width: 600px) {
+  .user-profile {
+    padding: 20px !important;
+  }
+
+  .user-profile > img {
+    width: 76px !important;
+    height: 76px !important;
+  }
+
+  .user-points-big {
+    padding: 10px 18px !important;
+  }
+
+  .user-points-big b {
+    font-size: 24px !important;
+  }
+
+  .user-links {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .user-links a {
+    justify-content: center;
+    padding: 10px 8px !important;
+    font-size: 14px;
+  }
+
+  .settings-avatar img {
+    width: 96px;
+    height: 96px;
+  }
+
+  .user-section-title {
+    font-size: 20px !important;
+  }
+}
+
+/* ---------- Privacy ---------- */
+@media (max-width: 900px) {
+  .privacy-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .privacy-summary {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .privacy-summary {
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .privacy-summary-card {
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .privacy-summary-icon {
+    grid-row: 1 / 3;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    font-size: 19px !important;
+  }
+
+  .privacy-summary-card b {
+    font-size: 15px !important;
+  }
+
+  .privacy-summary-card p {
+    font-size: 13px !important;
+    line-height: 19px !important;
+  }
+
+  /* Mundarija telefonda shart emas */
+  .privacy-toc {
+    display: none !important;
+  }
+
+  .privacy-body {
+    padding: 22px 18px !important;
+    border-radius: 20px !important;
+  }
+
+  .privacy-section h3 {
+    font-size: 18px;
+  }
+
+  .privacy-section p,
+  .privacy-section li {
+    font-size: 14px;
+  }
+
+  .privacy-table th,
+  .privacy-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .privacy-officer-card {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .popular-dishes-frame .dish-img {
+    aspect-ratio: 1 / 1;
+  }
+}

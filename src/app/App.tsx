@@ -21,6 +21,7 @@ import { sweetConfirm, sweetErrorHandling, sweetTopSmallSuccessAlert } from "../
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
+import "../css/responsive.css";
 
 function App() {
   const location = useLocation();
