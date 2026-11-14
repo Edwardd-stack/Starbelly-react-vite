@@ -830,8 +830,8 @@
    Panel chegarada turgani uchun footer ustiga chiqqandek ko'rinadi */
 .mobile-app-frame {
   width: 100%;
-  padding: 20px 0 0;
-  background: linear-gradient(to bottom, #fff 80%, #f9fafc 80%);
+  padding: 20px 0 120px;
+  background: #fff;
 }
 
 .mobile-app-frame .app-panel {

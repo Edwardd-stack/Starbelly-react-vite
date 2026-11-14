@@ -18,15 +18,16 @@ a {
 .footer {
   position: relative;
   width: 100%;
-  padding-top: 10px;
-  /* Yuqori qismi sahifa foni bilan bir xil: CTA karta chegarada turadi */
-  background: linear-gradient(#f9fafc 0 70px, #231e41 70px);
+  display: flow-root; /* CTA'ning manfiy margin'i footer'ni o'zini yuqoriga tortmasligi uchun */
+  background: #231e41;
 }
 
 /* --- CTA karta (footer ustiga chiqib turadi) --- */
+/* Karta yuqoridagi bo'lim ustiga chiqib turadi — orqasida o'sha bo'limning foni ko'rinadi */
 .footer .footer-cta {
   position: relative;
   z-index: 1;
+  margin-top: -70px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
