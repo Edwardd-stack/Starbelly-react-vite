@@ -1,9 +1,9 @@
 /** Shaxsiy ma'lumotlar siyosati (개인정보처리방침) — Privacy Policy sahifasi uchun */
 export const PRIVACY_UPDATED = "2026-11-14";
 export const PRIVACY_OFFICER = {
-  name: "Edward",
-  email: "privacy@starbelly.com",
-  phone: "+82 51 744 1234",
+  name: "Sardorbek",
+  email: "sardor.seniorr@gmail.com",
+  phone: "+82 10 6573 1333",
 };
 
 export interface PrivacySection {
