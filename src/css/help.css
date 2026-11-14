@@ -29,19 +29,24 @@
   border: none;
   border-radius: 12px;
   background: transparent;
-  color: #6f6f87;
+  color: #231e41;
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.help-tabs button:hover {
+  background: #f8f9fb;
 }
 
 .help-tabs button svg {
-  color: inherit;
+  color: #f5c332;
 }
 
+/* Tanlangan: matn va ikon o'zgarmaydi, faqat fon */
 .help-tabs button.active {
-  background: #231e41;
-  color: #fff;
+  background: #fff3cf;
 }
 
 .faq-list {

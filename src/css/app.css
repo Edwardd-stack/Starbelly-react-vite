@@ -1,1 +1,5 @@
 /* 
+/* Asosiy matn rangi — body'dan meros bo'lib o'tadi (global * { color } ikonlarni yashirib qo'yardi) */
+body {
+  color: #231e41;
+}

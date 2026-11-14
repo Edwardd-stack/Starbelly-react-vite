@@ -41,10 +41,10 @@
   border-color: #f5c332;
 }
 
+/* Tanlangan: matn va ikon o'zgarmaydi, faqat fon */
 .menu-collections .chip.active {
-  background: #231e41;
-  border-color: #231e41;
-  color: #fff;
+  background: #fff3cf;
+  border-color: #f5c332;
 }
 
 .menu-controls {
