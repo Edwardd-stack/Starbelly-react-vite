@@ -68,6 +68,7 @@ export default function Basket(props: BasketProps) {
         placement="bottom-end"
         transition
         className="basket-popper"
+        modifiers={[{ name: "preventOverflow", options: { padding: 12 } }]}
       >
         {({ TransitionProps }) => (
           <Grow {...TransitionProps} style={{ transformOrigin: "right top" }}>

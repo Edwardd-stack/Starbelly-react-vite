@@ -298,3 +298,241 @@
   background: #231e41;
   color: #fff;
 }
+
+/* ===== HAMBURGER + MOBIL MENYU ===== */
+
+.top-bar .burger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 14px;
+  background: #231e41;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.mobile-menu.MuiPaper-root {
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 86vw);
+  padding: 18px 18px 22px;
+  background: #fff;
+  border-radius: 24px 0 0 24px;
+}
+
+.mm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.mm-logo {
+  width: 120px;
+  display: block;
+}
+
+.mm-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: #f5f6fa;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.mm-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #231e41 0%, #3a3363 100%);
+}
+
+.mm-user img {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 2px solid #f5c332;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.mm-user b {
+  display: block;
+  font-size: 16px;
+  color: #fff;
+}
+
+.mm-user span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f5c332;
+}
+
+.mm-user .mm-go {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mm-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mm-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #231e41;
+  transition: background 0.2s;
+}
+
+.mm-links a:hover {
+  background: #f8f9fb;
+}
+
+.mm-links a.active {
+  background: #fff3cf;
+  font-weight: 600;
+}
+
+.mm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #f5f6fa;
+  font-size: 18px;
+}
+
+.mm-links a.active .mm-icon {
+  background: #f5c332;
+}
+
+.mm-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #f0f1f5;
+}
+
+.mm-lang {
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: #f5f6fa;
+}
+
+.mm-lang button {
+  flex: 1;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6f6f87;
+  cursor: pointer;
+}
+
+.mm-lang button.active {
+  background: #231e41;
+  color: #fff;
+}
+
+.mm-auth {
+  display: flex;
+  gap: 10px;
+}
+
+.mm-btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border: 1px solid #e6e8ef;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  color: #231e41;
+  cursor: pointer;
+}
+
+.mm-btn.primary {
+  border-color: #f5c332;
+  background: #f5c332;
+}
+
+.mm-foot > .mm-btn {
+  flex: none;
+}
+
+.mm-btn.logout {
+  border-color: #ffd9d9;
+  background: #fff5f5;
+  color: #e5484d;
+}
+
+/* Planshet va telefon: desktop linklari yashirinadi, hamburger chiqadi */
+@media (max-width: 1000px) {
+  .top-bar .menu {
+    height: 76px;
+  }
+
+  .top-bar .brand-logo {
+    width: 120px;
+  }
+
+  .top-bar .nav-links {
+    gap: 10px;
+  }
+
+  .top-bar .nav-links .hover-line,
+  .top-bar .nav-links .lang-switch,
+  .top-bar .nav-links .auth-btns,
+  .top-bar .nav-links .user-chip {
+    display: none;
+  }
+
+  .top-bar .burger-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-bar .menu {
+    height: 68px;
+  }
+
+  .top-bar .brand-logo {
+    width: 110px;
+  }
+}

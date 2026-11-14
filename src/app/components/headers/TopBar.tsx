@@ -4,7 +4,9 @@ import { Box, Button, ClickAwayListener, Container, Grow, MenuItem, MenuList, Pa
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { MdKeyboardArrowDown, MdLogout, MdPersonOutline, MdReceiptLong, MdChevronRight, MdOutlinePrivacyTip } from "react-icons/md";
 import { PiStarFourFill } from "react-icons/pi";
+import { LuMenu } from "react-icons/lu";
 import Basket from "./Basket";
+import MobileMenu from "./MobileMenu";
 import { useGlobals } from "../../hooks/useGlobals";
 import { imageUrl } from "../../../lib/config";
 import type { NavbarProps } from "../../../lib/types/common";
@@ -16,6 +18,7 @@ export default function TopBar(props: NavbarProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const avatar = authMember?.memberImage
     ? imageUrl(authMember.memberImage)
@@ -74,8 +77,13 @@ export default function TopBar(props: NavbarProps) {
 
             <Basket {...basket} setLoginOpen={setLoginOpen} />
 
+            {/* Telefon/planshet: hamburger tugma */}
+            <button className="burger-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+              <LuMenu />
+            </button>
+
             {!authMember ? (
-              <Stack direction="row" spacing={1}>
+              <Stack direction="row" spacing={1} className="auth-btns">
                 <Button variant="text" className="signup-link" onClick={() => setSignupOpen(true)}>
                   {t("nav.signup")}
                 </Button>
@@ -110,6 +118,7 @@ export default function TopBar(props: NavbarProps) {
                   placement="bottom-end"
                   transition
                   className="user-popper"
+        modifiers={[{ name: "preventOverflow", options: { padding: 12 } }]}
                 >
                   {({ TransitionProps }) => (
                     <Grow {...TransitionProps} style={{ transformOrigin: "right top" }}>
@@ -169,6 +178,14 @@ export default function TopBar(props: NavbarProps) {
           </Stack>
         </Stack>
       </Container>
+
+      <MobileMenu
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        setSignupOpen={setSignupOpen}
+        setLoginOpen={setLoginOpen}
+        handleLogoutRequest={handleLogoutRequest}
+      />
     </header>
   );
 }
