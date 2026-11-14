@@ -3,3 +3,8 @@
 body {
   color: #231e41;
 }
+
+a,
+button {
+  color: inherit;
+}

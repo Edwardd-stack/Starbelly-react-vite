@@ -1,26 +1,48 @@
 import { Container } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import {
-  FaLinkedinIn,
-  FaInstagram,
-  FaFacebookF,
-  FaYoutube,
-} from "react-icons/fa";
+import { FaLinkedinIn, FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
+import { LuArrowUpRight, LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import { RESTAURANT } from "../../../lib/data/restaurant";
 
 const FOOTER_PAGES = [
   { label: "nav.home", path: "/" },
   { label: "nav.menu", path: "/menu" },
   { label: "nav.reservation", path: "/reservation" },
-  { label: "nav.orders", path: "/orders" },
   { label: "nav.help", path: "/help" },
+  { label: "nav.contact", path: "/contact" },
+];
+
+const SOCIALS = [
+  { label: "Instagram", icon: FaInstagram },
+  { label: "Facebook", icon: FaFacebookF },
+  { label: "YouTube", icon: FaYoutube },
+  { label: "LinkedIn", icon: FaLinkedinIn },
 ];
 
 export default function Footer() {
   const { t } = useTranslation();
   return (
     <footer className="footer">
-      <div className="footer-info">
+      <Container>
+        {/* Yuqori CTA: footer ustiga chiqib turgan sariq karta */}
+        <div className="footer-cta">
+          <div>
+            <span className="footer-cta-kicker">{t("footer.ctaKicker")}</span>
+            <h3>{t("footer.ctaTitle")}</h3>
+          </div>
+          <div className="footer-cta-actions">
+            <Link to="/menu" className="footer-cta-btn dark">
+              {t("footer.ctaMenu")} <LuArrowUpRight />
+            </Link>
+            <Link to="/reservation" className="footer-cta-btn">
+              {t("footer.ctaBook")}
+            </Link>
+          </div>
+        </div>
+      </Container>
+
+      <div className="footer-main">
         <Container>
           <div className="footer-cols">
             <div className="footer-col footer-brand">
@@ -29,17 +51,18 @@ export default function Footer() {
               </Link>
               <p>{t("footer.desc")}</p>
               <div className="footer-social">
-                <a href="#" aria-label="LinkedIn"><FaLinkedinIn /></a>
-                <a href="#" aria-label="Instagram"><FaInstagram /></a>
-                <a href="#" aria-label="Facebook"><FaFacebookF /></a>
-                <a href="#" aria-label="YouTube"><FaYoutube /></a>
+                {SOCIALS.map(({ label, icon: Icon }) => (
+                  <a key={label} href="#" aria-label={label}>
+                    <Icon />
+                  </a>
+                ))}
               </div>
             </div>
 
             <div className="footer-col">
               <h5>{t("footer.pages")}</h5>
               {FOOTER_PAGES.map((page) => (
-                <Link key={page.path} to={page.path}>
+                <Link key={page.path} to={page.path} className="footer-link">
                   {t(page.label)}
                 </Link>
               ))}
@@ -47,21 +70,39 @@ export default function Footer() {
 
             <div className="footer-col">
               <h5>{t("footer.contact")}</h5>
-              <span>396 Gangnam-daero, Seoul</span>
-              <a href="tel:+821012345678">+82 10 1234 5678</a>
-              <a href="mailto:hello@starbelly.com">hello@starbelly.com</a>
+              <Link to="/contact" className="footer-line">
+                <LuMapPin /> {RESTAURANT.address}
+              </Link>
+              <a href={`tel:${RESTAURANT.phone.replace(/\s/g, "")}`} className="footer-line">
+                <LuPhone /> {RESTAURANT.phone}
+              </a>
+              <a href={`mailto:${RESTAURANT.email}`} className="footer-line">
+                <LuMail /> {RESTAURANT.email}
+              </a>
             </div>
 
             <div className="footer-col">
               <h5>{t("footer.hours")}</h5>
-              <span>Mon–Fri: 10:00–22:00</span>
-              <span>Sat–Sun: 11:00–23:00</span>
+              <div className="footer-hours">
+                <LuClock />
+                <div>
+                  <span>{t("help.weekdays")}</span>
+                  <b>10:00 – 22:00</b>
+                </div>
+                <div>
+                  <span>{t("help.weekend")}</span>
+                  <b>11:00 – 23:00</b>
+                </div>
+              </div>
             </div>
           </div>
 
-          <p className="footer-copyright">
-            © {new Date().getFullYear()} Starbelly. {t("footer.rights")}
-          </p>
+          <div className="footer-bottom">
+            <p>
+              © {new Date().getFullYear()} Starbelly. {t("footer.rights")}
+            </p>
+            <p>{t("footer.made")}</p>
+          </div>
         </Container>
       </div>
     </footer>

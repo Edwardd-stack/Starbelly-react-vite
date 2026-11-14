@@ -16,49 +16,167 @@ a {
 /** ===== FOOTER ===== **/
 
 .footer {
+  position: relative;
   width: 100%;
+  padding-top: 10px;
+  /* Yuqori qismi sahifa foni bilan bir xil: CTA karta chegarada turadi */
+  background: linear-gradient(#f9fafc 0 70px, #231e41 70px);
 }
 
-/* --- Pastki qism: och kulrang fon --- */
-.footer .footer-info {
-  background: #f9fafc;
+/* --- CTA karta (footer ustiga chiqib turadi) --- */
+.footer .footer-cta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 44px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #f5c332;
+  box-shadow: 0 24px 50px rgba(35, 30, 65, 0.18);
 }
+
+.footer .footer-cta::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -90px;
+  width: 260px;
+  height: 260px;
+  border: 34px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.footer .footer-cta-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(35, 30, 65, 0.7);
+}
+
+.footer .footer-cta h3 {
+  max-width: 520px;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #231e41;
+}
+
+.footer .footer-cta-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer .footer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 50px;
+  padding: 0 26px;
+  border: 2px solid #231e41;
+  border-radius: 999px;
+  color: #231e41;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.footer .footer-cta-btn:hover {
+  transform: translateY(-2px);
+}
+
+.footer .footer-cta-btn.dark {
+  background: #231e41;
+  color: #fff;
+}
+
+/* --- Asosiy qism: to'q fon --- */
+.footer .footer-main {
+  color: rgba(255, 255, 255, 0.65);
+}
+
 .footer .footer-cols {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 30px;
-  padding: 80px 0 50px;
+  grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
+  gap: 36px;
+  padding: 70px 0 50px;
 }
+
 .footer .footer-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
 }
+
 .footer .footer-col h5 {
-  margin-bottom: 8px;
-  font-size: 18px;
+  position: relative;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  font-size: 17px;
   font-weight: 600;
+  color: #fff;
 }
-.footer .footer-col a,
-.footer .footer-col span,
-.footer .footer-col p {
-  font-size: 15px;
-  color: #6f6f87;
+
+.footer .footer-col h5::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f5c332;
 }
-.footer .footer-col a {
-  transition: color 0.3s ease;
-}
-.footer .footer-col a:hover {
-  color: #231e41;
-}
+
 .footer .footer-brand p {
   max-width: 300px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.7;
 }
+
+/* Logo to'q fonda oq ko'rinsin */
 .footer .footer-logo img {
-  width: 150px;
   display: block;
+  width: 150px;
+  filter: brightness(0) invert(1);
+}
+
+.footer .footer-link,
+.footer .footer-line {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.footer .footer-link:hover {
+  color: #f5c332;
+  transform: translateX(4px);
+}
+
+.footer .footer-line:hover {
+  color: #fff;
+}
+
+.footer .footer-line svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: #f5c332;
 }
 
 .footer .footer-social {
@@ -66,31 +184,62 @@ a {
   gap: 10px;
   margin-top: 8px;
 }
-.footer .footer-col .footer-social a {
-  width: 38px;
-  height: 38px;
+
+.footer .footer-social a {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 50%;
-  background: #fff;
+  color: #fff;
   font-size: 15px;
-  color: #231e41;
-  transition: background 0.3s ease;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.footer .footer-col .footer-social a:hover {
+
+.footer .footer-social a:hover {
+  border-color: #f5c332;
   background: #f5c332;
-}
-.footer .footer-col .footer-social a * {
   color: #231e41;
 }
 
-.footer .footer-copyright {
-  padding: 24px 0;
-  border-top: 1px solid #e6e8ef;
-  text-align: center;
+.footer .footer-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.footer .footer-hours > svg {
+  font-size: 20px;
+  color: #f5c332;
+}
+
+.footer .footer-hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
   font-size: 14px;
-  color: #6f6f87;
+}
+
+.footer .footer-hours b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.footer .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 1000px) {
@@ -98,8 +247,18 @@ a {
     grid-template-columns: 1fr 1fr;
   }
 }
+
 @media (max-width: 600px) {
+  .footer .footer-cta {
+    padding: 28px 24px;
+  }
+
   .footer .footer-cols {
     grid-template-columns: 1fr;
+  }
+
+  .footer .footer-bottom {
+    justify-content: center;
+    text-align: center;
   }
 }
