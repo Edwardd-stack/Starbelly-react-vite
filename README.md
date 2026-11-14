@@ -1,7 +1,18 @@
 # 🍽️ Starbelly — React Frontend
 
-> 레스토랑 주문·결제·예약 서비스의 프론트엔드입니다.
-> 백엔드: [Starbelly-admin](https://github.com/Edwardd-stack/Starbelly-admin)
+> 부산 센텀시티의 가상 레스토랑 **Starbelly**의 고객용 웹 앱입니다. 메뉴 주문, **토스페이먼츠 결제**, **실시간 주문 현황**, **테이블 예약**을 한 화면 흐름으로 제공합니다.
+
+**🔗 Live Demo:** `배포 후 추가` · **Backend + Admin:** [Starbelly-admin](https://github.com/Edwardd-stack/Starbelly-admin)
+
+## ⏱️ 30초 요약
+
+- 🛒 **주문 → 💳 결제 → 🍳 주방 → ✅ 완료 → 🪙 포인트**까지 실제 서비스 흐름을 끝까지 구현
+- ⚡ 주방에서 "조리 완료"를 누르면 고객 화면이 **새로고침 없이** 바뀝니다 (Socket.IO)
+- 🪑 매장 배치도에서 테이블 선택, 동시에 같은 자리를 예약하면 서버가 차단 (409)
+- 🌐 한국어 / English, 📱 모바일·태블릿 반응형, 🗺️ 카카오맵
+- 👤 1인 개발 (기획 · 설계 · 백엔드 · 프론트엔드 · 테스트 · 배포)
+
+---
 
 | | |
 | --- | --- |
@@ -19,7 +30,10 @@
 | **Orders** | 결제 대기/조리 중/완료 탭, **토스 결제위젯**, 주방 완료 시 **실시간 갱신** + 포인트 알림 |
 | **Reservation** | 날짜·인원·시간 선택 후 **매장 배치도에서 테이블 선택**, 동시 예약 충돌(409) 처리 |
 | **My Page** | 프로필·사진 수정, 포인트 원장 내역 |
-| **Help** | FAQ, 이용약관, 오시는 길 (카카오맵) |
+| **Help** | FAQ, 이용약관 |
+| **Contact** | 카카오맵, 매장 정보·영업시간, 길찾기 |
+| **Privacy** | 개인정보처리방침 (수집 항목·보유 기간·위탁 업체) |
+| **반응형** | 햄버거 메뉴, 태블릿·모바일 레이아웃, 가로 스크롤 없음 |
 
 ## 💡 구현 포인트
 
@@ -27,7 +41,8 @@
 - **상태 관리:** 화면별 `slice.ts` + `selector.ts` (Redux Toolkit), 전역 로그인 상태는 Context(`useGlobals`).
 - **실시간:** `useSocket` 훅 — 쿠키로 인증된 소켓이 내 주문 상태 변경만 수신합니다.
 - **결제 흐름:** 결제위젯 → `/payment/success` → 서버 승인(`/payment/confirm`) → 주방 화면으로 전달.
-- **개발 환경:** Vite proxy(`/api` → 백엔드)로 CORS 없이 개발, 배포 시 `VITE_API_URL`만 변경.
+- **개발·배포 환경:** 개발은 Vite proxy, 배포는 Vercel rewrites로 `/api`를 백엔드에 전달 → 프론트와 API가 **같은 도메인**이라 쿠키가 서드파티 쿠키 차단의 영향을 받지 않습니다.
+- **다국어:** i18next, 한국어 화면은 Pretendard 폰트로 가독성 개선.
 - **TypeScript 엄격 모드:** `erasableSyntaxOnly` 환경에 맞춰 enum 대신 `as const` 객체 + 유니온 타입 사용.
 
 ## 🚀 실행
@@ -43,7 +58,7 @@ yarn dev
 ```
 src/
 ├── app/
-│   ├── screens/        # homePage, menuPage, ordersPage, reservationPage, userPage, helpPage, paymentPage
+│   ├── screens/        # home, menu, orders, reservation, user, help, contact, privacy, payment
 │   │   └── */slice.ts, selector.ts
 │   ├── components/     # headers, auth, productCard, pageBanner, kakaoMap, footer
 │   ├── services/       # Member/Product/Order/Payment/Reservation Service (axios)
