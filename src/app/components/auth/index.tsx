@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog, IconButton } from "@mui/material";
 import { MdClose } from "react-icons/md";
+import { Link } from "react-router-dom";
 import { LuUtensils } from "react-icons/lu";
 import MemberService from "../../services/MemberService";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -118,6 +119,11 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
             <button type="button" onClick={isSignup ? switchToLogin : switchToSignup}>
               {isSignup ? t("auth.login") : t("auth.create")}
             </button>
+          </p>
+          <p className="auth-switch">
+            <Link to="/privacy" className="auth-link" onClick={handleClose}>
+              {t("nav.privacy")}
+            </Link>
           </p>
         </form>
       </div>

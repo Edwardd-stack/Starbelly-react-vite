@@ -148,7 +148,8 @@
   text-align: center;
 }
 
-.auth-switch button {
+.auth-switch button,
+.auth-switch .auth-link {
   border: none;
   background: none;
   color: #231e41;
