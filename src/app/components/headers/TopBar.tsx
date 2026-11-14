@@ -51,6 +51,9 @@ export default function TopBar(props: NavbarProps) {
             <Box className="hover-line">
               <NavLink to="/help">{t("nav.help")}</NavLink>
             </Box>
+            <Box className="hover-line">
+              <NavLink to="/contact">{t("nav.contact")}</NavLink>
+            </Box>
 
             <Box className="lang-switch" role="group" aria-label="Language">
               {(["en", "ko"] as const).map((lng) => (

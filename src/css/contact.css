@@ -1,0 +1,248 @@
+/* ===== CONTACT PAGE ===== */
+
+.contact-page {
+  padding: 60px 0 110px;
+  background: #f9fafc;
+}
+
+/* --- Tezkor kartalar: manzil, telefon, email --- */
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid #eef0f4;
+  border-radius: 22px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.contact-tile:hover {
+  border-color: #f5c332;
+  box-shadow: 0 14px 30px rgba(35, 30, 65, 0.08);
+  transform: translateY(-2px);
+}
+
+.contact-tile-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff3cf;
+  color: #231e41;
+  font-size: 22px;
+}
+
+.contact-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-tile-body b {
+  font-size: 16px;
+}
+
+.contact-tile-body span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #6f6f87;
+}
+
+.contact-tile-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #f5c332;
+  transition: transform 0.2s;
+}
+
+.contact-tile:hover .contact-tile-arrow {
+  transform: translateX(4px);
+}
+
+/* --- Katta xarita + ustidagi panel --- */
+.contact-map-wrap {
+  position: relative;
+  height: clamp(420px, 62vh, 620px);
+  overflow: hidden;
+  border: 1px solid #eef0f4;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(35, 30, 65, 0.08);
+}
+
+.contact-map-wrap .kakao-map,
+.contact-map-wrap .osm-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-panel {
+  position: absolute;
+  z-index: 2;
+  top: 28px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(360px, calc(100% - 56px));
+  padding: 28px;
+  border-radius: 24px;
+  background: #231e41;
+  color: #fff;
+  box-shadow: 0 20px 40px rgba(35, 30, 65, 0.3);
+}
+
+.contact-panel h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.contact-panel p {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-kicker {
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(245, 195, 50, 0.16);
+  color: #f5c332;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contact-panel .contact-hours {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.contact-panel .contact-hours > svg {
+  font-size: 22px;
+  color: #f5c332;
+}
+
+.contact-panel .contact-hours div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-panel .contact-hours span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.contact-panel .contact-hours b {
+  font-size: 15px;
+  color: #fff;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.contact-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.contact-btn:hover {
+  border-color: #f5c332;
+}
+
+.contact-btn.primary {
+  border-color: #f5c332;
+  background: #f5c332;
+  color: #231e41;
+}
+
+.contact-btn.primary:hover {
+  background: #ffd35a;
+}
+
+/* Planshet: panel xarita ostiga tushadi */
+@media (max-width: 900px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-map-wrap {
+    height: auto;
+    overflow: visible;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  .contact-map-wrap .kakao-map,
+  .contact-map-wrap .osm-map {
+    position: relative;
+    height: clamp(320px, 60vw, 480px);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .contact-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin-top: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-actions {
+    flex-direction: column;
+  }
+}
+
+/* Kakao xarita ustidagi nom yorlig'i */
+.kakao-label {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #231e41;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(35, 30, 65, 0.25);
+}

@@ -1,5 +1,6 @@
 const ko = {
   "nav": {
+    "contact": "오시는 길",
     "home": "홈",
     "menu": "메뉴",
     "reservation": "예약",
@@ -71,9 +72,16 @@ const ko = {
     "pages": "페이지",
     "contact": "연락처",
     "hours": "영업시간",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "made": "서울에서 정성껏 만들었어요",
+    "ctaKicker": "배고프신가요?",
+    "ctaTitle": "좋아하는 메뉴를 주문하거나 오늘 밤 테이블을 예약하세요",
+    "ctaMenu": "메뉴 보기",
+    "ctaBook": "테이블 예약"
   },
   "banner": {
+    "contact": "오시는 길",
+    "contactK": "언제든 놀러 오세요",
     "menu": "메뉴",
     "menuK": "제철의 맛",
     "orders": "내 주문",
@@ -228,6 +236,15 @@ const ko = {
     "formats": "JPG, PNG, WEBP",
     "ORDER_FINISH": "주문 완료",
     "ADMIN_ADJUST": "Starbelly 조정"
+  },
+  "contact": {
+    "visit": "매장 방문",
+    "call": "전화 문의",
+    "email": "이메일 문의",
+    "title": "강남 한복판에서 만나요",
+    "desc": "강남역 10번 출구에서 도보 2분. 방문하시거나 온라인으로 테이블을 예약하세요.",
+    "book": "테이블 예약",
+    "directions": "길찾기"
   },
   "help": {
     "faq": "자주 묻는 질문",

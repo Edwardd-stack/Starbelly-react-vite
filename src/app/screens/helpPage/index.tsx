@@ -1,17 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
-import { LuChevronDown, LuFileText, LuMail, LuMapPin, LuMessageCircleQuestion, LuPhone } from "react-icons/lu";
+import { LuChevronDown, LuFileText, LuMessageCircleQuestion } from "react-icons/lu";
 import { faq } from "../../../lib/data/faq";
 import { terms } from "../../../lib/data/terms";
-import { RESTAURANT } from "../../../lib/data/restaurant";
-import KakaoMap from "../../components/kakaoMap";
 import "../../../css/help.css";
 
 const TABS = [
   { value: "faq", label: "help.faq", icon: LuMessageCircleQuestion },
   { value: "terms", label: "help.terms", icon: LuFileText },
-  { value: "contact", label: "help.contact", icon: LuMapPin },
 ] as const;
 type Tab = (typeof TABS)[number]["value"];
 
@@ -68,31 +65,6 @@ export default function HelpPage() {
           </ol>
         )}
 
-        {tab === "contact" && (
-          <div className="contact-grid">
-            <div className="contact-card">
-              <h4>{t("help.visit")}</h4>
-              <p>
-                <LuMapPin /> {RESTAURANT.address}
-              </p>
-              <p>
-                <LuPhone /> <a href={`tel:${RESTAURANT.phone.replace(/\s/g, "")}`}>{RESTAURANT.phone}</a>
-              </p>
-              <p>
-                <LuMail /> <a href={`mailto:${RESTAURANT.email}`}>{RESTAURANT.email}</a>
-              </p>
-              <div className="contact-hours">
-                <span>{t("help.weekdays")}</span>
-                <b>10:00 – 22:00</b>
-                <span>{t("help.weekend")}</span>
-                <b>11:00 – 23:00</b>
-              </div>
-            </div>
-            <div className="contact-map">
-              <KakaoMap lat={RESTAURANT.lat} lng={RESTAURANT.lng} name={RESTAURANT.name} />
-            </div>
-          </div>
-        )}
       </Container>
     </section>
   );

@@ -1,5 +1,6 @@
 const en = {
   "nav": {
+    "contact": "Contact",
     "home": "Home",
     "menu": "Menu",
     "reservation": "Reservation",
@@ -71,9 +72,16 @@ const en = {
     "pages": "Pages",
     "contact": "Contact",
     "hours": "Opening hours",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "made": "Made with love in Seoul",
+    "ctaKicker": "Hungry already?",
+    "ctaTitle": "Order your favourite dish or save a table for tonight",
+    "ctaMenu": "See the menu",
+    "ctaBook": "Book a table"
   },
   "banner": {
+    "contact": "Contact Us",
+    "contactK": "Come say hi",
     "menu": "Our Menu",
     "menuK": "Taste the season",
     "orders": "My Orders",
@@ -228,6 +236,15 @@ const en = {
     "formats": "JPG, PNG or WEBP",
     "ORDER_FINISH": "Order completed",
     "ADMIN_ADJUST": "Adjusted by Starbelly"
+  },
+  "contact": {
+    "visit": "Visit us",
+    "call": "Call us",
+    "email": "Write to us",
+    "title": "Find us in the heart of Gangnam",
+    "desc": "Two minutes from Gangnam Station, exit 10. Walk in, book a table online or order ahead for pickup.",
+    "book": "Book a table",
+    "directions": "Directions"
   },
   "help": {
     "faq": "FAQ",

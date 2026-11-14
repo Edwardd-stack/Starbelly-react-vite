@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LuMapPin } from "react-icons/lu";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare global {
@@ -36,7 +35,7 @@ interface KakaoMapProps {
   name: string;
 }
 
-/** Restoran joylashuvi. Kalit bo'lmasa yoki yuklanmasa — Kakao Map havolasi ko'rsatiladi */
+/** Restoran joylashuvi. Kakao kaliti bo'lmasa yoki SDK yuklanmasa — OpenStreetMap (kalitsiz) ko'rsatiladi */
 export default function KakaoMap({ lat, lng, name }: KakaoMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
@@ -68,17 +67,18 @@ export default function KakaoMap({ lat, lng, name }: KakaoMapProps) {
     };
   }, [lat, lng, name]);
 
-  if (failed)
+  if (failed) {
+    const d = 0.006; // xarita chegarasi (taxminan 1 km)
+    const bbox = [lng - d, lat - d / 2, lng + d, lat + d / 2].join(",");
     return (
-      <a
-        className="map-fallback"
-        href={`https://map.kakao.com/link/map/${name},${lat},${lng}`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <LuMapPin /> {t("help.openMap")}
-      </a>
+      <iframe
+        className="osm-map"
+        title={t("help.openMap")}
+        src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`}
+        loading="lazy"
+      />
     );
+  }
 
   return <div ref={containerRef} className="kakao-map" aria-label={`${name} location map`} />;
 }
