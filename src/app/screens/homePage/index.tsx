@@ -11,7 +11,7 @@ import MobileApp from "./MobileApp";
 import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
-import { ProductOrder } from "../../../lib/enums/product.enum";
+import { ProductCollection, ProductOrder } from "../../../lib/enums/product.enum";
 import type { Product } from "../../../lib/types/product";
 import type { Member } from "../../../lib/types/member";
 import type { CartItem } from "../../../lib/types/search";
@@ -35,7 +35,14 @@ export default function HomePage({ onAdd }: HomePageProps) {
     const productService = new ProductService();
 
     productService
-      .getProducts({ order: ProductOrder.LIKES, page: 1, limit: 8 })
+      // Bosh sahifadagi "Most popular dishes": faqat asosiy taomlar, like soni bo'yicha.
+      // Boshqa toifani ko'rsatish uchun productCollection'ni o'zgartiring (yoki olib tashlang).
+      .getProducts({
+        order: ProductOrder.LIKES,
+        page: 1,
+        limit: 8,
+        productCollection: ProductCollection.MAIN_DISH,
+      })
       .then((data) => setPopularDishes(data.list))
       .catch((err) => console.log(err));
 

@@ -43,27 +43,50 @@
 }
 
 .page-banner .banner-crumbs {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  width: fit-content;
+  padding: 8px 18px 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
 }
 
 .page-banner .banner-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s;
 }
 
 .page-banner .banner-crumbs a:hover {
   color: #f5c332;
 }
 
-.page-banner .banner-crumbs span {
-  color: #f5c332;
+.page-banner .crumb-home svg {
+  font-size: 15px;
 }
 
-.page-banner .banner-crumbs svg {
-  color: rgba(255, 255, 255, 0.4);
+/* Ajratuvchi: kichik sariq doira ichida strelka */
+.page-banner .crumb-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(245, 195, 50, 0.18);
+  color: #f5c332;
+  font-size: 13px;
+}
+
+.page-banner .crumb-current {
+  color: #f5c332;
+  font-weight: 600;
 }
 
 /* Bezak: sariq halqa va nuqtali doira */

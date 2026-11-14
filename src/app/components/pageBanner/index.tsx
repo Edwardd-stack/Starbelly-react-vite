@@ -1,12 +1,19 @@
 import { Container } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { LuChevronRight, LuUtensils } from "react-icons/lu";
+import { LuChevronRight, LuHouse, LuUtensils } from "react-icons/lu";
 import "../../../css/pageBanner.css";
 
 const PAGES = ["menu", "orders", "user-page", "help", "reservation", "payment"];
 
 /** Ichki sahifalar sarlavhasi: URL'ning birinchi qismidan olinadi */
+/** Breadcrumb bo'laklari orasidagi ajratuvchi */
+const Sep = () => (
+  <span className="crumb-sep" aria-hidden="true">
+    <LuChevronRight />
+  </span>
+);
+
 export default function PageBanner() {
   const { pathname } = useLocation();
   const { t } = useTranslation();
@@ -26,16 +33,18 @@ export default function PageBanner() {
         </span>
         <h1 className="banner-title">{isDetail ? t("banner.details") : page.title}</h1>
         <nav className="banner-crumbs" aria-label="Breadcrumb">
-          <Link to="/">{t("nav.home")}</Link>
-          <LuChevronRight />
+          <Link to="/" className="crumb-home">
+            <LuHouse /> {t("nav.home")}
+          </Link>
+          <Sep />
           {isDetail ? (
             <>
               <Link to="/menu">{page.title}</Link>
-              <LuChevronRight />
-              <span>{t("banner.detailsCrumb")}</span>
+              <Sep />
+              <span className="crumb-current">{t("banner.detailsCrumb")}</span>
             </>
           ) : (
-            <span>{page.title}</span>
+            <span className="crumb-current">{page.title}</span>
           )}
         </nav>
       </Container>
