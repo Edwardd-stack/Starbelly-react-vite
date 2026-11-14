@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Badge, Box, IconButton, Menu } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { MdAdd, MdClose, MdRemove, MdShoppingBasket } from "react-icons/md";
-import { PiBasketDuotone } from "react-icons/pi";
+import { LuShoppingBasket } from "react-icons/lu";
 import { useGlobals } from "../../hooks/useGlobals";
 import OrderService from "../../services/OrderService";
 import type { BasketHandlers } from "../../hooks/useBasket";
@@ -57,7 +57,7 @@ export default function Basket(props: BasketProps) {
         className="basket-trigger"
       >
         <Badge badgeContent={count} color="secondary">
-          <PiBasketDuotone className="basket-icon" />
+          <LuShoppingBasket className="basket-icon" />
         </Badge>
       </IconButton>
 
