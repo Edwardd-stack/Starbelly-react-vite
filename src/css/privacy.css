@@ -225,10 +225,27 @@
   color: #c9971a;
 }
 
-.privacy-demo {
-  margin-top: 18px;
-  font-size: 13px !important;
-  color: #9a9aae !important;
+/* Portfolio izohi: ko'zga tashlanadigan sariq ogohlantirish */
+.privacy-section .privacy-demo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-left: 4px solid #f5c332;
+  border-radius: 12px;
+  background: #fff3cf;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #8a5a00;
+}
+
+.privacy-demo svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  font-size: 18px;
+  color: #c9971a;
 }
 
 @media (max-width: 900px) {

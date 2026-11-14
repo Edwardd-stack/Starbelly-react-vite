@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
-import { LuCreditCard, LuDatabase, LuMail, LuPhone, LuShieldCheck, LuUserCog } from "react-icons/lu";
+import { LuCreditCard, LuDatabase, LuInfo, LuMail, LuPhone, LuShieldCheck, LuUserCog } from "react-icons/lu";
 import {
   PRIVACY_OFFICER,
   PRIVACY_UPDATED,
@@ -103,7 +103,9 @@ export default function PrivacyPage() {
                   <LuPhone /> {PRIVACY_OFFICER.phone}
                 </a>
               </div>
-              <p className="privacy-demo">{t("privacy.demo")}</p>
+              <p className="privacy-demo">
+                <LuInfo /> {t("privacy.demo")}
+              </p>
             </article>
           </div>
         </div>
