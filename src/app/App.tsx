@@ -6,6 +6,7 @@ import MenuPage from "./screens/menuPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
 import ContactPage from "./screens/contactPage";
+import PrivacyPage from "./screens/privacyPage";
 import HelpPage from "./screens/helpPage";
 import PaymentPage from "./screens/paymentPage";
 import ReservationPage from "./screens/reservationPage";
@@ -61,6 +62,7 @@ function App() {
         <Route path="/reservation" element={<ReservationPage setLoginOpen={setLoginOpen} />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/payment/:result" element={<PaymentPage />} />
       </Routes>
       <Footer />

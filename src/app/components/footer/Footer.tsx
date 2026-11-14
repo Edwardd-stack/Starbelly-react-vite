@@ -2,7 +2,7 @@ import { Container } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { FaLinkedinIn, FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
-import { LuArrowUpRight, LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
+import { LuArrowUpRight, LuClock, LuMail, LuMapPin, LuPhone, LuShieldCheck } from "react-icons/lu";
 import { RESTAURANT } from "../../../lib/data/restaurant";
 
 const FOOTER_PAGES = [
@@ -79,6 +79,9 @@ export default function Footer() {
               <a href={`mailto:${RESTAURANT.email}`} className="footer-line">
                 <LuMail /> {RESTAURANT.email}
               </a>
+              <Link to="/privacy" className="footer-line">
+                <LuShieldCheck /> {t("nav.privacy")}
+              </Link>
             </div>
 
             <div className="footer-col">

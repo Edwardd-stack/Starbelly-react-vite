@@ -1,5 +1,6 @@
 const en = {
   "nav": {
+    "privacy": "Privacy Policy",
     "contact": "Contact",
     "home": "Home",
     "menu": "Menu",
@@ -80,6 +81,8 @@ const en = {
     "ctaBook": "Book a table"
   },
   "banner": {
+    "privacy": "Privacy Policy",
+    "privacyK": "Your data, your control",
     "contact": "Contact Us",
     "contactK": "Come say hi",
     "menu": "Our Menu",
@@ -245,6 +248,15 @@ const en = {
     "desc": "A short walk from Centum City Station, right next to Busan's IT and business district. Walk in, book a table online or order ahead for pickup.",
     "book": "Book a table",
     "directions": "Directions"
+  },
+  "privacy": {
+    "contents": "Contents",
+    "updated": "Effective from {{date}}",
+    "lead": "Starbelly respects your privacy. This policy explains what personal information we collect, why we need it, how long we keep it and how you can control it.",
+    "officerTitle": "8. Privacy officer",
+    "officerText": "If you have any question or request about your personal information, please contact our privacy officer.",
+    "officerRole": "Chief Privacy Officer",
+    "demo": "Starbelly is a portfolio project. No real orders are delivered and Toss Payments runs in test mode."
   },
   "help": {
     "faq": "FAQ",

@@ -1,5 +1,6 @@
 const ko = {
   "nav": {
+    "privacy": "개인정보처리방침",
     "contact": "오시는 길",
     "home": "홈",
     "menu": "메뉴",
@@ -80,6 +81,8 @@ const ko = {
     "ctaBook": "테이블 예약"
   },
   "banner": {
+    "privacy": "개인정보처리방침",
+    "privacyK": "내 정보는 내가 관리",
     "contact": "오시는 길",
     "contactK": "언제든 놀러 오세요",
     "menu": "메뉴",
@@ -245,6 +248,15 @@ const ko = {
     "desc": "센텀시티역에서 가까운 부산 IT·비즈니스 중심지에 있어요. 방문하시거나 온라인으로 테이블을 예약하세요.",
     "book": "테이블 예약",
     "directions": "길찾기"
+  },
+  "privacy": {
+    "contents": "목차",
+    "updated": "시행일 {{date}}",
+    "lead": "Starbelly는 이용자의 개인정보를 소중히 다룹니다. 어떤 정보를 왜 수집하고, 얼마나 보관하며, 어떻게 관리할 수 있는지 안내합니다.",
+    "officerTitle": "8. 개인정보 보호책임자",
+    "officerText": "개인정보 관련 문의나 요청은 아래 보호책임자에게 연락해 주세요.",
+    "officerRole": "개인정보 보호책임자",
+    "demo": "Starbelly는 포트폴리오 프로젝트입니다. 실제 배달은 이루어지지 않으며 토스페이먼츠는 테스트 모드로 동작합니다."
   },
   "help": {
     "faq": "자주 묻는 질문",
