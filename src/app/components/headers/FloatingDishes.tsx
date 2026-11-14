@@ -2,9 +2,9 @@ import { PiPizzaLight, PiCakeLight, PiHamburgerLight } from "react-icons/pi";
 import "../../../css/floatingDishes.css";
 
 const DISHES = [
-  { src: "/img/header-img-1.webp", alt: "Salmon poke bowl" },
-  { src: "/img/header-img-2.webp", alt: "Teriyaki chicken bowl" },
-  { src: "/img/header-img-3.webp", alt: "Shrimp noodle bowl" },
+  { src: "/img/header-img-1.webp", alt: "Salad with croutons" },
+  { src: "/img/header-img-2.webp", alt: "Chicken salad" },
+  { src: "/img/header-img-3.webp", alt: "Pasta salad" },
 ];
 
 export default function FloatingDishes() {
