@@ -239,3 +239,29 @@
     width: 92vw;
   }
 }
+
+/* Savatcha tugmasi */
+.basket-trigger.MuiIconButton-root {
+  width: 44px;
+  height: 44px;
+  background: #fff7df;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.basket-trigger.MuiIconButton-root:hover {
+  background: #f5c332;
+  transform: translateY(-1px);
+}
+
+.basket-trigger .basket-icon {
+  font-size: 24px;
+  color: #231e41;
+}
+
+.basket-trigger .MuiBadge-badge {
+  min-width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid #fff;
+}

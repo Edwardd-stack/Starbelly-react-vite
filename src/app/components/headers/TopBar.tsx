@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Box, Button, Container, Menu, MenuItem, Stack } from "@mui/material";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { MdLogout, MdPersonOutline, MdReceiptLong } from "react-icons/md";
+import { MdKeyboardArrowDown, MdLogout, MdPersonOutline, MdReceiptLong } from "react-icons/md";
 import Basket from "./Basket";
 import { useGlobals } from "../../hooks/useGlobals";
 import { imageUrl } from "../../../lib/config";
@@ -87,7 +87,13 @@ export default function TopBar(props: NavbarProps) {
                     src={authMember.memberImage ? imageUrl(authMember.memberImage) : "/icons/default-user.svg"}
                     alt={authMember.memberNick}
                   />
-                  <span className="user-points">{authMember.memberPoints ?? 0} P</span>
+                  <span className="user-info">
+                    <b className="user-nick">{authMember.memberNick}</b>
+                    <span className="user-points">
+                      {(authMember.memberPoints ?? 0).toLocaleString()} P
+                    </span>
+                  </span>
+                  <MdKeyboardArrowDown className={`user-arrow ${anchorEl ? "open" : ""}`} />
                 </button>
                 <Menu
                   anchorEl={anchorEl}

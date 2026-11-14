@@ -9,7 +9,7 @@
 }
 
 .top-bar .menu {
-  height: 110px;
+  height: 84px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -17,7 +17,7 @@
 }
 
 .top-bar .brand-logo {
-  width: 150px;
+  width: 136px;
 }
 
 .top-bar .nav-links {
@@ -89,29 +89,63 @@
 .top-bar .user-chip {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 4px;
+  gap: 10px;
+  max-width: 210px;
+  padding: 4px 10px 4px 4px;
   border: 1px solid #eef0f4;
   border-radius: 999px;
-  background: #fff;
+  background: linear-gradient(90deg, #fff9e8 0%, #fff 70%);
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .top-bar .user-chip:hover {
   border-color: #f5c332;
+  box-shadow: 0 6px 18px rgba(245, 195, 50, 0.22);
 }
 
 .top-bar .user-chip .user-img {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   object-fit: cover;
+  border: 2px solid #f5c332;
+  background: #fff;
+}
+
+.top-bar .user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.top-bar .user-nick {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  color: #231e41;
 }
 
 .top-bar .user-points {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
-  color: #231e41;
+  color: #c9971a;
+}
+
+.top-bar .user-arrow {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #6f6f87;
+  transition: transform 0.2s;
+}
+
+.top-bar .user-arrow.open {
+  transform: rotate(180deg);
 }
 
 .user-menu {
