@@ -1,9 +1,9 @@
 /** Restoran manzili (Kakao Map va Contact uchun) */
 export const RESTAURANT = {
   name: "Starbelly",
-  address: "396 Gangnam-daero, Gangnam-gu, Seoul",
-  phone: "+82 10 1234 5678",
+  address: "35 Centum jungang-ro, Haeundae-gu, Busan",
+  phone: "+82 51 744 1234",
   email: "hello@starbelly.com",
-  lat: 37.4979,
-  lng: 127.0276,
+  lat: 35.1693,
+  lng: 129.1312,
 };

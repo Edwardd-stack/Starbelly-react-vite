@@ -44,7 +44,7 @@ export default function ContactPage() {
           <KakaoMap lat={RESTAURANT.lat} lng={RESTAURANT.lng} name={RESTAURANT.name} />
 
           <aside className="contact-panel">
-            <span className="contact-kicker">Starbelly · Gangnam</span>
+            <span className="contact-kicker">Starbelly · Centum City</span>
             <h3>{t("contact.title")}</h3>
             <p>{t("contact.desc")}</p>
 
