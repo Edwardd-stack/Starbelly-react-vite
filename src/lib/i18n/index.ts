@@ -7,8 +7,8 @@ export const LANGUAGES = ["en", "ko"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 const saved = localStorage.getItem("lang");
-const initial: Language =
-  saved === "ko" || saved === "en" ? saved : navigator.language.startsWith("ko") ? "ko" : "en";
+// Birinchi kirishda — ingliz tili; keyin foydalanuvchi tanlagani saqlanadi
+const initial: Language = saved === "ko" || saved === "en" ? saved : "en";
 
 i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, ko: { translation: ko } },

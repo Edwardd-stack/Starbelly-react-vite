@@ -8,3 +8,77 @@ a,
 button {
   color: inherit;
 }
+
+/* ===== KOREYS TILI (html lang="ko") =====
+   Rubik'da hangul yo'q — brauzer ingichka zaxira shriftni olardi.
+   Pretendard: to'liqroq, qalinroq va o'qilishi oson. */
+html[lang="ko"] body,
+html[lang="ko"] body * {
+  font-family: "Pretendard Variable", Pretendard, "Rubik", -apple-system, sans-serif;
+}
+
+html[lang="ko"] body {
+  word-break: keep-all; /* so'zlar o'rtasidan bo'linmasin */
+  letter-spacing: -0.01em;
+}
+
+/* Lotin uchun mo'ljallangan keng harf oralig'ini koreyschada qisqartirish */
+html[lang="ko"] [class*="kicker"],
+html[lang="ko"] .banner-kicker,
+html[lang="ko"] .footer-cta-kicker {
+  letter-spacing: 0.06em;
+}
+
+/* Navbar */
+html[lang="ko"] .top-bar .hover-line a {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[lang="ko"] .top-bar .signup-link,
+html[lang="ko"] .top-bar .login-btn {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Sarlavhalar: qalinroq, qatorlar zichroq */
+html[lang="ko"] h1,
+html[lang="ko"] h2,
+html[lang="ko"] h3 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+html[lang="ko"] h4,
+html[lang="ko"] h5,
+html[lang="ko"] b,
+html[lang="ko"] strong {
+  font-weight: 700;
+}
+
+/* Bosh sahifa hero: koreyscha matn 2 qatorga sig'adi — balandlik matnga moslashadi */
+html[lang="ko"] .home-navbar .navbar-container .header-premain-txt {
+  width: fit-content;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html[lang="ko"] .home-navbar .navbar-container .header-main-txt {
+  height: auto;
+  min-height: 0;
+  margin-bottom: 26px;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+html[lang="ko"] .home-navbar .navbar-container .header-desc-txt {
+  width: 460px;
+  height: auto;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
