@@ -14,7 +14,8 @@ const useSocket = <T,>(event: string, handler: (payload: T) => void, enabled = t
     if (!enabled) return;
     const socket = socketUrl
       ? io(socketUrl, { withCredentials: true })
-      : io({ withCredentials: true });
+      : // Vercel rewrite "/socket.io/" (oxiri "/") ni ushlamaydi — shuning uchun slash'siz yo'l
+        io({ withCredentials: true, addTrailingSlash: false });
     socket.on(event, handler);
     return () => {
       socket.off(event, handler);
