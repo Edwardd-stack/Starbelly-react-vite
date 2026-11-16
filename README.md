@@ -2,7 +2,9 @@
 
 > 부산 센텀시티의 가상 레스토랑 **Starbelly**의 고객용 웹 앱입니다. 메뉴 주문, **토스페이먼츠 결제**, **실시간 주문 현황**, **테이블 예약**을 한 화면 흐름으로 제공합니다.
 
-**🔗 Live Demo:** `배포 후 추가` · **Backend + Admin:** [Starbelly-admin](https://github.com/Edwardd-stack/Starbelly-admin)
+**🔗 Live Demo:** [starbelly-web.vercel.app](https://starbelly-web.vercel.app) · **Backend + Admin:** [Starbelly-admin](https://github.com/Edwardd-stack/Starbelly-admin)
+
+> 🧪 데모 계정: `qa_demo` / `qa12345` · 결제는 토스페이먼츠 **테스트 모드** (실제 결제 없음) · 무료 서버라 첫 접속 시 30~50초 걸릴 수 있습니다.
 
 ## ⏱️ 30초 요약
 
