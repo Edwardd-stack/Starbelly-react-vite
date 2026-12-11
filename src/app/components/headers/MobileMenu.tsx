@@ -5,6 +5,7 @@ import {
   LuCalendarCheck,
   LuChevronRight,
   LuCircleHelp,
+  LuHeart,
   LuHouse,
   LuLogOut,
   LuMapPin,
@@ -36,7 +37,12 @@ export default function MobileMenu(props: MobileMenuProps) {
     { to: "/", label: "nav.home", icon: LuHouse, end: true },
     { to: "/menu", label: "nav.menu", icon: LuUtensils },
     { to: "/reservation", label: "nav.reservation", icon: LuCalendarCheck },
-    ...(authMember ? [{ to: "/orders", label: "nav.orders", icon: LuReceiptText }] : []),
+    ...(authMember
+      ? [
+          { to: "/orders", label: "nav.orders", icon: LuReceiptText },
+          { to: "/favourites", label: "nav.favourites", icon: LuHeart },
+        ]
+      : []),
     { to: "/help", label: "nav.help", icon: LuCircleHelp },
     { to: "/contact", label: "nav.contact", icon: LuMapPin },
   ];

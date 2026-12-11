@@ -4,6 +4,7 @@ import { Dialog, IconButton } from "@mui/material";
 import { MdClose } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { LuUtensils } from "react-icons/lu";
+import { IoHeart } from "react-icons/io5";
 import MemberService from "../../services/MemberService";
 import { useGlobals } from "../../hooks/useGlobals";
 import { Messages } from "../../../lib/config";
@@ -13,6 +14,7 @@ import "../../../css/auth.css";
 interface AuthenticationModalProps {
   signupOpen: boolean;
   loginOpen: boolean;
+  notice?: string;
   handleSignupClose: () => void;
   handleLoginClose: () => void;
   switchToSignup: () => void;
@@ -20,7 +22,7 @@ interface AuthenticationModalProps {
 }
 
 export default function AuthenticationModal(props: AuthenticationModalProps) {
-  const { signupOpen, loginOpen, handleSignupClose, handleLoginClose, switchToSignup, switchToLogin } =
+  const { signupOpen, loginOpen, notice, handleSignupClose, handleLoginClose, switchToSignup, switchToLogin } =
     props;
   const { setAuthMember } = useGlobals();
   const { t } = useTranslation();
@@ -80,6 +82,11 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
           </IconButton>
           <span className="auth-kicker">{isSignup ? t("auth.joinUs") : t("auth.welcomeBack")}</span>
           <h2>{isSignup ? t("auth.create") : t("auth.login")}</h2>
+          {notice && (
+            <p className="auth-notice" role="status">
+              <IoHeart /> {notice}
+            </p>
+          )}
 
           <label>
             <span>{t("auth.nick")}</span>

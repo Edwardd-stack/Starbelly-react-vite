@@ -818,6 +818,11 @@ img {
     width: 100%;
   }
 
+  /* 3 ta havola: oxirgisi butun qatorni egallaydi */
+  .user-links a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .user-links a {
     justify-content: center;
     padding: 10px 8px !important;
@@ -911,5 +916,118 @@ img {
 @media (max-width: 1000px) {
   .popular-dishes-frame .dish-img {
     aspect-ratio: 1 / 1;
+  }
+}
+
+/* ---------- KATTA EKRAN: navbar va hero matnlari yirikroq ----------
+   1200px'dan boshlab: kichikroq desktopda (1001–1199) navbar sig'may qoladi */
+@media (min-width: 1200px) {
+  /* Navbar */
+  .top-bar .menu {
+    height: 104px;
+  }
+
+  .top-bar .brand-logo {
+    width: 164px;
+  }
+
+  .top-bar .hover-line a {
+    font-size: 17px;
+  }
+
+  .top-bar .lang-switch button {
+    min-width: 38px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .top-bar .signup-link,
+  .top-bar .login-btn {
+    font-size: 16px;
+  }
+
+  .top-bar .login-btn {
+    width: 110px;
+    height: 40px;
+  }
+
+  .top-bar .user-chip {
+    max-width: 230px;
+  }
+
+  .top-bar .user-chip .user-img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .top-bar .user-nick {
+    font-size: 16px;
+  }
+
+  .top-bar .user-points {
+    font-size: 13px;
+  }
+
+  /* Hero */
+  .home-navbar .navbar-container .header-detail {
+    width: 610px;
+  }
+
+  .home-navbar .navbar-container .header-premain-txt {
+    width: fit-content;
+    padding: 5px 12px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .home-navbar .navbar-container .header-main-txt {
+    width: 100%;
+    height: auto;
+    font-size: 82px;
+  }
+
+  .home-navbar .navbar-container .header-desc-txt {
+    width: 490px;
+    height: auto;
+    font-size: 19px;
+    line-height: 30px;
+  }
+
+  .home-navbar .navbar-container .header-signup-btn,
+  .home-navbar .navbar-container .header-welcome-btn {
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .home-navbar .navbar-container .header-welcome-btn {
+    width: 390px;
+  }
+
+  .fd-dialog {
+    font-size: 18px;
+  }
+
+  /* Koreyscha: app.css'dagi html[lang="ko"] qoidalari kuchliroq, shuning uchun alohida */
+  html[lang="ko"] .top-bar .hover-line a {
+    font-size: 18px;
+  }
+
+  html[lang="ko"] .top-bar .signup-link,
+  html[lang="ko"] .top-bar .login-btn {
+    font-size: 16px;
+  }
+
+  html[lang="ko"] .home-navbar .navbar-container .header-premain-txt {
+    padding: 5px 12px;
+    font-size: 15px;
+  }
+
+  html[lang="ko"] .home-navbar .navbar-container .header-main-txt {
+    font-size: 76px;
+  }
+
+  html[lang="ko"] .home-navbar .navbar-container .header-desc-txt {
+    width: 560px;
+    font-size: 20px;
   }
 }

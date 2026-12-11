@@ -6,6 +6,7 @@ const ko = {
     "menu": "메뉴",
     "reservation": "예약",
     "orders": "주문",
+    "favourites": "찜한 메뉴",
     "help": "도움말",
     "signup": "회원가입",
     "login": "로그인",
@@ -15,7 +16,7 @@ const ko = {
   },
   "hero": {
     "pre": "반가워요!",
-    "title": "요리가 아니라, 감동을 만듭니다!",
+    "title": "요리가 아니라\n감동을 만듭니다!",
     "desc": "신선한 음식, 실시간 주문 추적, 그리고 언제나 준비된 테이블.",
     "signup": "회원가입",
     "welcome": "{{nick}}님, 오늘의 메뉴를 확인해 보세요"
@@ -89,6 +90,8 @@ const ko = {
     "menuK": "제철의 맛",
     "orders": "내 주문",
     "ordersK": "한 입까지 추적",
+    "favourites": "찜한 메뉴",
+    "favouritesK": "내가 좋아하는 맛",
     "user-page": "마이페이지",
     "user-pageK": "나의 Starbelly",
     "help": "고객센터",
@@ -129,6 +132,16 @@ const ko = {
     "emptyTitle": "메뉴를 찾을 수 없어요",
     "emptyText": "다른 카테고리나 검색어를 시도해 보세요.",
     "soldOut": "품절"
+  },
+  "like": {
+    "label": "{{name}} 좋아요",
+    "loginFirst": "로그인하면 이 메뉴를 찜할 수 있어요."
+  },
+  "favourites": {
+    "count": "찜한 메뉴 {{count}}개",
+    "emptyTitle": "아직 찜한 메뉴가 없어요",
+    "emptyText": "마음에 드는 메뉴의 하트를 누르면 여기에 모여요.",
+    "error": "찜한 메뉴를 불러오지 못했어요. 페이지를 새로고침해 주세요."
   },
   "chosen": {
     "back": "메뉴로 돌아가기",

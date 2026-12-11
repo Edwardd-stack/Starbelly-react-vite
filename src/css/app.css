@@ -73,6 +73,7 @@ html[lang="ko"] .home-navbar .navbar-container .header-main-txt {
   font-size: 68px;
   font-weight: 800;
   line-height: 1.2;
+  white-space: pre-line; /* ko.ts'dagi \n yangi qator bo'lib chiqadi */
 }
 
 html[lang="ko"] .home-navbar .navbar-container .header-desc-txt {

@@ -30,6 +30,7 @@
 | **Menu 상세** | 이미지 갤러리, 좋아요, 수량 선택, 같은 카테고리 추천 |
 | **장바구니** | localStorage 유지, 무료 배달까지 남은 금액 표시 — 주문 시 **수량만 전송**, 금액은 서버 계산 |
 | **Orders** | 결제 대기/조리 중/완료 탭, **토스 결제위젯**, 주방 완료 시 **실시간 갱신** + 포인트 알림 |
+| **Favourites** | 하트를 누른 메뉴 모아보기, 하트를 해제하면 바로 목록에서 제거 — 비로그인 시 로그인 창을 띄우고 로그인 후 자동으로 찜 |
 | **Reservation** | 날짜·인원·시간 선택 후 **매장 배치도에서 테이블 선택**, 동시 예약 충돌(409) 처리 |
 | **My Page** | 프로필·사진 수정, 포인트 원장 내역 |
 | **Help** | FAQ, 이용약관 |
@@ -60,12 +61,12 @@ yarn dev
 ```
 src/
 ├── app/
-│   ├── screens/        # home, menu, orders, reservation, user, help, contact, privacy, payment
+│   ├── screens/        # home, menu, orders, favourites, reservation, user, help, contact, privacy, payment
 │   │   └── */slice.ts, selector.ts
-│   ├── components/     # headers, auth, productCard, pageBanner, kakaoMap, footer
+│   ├── components/     # headers, auth, productCard, likeButton, pageBanner, kakaoMap, footer
 │   ├── services/       # Member/Product/Order/Payment/Reservation Service (axios)
-│   ├── hooks/          # useGlobals, useBasket, useSocket
-│   └── context/        # ContextProvider
+│   ├── hooks/          # useGlobals, useBasket, useLikes, useSocket
+│   └── context/        # ContextProvider, LikeProvider
 ├── lib/                # config, types, enums, i18n, data, sweetAlert
 └── css/
 ```

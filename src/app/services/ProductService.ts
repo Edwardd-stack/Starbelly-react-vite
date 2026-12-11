@@ -41,6 +41,23 @@ class ProductService {
     );
     return result.data;
   }
+
+  // Men like bosgan taomlar (yangisi birinchi)
+  public async getFavourites(page: number, limit: number): Promise<ProductList> {
+    const result = await axios.get(`${this.path}/product/favourites`, {
+      params: { page, limit },
+      withCredentials: true,
+    });
+    return result.data;
+  }
+
+  // Faqat id'lar — kartalarda yurakchani qizil ko'rsatish uchun
+  public async getFavouriteIds(): Promise<string[]> {
+    const result = await axios.get(`${this.path}/product/favourites/ids`, {
+      withCredentials: true,
+    });
+    return result.data;
+  }
 }
 
 export default ProductService;

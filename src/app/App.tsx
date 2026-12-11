@@ -4,6 +4,7 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import MenuPage from "./screens/menuPage";
 import OrdersPage from "./screens/ordersPage";
+import FavouritesPage from "./screens/favouritesPage";
 import UserPage from "./screens/userPage";
 import ContactPage from "./screens/contactPage";
 import PrivacyPage from "./screens/privacyPage";
@@ -15,6 +16,7 @@ import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer/Footer";
 import AuthenticationModal from "./components/auth";
 import { useGlobals } from "./hooks/useGlobals";
+import LikeProvider from "./context/LikeProvider";
 import useBasket from "./hooks/useBasket";
 import MemberService from "./services/MemberService";
 import { sweetConfirm, sweetErrorHandling, sweetTopSmallSuccessAlert } from "../lib/sweetAlert";
@@ -30,6 +32,7 @@ function App() {
   const { t } = useTranslation();
   const [signupOpen, setSignupOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [authNotice, setAuthNotice] = useState(""); // login nega so'ralgani (masalan like uchun)
   const basket = useBasket();
 
   // Sahifa almashganda har doim tepadan (navbar'dan) boshlab ko'rsatish
@@ -50,15 +53,21 @@ function App() {
     }
   };
 
+  const openLoginForLike = () => {
+    setAuthNotice(t("like.loginFirst"));
+    setLoginOpen(true);
+  };
+
   const navbarProps = { setSignupOpen, setLoginOpen, handleLogoutRequest, basket };
 
   return (
-    <>
+    <LikeProvider authOpen={loginOpen || signupOpen} openLogin={openLoginForLike}>
       {location.pathname === "/" ? <HomeNavbar {...navbarProps} /> : <OtherNavbar {...navbarProps} />}
       <Routes>
         <Route path="/" element={<HomePage onAdd={basket.onAdd} />} />
         <Route path="/menu/*" element={<MenuPage onAdd={basket.onAdd} />} />
         <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/favourites" element={<FavouritesPage onAdd={basket.onAdd} />} />
         <Route path="/user-page" element={<UserPage />} />
         <Route path="/reservation" element={<ReservationPage setLoginOpen={setLoginOpen} />} />
         <Route path="/help" element={<HelpPage />} />
@@ -71,8 +80,15 @@ function App() {
       <AuthenticationModal
         signupOpen={signupOpen}
         loginOpen={loginOpen}
-        handleSignupClose={() => setSignupOpen(false)}
-        handleLoginClose={() => setLoginOpen(false)}
+        notice={authNotice}
+        handleSignupClose={() => {
+          setSignupOpen(false);
+          setAuthNotice("");
+        }}
+        handleLoginClose={() => {
+          setLoginOpen(false);
+          setAuthNotice("");
+        }}
         switchToSignup={() => {
           setLoginOpen(false);
           setSignupOpen(true);
@@ -82,7 +98,7 @@ function App() {
           setLoginOpen(true);
         }}
       />
-    </>
+    </LikeProvider>
   );
 }
 

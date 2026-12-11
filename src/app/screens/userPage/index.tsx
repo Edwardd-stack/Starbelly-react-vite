@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "@mui/material";
 import { Link, Navigate } from "react-router-dom";
-import { LuCalendarDays, LuGift, LuReceipt, LuStar } from "react-icons/lu";
+import { LuCalendarDays, LuGift, LuHeart, LuReceipt, LuStar } from "react-icons/lu";
 import Settings from "./Settings";
 import MemberService from "../../services/MemberService";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -40,6 +40,9 @@ export default function UserPage() {
           <div className="user-links">
             <Link to="/orders">
               <LuReceipt /> {t("user.myOrders")}
+            </Link>
+            <Link to="/favourites">
+              <LuHeart /> {t("nav.favourites")}
             </Link>
             <Link to="/reservation">
               <LuCalendarDays /> {t("user.reservations")}

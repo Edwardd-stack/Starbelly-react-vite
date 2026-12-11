@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { LuChevronRight, LuHouse, LuUtensils } from "react-icons/lu";
 import "../../../css/pageBanner.css";
 
-const PAGES = ["menu", "orders", "user-page", "help", "reservation", "payment", "contact", "privacy"];
+const PAGES = ["menu", "orders", "favourites", "user-page", "help", "reservation", "payment", "contact", "privacy"];
 
 /** Ichki sahifalar sarlavhasi: URL'ning birinchi qismidan olinadi */
 /** Breadcrumb bo'laklari orasidagi ajratuvchi */

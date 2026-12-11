@@ -6,6 +6,7 @@ import { PiSparkleFill } from "react-icons/pi";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Divider from "../../components/divider";
+import LikeButton from "../../components/likeButton";
 import { retrieveNewDishes } from "./selector";
 import { formatWon, imageUrl } from "../../../lib/config";
 
@@ -40,6 +41,7 @@ export default function NewDishes() {
                   <PiSparkleFill />
                   NEW
                 </span>
+                <LikeButton product={dish} className="like-round" />
 
                 <div className="new-img">
                   <img src={imageUrl(dish.productImages[0])} alt={dish.productName} />

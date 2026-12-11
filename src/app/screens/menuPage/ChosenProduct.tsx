@@ -4,17 +4,18 @@ import { Container } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import type { Dispatch } from "@reduxjs/toolkit";
-import { LuArrowLeft, LuEye, LuHeart, LuMinus, LuPlus, LuShoppingBag } from "react-icons/lu";
+import { LuArrowLeft, LuEye, LuMinus, LuPlus, LuShoppingBag } from "react-icons/lu";
 import ProductService from "../../services/ProductService";
 import ProductCard from "../../components/productCard";
+import LikeButton from "../../components/likeButton";
 import { useGlobals } from "../../hooks/useGlobals";
 import { setChosenProduct } from "./slice";
 import { retrieveChosenProduct } from "./selector";
-import { formatCount, formatWon, imageUrl, Messages } from "../../../lib/config";
+import { formatCount, formatWon, imageUrl } from "../../../lib/config";
 import { ProductCollection, ProductOrder } from "../../../lib/enums/product.enum";
 import type { Product, ProductDetail } from "../../../lib/types/product";
 import type { CartItem } from "../../../lib/types/search";
-import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import { sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
 /** REDUX SLICE **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -62,17 +63,6 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
   }, [productId, authMember?._id]);
 
   /** HANDLERS **/
-  const handleLike = async () => {
-    try {
-      if (!authMember) throw new Error(Messages.error2);
-      if (!product) return;
-      const result = await new ProductService().likeProduct(product._id);
-      setChosenProduct({ ...product, ...result });
-    } catch (err) {
-      sweetErrorHandling(err);
-    }
-  };
-
   const handleAdd = () => {
     if (!product) return;
     onAdd({
@@ -134,13 +124,7 @@ export default function ChosenProduct({ onAdd }: ChosenProductProps) {
             <h2>{product.productName}</h2>
 
             <div className="chosen-stats">
-              <button
-                className={product.meLiked ? "chosen-like liked" : "chosen-like"}
-                onClick={handleLike}
-                aria-pressed={product.meLiked}
-              >
-                <LuHeart /> {formatCount(product.productLikes)}
-              </button>
+              <LikeButton product={product} className="chosen-like" showCount />
               <span>
                 <LuEye /> {formatCount(product.productViews)} {t("chosen.views")}
               </span>

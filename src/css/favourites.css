@@ -1,0 +1,30 @@
+/* ===== FAVOURITES PAGE (karta va panjara menu.css'dan) ===== */
+
+.favourites-page {
+  min-height: 420px;
+}
+
+.favourites-empty {
+  text-align: center;
+}
+
+.favourites-empty svg {
+  background: #fff0f0;
+  color: #e5484d;
+}
+
+.favourites-empty a {
+  margin-top: 14px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #f5c332;
+  color: #231e41;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.favourites-empty a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245, 195, 50, 0.4);
+}

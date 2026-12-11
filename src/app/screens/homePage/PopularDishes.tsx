@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import { IoArrowBack, IoArrowForward, IoHeartOutline } from "react-icons/io5";
+import { IoArrowBack, IoArrowForward } from "react-icons/io5";
 import {
   MdOutlineRemoveRedEye,
   MdAddShoppingCart,
@@ -13,6 +13,7 @@ import { LuUtensils } from "react-icons/lu";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Divider from "../../components/divider";
+import LikeButton from "../../components/likeButton";
 import { retrievePopularDishes } from "./selector";
 import { formatCount, formatWon, imageUrl } from "../../../lib/config";
 import type { CartItem } from "../../../lib/types/search";
@@ -88,9 +89,7 @@ export default function PopularDishes({ onAdd }: PopularDishesProps) {
 
                   {/* Hover'da: chapda like, o'ngda ko'rishlar soni */}
                   <div className="dish-overlay">
-                    <span className="dish-like-float" aria-label="Likes">
-                      <IoHeartOutline />
-                    </span>
+                    <LikeButton product={dish} className="dish-like-float" />
                     <span className="dish-views">
                       <MdOutlineRemoveRedEye />
                       {formatCount(dish.productViews)}
@@ -104,10 +103,7 @@ export default function PopularDishes({ onAdd }: PopularDishesProps) {
                 </div>
 
                 <div className="dish-meta">
-                  <span className="dish-like" aria-label="Likes">
-                    <IoHeartOutline />
-                    <span>{formatCount(dish.productLikes)}</span>
-                  </span>
+                  <LikeButton product={dish} className="dish-like" showCount />
                   <span className="dish-dot" />
                   <span className="dish-meta-views">
                     <MdOutlineRemoveRedEye />

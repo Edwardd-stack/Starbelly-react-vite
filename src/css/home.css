@@ -241,8 +241,15 @@
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
 }
-.popular-dishes-frame .dish-card:hover .dish-overlay {
+.popular-dishes-frame .dish-card:hover .dish-overlay,
+.popular-dishes-frame .dish-overlay:focus-within {
   opacity: 1;
+}
+/* Sensorli ekranda hover yo'q: yurakcha doim ko'rinadi */
+@media (hover: none) {
+  .popular-dishes-frame .dish-overlay {
+    opacity: 1;
+  }
 }
 
 /* Suzuvchi like (A variantidan) */
@@ -332,7 +339,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 0;
+  margin: -8px;
+  padding: 8px;
   border: none;
   background: none;
   font-size: 14px;

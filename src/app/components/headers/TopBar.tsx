@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Box, Button, ClickAwayListener, Container, Grow, MenuItem, MenuList, Paper, Popper, Stack } from "@mui/material";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { MdKeyboardArrowDown, MdLogout, MdPersonOutline, MdReceiptLong, MdChevronRight, MdOutlinePrivacyTip } from "react-icons/md";
+import { MdKeyboardArrowDown, MdLogout, MdPersonOutline, MdFavoriteBorder, MdChevronRight, MdOutlinePrivacyTip } from "react-icons/md";
 import { PiStarFourFill } from "react-icons/pi";
 import { LuMenu } from "react-icons/lu";
 import Basket from "./Basket";
@@ -146,9 +146,9 @@ export default function TopBar(props: NavbarProps) {
                                 {t("nav.myPage")}
                                 <MdChevronRight className="user-menu-go" />
                               </MenuItem>
-                              <MenuItem onClick={() => go("/orders")}>
-                                <span className="user-menu-icon"><MdReceiptLong /></span>
-                                {t("nav.orders")}
+                              <MenuItem onClick={() => go("/favourites")}>
+                                <span className="user-menu-icon"><MdFavoriteBorder /></span>
+                                {t("nav.favourites")}
                                 <MdChevronRight className="user-menu-go" />
                               </MenuItem>
                               <MenuItem onClick={() => go("/privacy")}>

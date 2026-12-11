@@ -6,6 +6,7 @@ const en = {
     "menu": "Menu",
     "reservation": "Reservation",
     "orders": "Orders",
+    "favourites": "Favourites",
     "help": "Help",
     "signup": "Sign up",
     "login": "Login",
@@ -89,6 +90,8 @@ const en = {
     "menuK": "Taste the season",
     "orders": "My Orders",
     "ordersK": "Track every bite",
+    "favourites": "My Favourites",
+    "favouritesK": "Dishes you love",
     "user-page": "My Page",
     "user-pageK": "Your Starbelly",
     "help": "Help Center",
@@ -129,6 +132,16 @@ const en = {
     "emptyTitle": "No dishes found",
     "emptyText": "Try another category or search word.",
     "soldOut": "Sold out"
+  },
+  "like": {
+    "label": "Like {{name}}",
+    "loginFirst": "Please login first to save this dish."
+  },
+  "favourites": {
+    "count": "Favourite dishes: {{count}}",
+    "emptyTitle": "No favourites yet",
+    "emptyText": "Tap the heart on any dish and it will appear here.",
+    "error": "Could not load your favourites. Please refresh the page."
   },
   "chosen": {
     "back": "Back to menu",

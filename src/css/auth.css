@@ -90,6 +90,23 @@
   margin-bottom: 8px;
 }
 
+.auth-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff0f0;
+  font-size: 14px;
+  color: #231e41;
+}
+
+.auth-notice svg {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #e5484d;
+}
+
 .auth-form label {
   display: flex;
   flex-direction: column;

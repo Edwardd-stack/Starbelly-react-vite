@@ -1,0 +1,88 @@
+/* ===== LIKE BUTTON (yurakcha) ===== */
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.like-btn svg {
+  transition: color 0.2s;
+}
+
+/* svg * — karta CSS'idagi "* { color }" qoidalari ikon ichiga ham ta'sir qiladi */
+.like-btn:hover svg,
+.like-btn:hover svg *,
+.like-btn.liked svg,
+.like-btn.liked svg * {
+  color: #e5484d;
+}
+
+/* Like bosilganda yurakcha bir marta "uradi" */
+.like-btn.liked svg {
+  animation: like-pop 0.35s ease-out;
+}
+
+@keyframes like-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  55% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-btn:focus-visible {
+  outline: 2px solid #f5c332;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* Rasm ustidagi doira yurakcha (menyu va yangi taomlar kartasi) */
+.like-btn.like-round {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(35, 30, 65, 0.12);
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+
+.like-btn.like-round:hover {
+  transform: scale(1.1);
+}
+
+/* Son yonidagi kichik yurakcha: bosish maydoni kengroq, joylashuv o'zgarmaydi */
+.like-btn.like-inline {
+  margin: -8px;
+  padding: 8px;
+}
+
+@media (max-width: 600px) {
+  .like-btn.like-round {
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .like-btn.liked svg {
+    animation: none;
+  }
+}

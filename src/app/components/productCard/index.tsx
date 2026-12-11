@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LuEye, LuHeart, LuPlus } from "react-icons/lu";
+import { LuEye, LuPlus } from "react-icons/lu";
+import LikeButton from "../likeButton";
 import { formatCount, formatWon, imageUrl } from "../../../lib/config";
 import type { Product } from "../../../lib/types/product";
 import type { CartItem } from "../../../lib/types/search";
@@ -23,6 +24,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
         <img src={imageUrl(product.productImages[0])} alt={product.productName} loading="lazy" />
         <span className="menu-card-tag">{t(`collection.${product.productCollection}`)}</span>
         {soldOut && <span className="menu-card-soldout">{t("menu.soldOut")}</span>}
+        <LikeButton product={product} className="like-round" />
       </div>
 
       <div className="menu-card-body">
@@ -30,9 +32,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
         <p>{product.productDesc}</p>
 
         <div className="menu-card-stats">
-          <span>
-            <LuHeart /> {formatCount(product.productLikes)}
-          </span>
+          <LikeButton product={product} className="like-inline" showCount />
           <span>
             <LuEye /> {formatCount(product.productViews)}
           </span>
