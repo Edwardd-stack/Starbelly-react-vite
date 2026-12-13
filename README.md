@@ -8,8 +8,8 @@
 
 **🔗 Live Demo:** [starbelly-web.vercel.app](https://starbelly-web.vercel.app) · **Backend + Admin:** [Starbelly-admin](https://github.com/Edwardd-stack/Starbelly-admin)
 
-> 🧪 데모 계정: `qa_demo` / `qa12345` · 결제는 토스페이먼츠 **테스트 모드** (실제 결제 없음) · 무료 서버라 첫 접속 시 30~50초 걸릴 수 있습니다.<br/>
-> Demo account `qa_demo` / `qa12345` · Toss Payments **test mode** · the free API may take 30–50 s to wake up.
+> 🧪 데모 계정: `qa_demo` / `qa12345` · 관리자 화면은 [Admin 데모](https://starbelly-api.onrender.com/admin) (`demo` / `demo1234`, 읽기 전용) · 결제는 토스페이먼츠 **테스트 모드** · 데모 데이터는 매일 초기화 · 무료 서버라 첫 접속 시 30~50초 걸릴 수 있습니다.<br/>
+> Demo account `qa_demo` / `qa12345` · read-only [admin demo](https://starbelly-api.onrender.com/admin) `demo` / `demo1234` · Toss Payments **test mode** · demo data is reset daily · the free API may take 30–50 s to wake up.
 
 ## ⏱️ 30초 요약 · At a glance
 
